@@ -33,9 +33,23 @@ SEGS=[
  ("snore","okay_sleep",None,None,None,None,0.9),
  ("trophy","phone_trophy",None,None,None,None,1.5),
  ("l10","final","03_Avo","Forty-eight.","Forty-eight.","Quarenta e oito.",None),
- ("hold","final_hold",None,None,None,None,0.8),
+ ("hold","final_hold",None,None,None,None,0.6),
+ ("cta","cta",None,None,None,None,1.5),
 ]
 import gerar_vozes as GV
+RHUBARB=os.environ.get("RHUBARB","/home/claude/rhubarb_dl/Rhubarb-Lip-Sync-1.14.0-Linux/rhubarb")
+def lipsync(mp3,texto,off=0.0):
+    """Rhubarb Lip Sync (MIT): cues A-H/X com o texto do guião; junta cues com menos de 2 fotogramas."""
+    wav=mp3[:-4]+'_rh.wav'; txt=mp3[:-4]+'_rh.txt'
+    subprocess.run(['ffmpeg','-loglevel','error','-y','-i',mp3,'-ar','16000','-ac','1',wav],check=True)
+    open(txt,'w').write(texto)
+    r=subprocess.run([RHUBARB,'-f','json','-d',txt,'--extendedShapes','GHX','-q',wav],capture_output=True,text=True,check=True)
+    cues=[[c["start"]+off,c["end"]+off,c["value"]] for c in json.loads(r.stdout)["mouthCues"]]
+    out=[]
+    for c in cues:
+        if out and (c[1]-c[0])<2/FPS: out[-1][1]=c[1]
+        else: out.append(c)
+    return out
 
 def load(path):
     a=subprocess.run(['ffmpeg','-loglevel','error','-i',path,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
@@ -56,12 +70,14 @@ if MODO in('tudo','so_audio'):
             a1=load(os.path.join(OUT,'l9a.mp3')); a2=load(os.path.join(OUT,'l9b.mp3')); off=int(0.06*SR)
             a=np.zeros(max(len(a1),len(a2)+off),np.float32); a[:len(a1)]+=a1*0.75; a[off:off+len(a2)]+=a2*0.75
             env={"matchy":envelope(a1).tolist(),"stickbot":envelope(np.concatenate([np.zeros(off,np.float32),a2])).tolist()}
+            vis={"matchy":lipsync(os.path.join(OUT,'l9a.mp3'),"Okay."),"stickbot":lipsync(os.path.join(OUT,'l9b.mp3'),"Okay.",off/SR)}
         else:
             mp3=os.path.join(OUT,f'{sid}.mp3'); GV.falar(who,txt,mp3); a=load(mp3)
-            env={ {"01_Fosforo":"matchy","02_Azeitona":"olive","05_Palito_IA":"stickbot","03_Avo":"grandpa"}[who]: envelope(a).tolist()}
+            key={"01_Fosforo":"matchy","02_Azeitona":"olive","05_Palito_IA":"stickbot","03_Avo":"grandpa"}[who]
+            env={key: envelope(a).tolist()}; vis={key: lipsync(mp3,txt)}
         s=int((t+0.08)*SR); audio[s:s+len(a)]+=a*0.9
         d=len(a)/SR+0.08
-        timeline.append(dict(id=sid,scene=scene,t0=t,t1=t+d+GAP,talk0=t+0.08,env=env,en=en,pt=pt)); t+=d+GAP
+        timeline.append(dict(id=sid,scene=scene,t0=t,t1=t+d+GAP,talk0=t+0.08,env=env,vis=vis,en=en,pt=pt)); t+=d+GAP
     DUR=t
     # ---------------- SFX sintetizados (sem direitos de terceiros) ----------------
     random.seed(7); np.random.seed(7)
@@ -120,6 +136,7 @@ if MODO in('tudo','so_audio'):
         if i=="snore": snore(a+0.1)
         if i=="trophy": fanfare(a+0.1)
         if i=="l10": chime(T["t1"]-0.25)
+        if i=="cta": add(tone(660,0.08,0.2,'sq',dec=20),a+0.05); add(tone(990,0.12,0.2,'sq',dec=12),a+0.12); add(click(0.3),a+0.75); add(np.concatenate([tone(1320,0.08,0.18),tone(1760,0.25,0.18,dec=6)]),a+0.8)
     audio=audio[:int(DUR*SR)+1]
     sf.write(os.path.join(OUT,'mix.wav'),np.clip(audio,-1,1),SR)
     json.dump(dict(timeline=timeline,DUR=DUR),open(TL,'w'))
@@ -220,7 +237,39 @@ def night(who,cx,cy,dark,uid,flame=False):
     if flame: o.append(f'<rect x="-420" width="{W+840}" height="{H}" fill="url(#fg{uid})"/>')
     return "".join(o)
 
+VNUM={"X":0.0,"A":0.0,"B":0.3,"C":0.6,"D":1.0,"E":0.7,"F":0.4,"G":0.3,"H":0.6}
+_orig_mouth=rig._mouth
+def _mouth_vis(mx,my,kind,m=0.0,sc=1.0,inner="#3A1A16"):
+    if not isinstance(m,str): return _orig_mouth(mx,my,kind,m,sc,inner)
+    v=m; s_=sc
+    if v=="X": return _orig_mouth(mx,my,kind,0.0,sc,inner)
+    if v=="A": return f'<path d="M{mx-26*s_},{my+4*s_} q{26*s_},{4*s_} {52*s_},0" stroke="{K}" stroke-width="11" fill="none" stroke-linecap="round"/>'
+    if v=="B": return f'<rect x="{mx-28*s_}" y="{my-4*s_}" width="{56*s_}" height="{20*s_}" rx="{9*s_}" fill="{inner}" stroke="{K}" stroke-width="8"/><rect x="{mx-22*s_}" y="{my-1*s_}" width="{44*s_}" height="{7*s_}" fill="#fff"/>'
+    if v=="C": return f'<ellipse cx="{mx}" cy="{my+8*s_}" rx="{30*s_}" ry="{18*s_}" fill="{inner}" stroke="{K}" stroke-width="8"/><ellipse cx="{mx}" cy="{my+18*s_}" rx="{16*s_}" ry="{6*s_}" fill="#E0566A"/>'
+    if v=="D": return f'<ellipse cx="{mx}" cy="{my+14*s_}" rx="{36*s_}" ry="{30*s_}" fill="{inner}" stroke="{K}" stroke-width="8"/><path d="M{mx-26*s_},{my-6*s_} h{52*s_}" stroke="#fff" stroke-width="{9*s_}"/><ellipse cx="{mx}" cy="{my+32*s_}" rx="{20*s_}" ry="{8*s_}" fill="#E0566A"/>'
+    if v=="E": return f'<ellipse cx="{mx}" cy="{my+10*s_}" rx="{22*s_}" ry="{22*s_}" fill="{inner}" stroke="{K}" stroke-width="8"/>'
+    if v=="F": return f'<ellipse cx="{mx}" cy="{my+8*s_}" rx="{14*s_}" ry="{15*s_}" fill="{inner}" stroke="{K}" stroke-width="11"/>'
+    if v=="G": return f'<ellipse cx="{mx}" cy="{my+6*s_}" rx="{27*s_}" ry="{12*s_}" fill="{inner}" stroke="{K}" stroke-width="8"/><path d="M{mx-20*s_},{my+1*s_} h{40*s_}" stroke="#fff" stroke-width="{8*s_}"/>'
+    if v=="H": return f'<ellipse cx="{mx}" cy="{my+10*s_}" rx="{27*s_}" ry="{19*s_}" fill="{inner}" stroke="{K}" stroke-width="8"/><ellipse cx="{mx}" cy="{my+2*s_}" rx="{12*s_}" ry="{7*s_}" fill="#E0566A"/>'
+    return _orig_mouth(mx,my,kind,0.0,sc,inner)
+rig._mouth=_mouth_vis
+_orig_face=rig.face
+def _face_vis(c,expr,hx,hy,m=0.0,uid="x",back=True,blink=False):
+    if isinstance(m,str) and CHARS[c].get("robot"): m=VNUM.get(m,0.0)   # o StickBot usa barras de som no visor
+    return _orig_face(c,expr,hx,hy,m,uid,back,blink)
+rig.face=_face_vis
+def mnum(m): return VNUM.get(m,0.0) if isinstance(m,str) else m
+
 def mouth_at(T,key,tt):
+    """Visema do Rhubarb (A-H/X) quando existe; senão, envelope de volume."""
+    if "vis" in T and key in T["vis"]:
+        rt=tt-T.get("talk0",T["t0"])
+        for a,b,v in T["vis"][key]:
+            if a<=rt<b: return v
+        return 0.0
+    return mouth_env(T,key,tt)
+
+def mouth_env(T,key,tt):
     if "env" not in T or key not in T["env"]: return 0.0
     env=T["env"][key]; j=int((tt-T.get("talk0",T["t0"]))*FPS)
     if j<0 or j>=len(env): return 0.0
@@ -228,7 +277,7 @@ def mouth_at(T,key,tt):
 
 def bed_scene(who,expr,tt,m=0.0,typing=0.0,sky=0.0,dark=1.0,uid="b",extra_over=""):
     o=[room(who,sky,uid)]
-    bob=-3*math.sin(tt*2.4)-5*m
+    bob=-3*math.sin(tt*2.4)-5*mnum(m)
     o.append(f'<g transform="translate({CX},{TOP+bob}) scale({SC})">{character(who,expr,"type",0,0,m,f"{who}{uid}",((tt+0.4)%3.4)<0.1 and expr not in("sleep",))}')
     o.append(phone(0,382,1.0,0,tt,uid)); o.append(_hand(-35,439,CHARS[who]["skin"])); o.append(_hand(35,439,CHARS[who]["skin"]))
     o.append('</g>')
@@ -336,7 +385,7 @@ def frame(f):
         P.append(f'<rect x="200" y="420" width="680" height="1340" fill="#FFD27A"/><rect x="200" y="420" width="680" height="1340" fill="none" stroke="{K}" stroke-width="14"/>')
         P.append(f'<path d="M880,420 l140,-60 v1460 l-140,-60z" fill="#7A4E2F" stroke="{K}" stroke-width="10"/>')
         P.append(f'<rect x="0" y="1760" width="{W}" height="{H-1760}" fill="#2A1E16"/>')
-        P.append(f'<g transform="translate(540,{700-4*m}) scale(1.3)">{character("olive","suspicious","crossed",0,0,m,"ol",((tt%3.1)<0.1))}</g>')
+        P.append(f'<g transform="translate(540,{700-4*mnum(m)}) scale(1.3)">{character("olive","suspicious","crossed",0,0,m,"ol",((tt%3.1)<0.1))}</g>')
         P.append(f'<path d="M180,1760 L-200,{H} H1280 L900,1760z" fill="#FFD27A" opacity=".25"/>')
         P.append(name_tag("olive",lt,y=1600))
     elif sc=="pan":
@@ -402,6 +451,22 @@ def frame(f):
     elif sc=="phone_trophy":
         P.append(f'<rect width="{W}" height="{H}" fill="#2A2238"/><rect width="{W}" height="{H}" fill="#FFB36B" opacity=".45"/>')
         P.append(chat_ui(47,trophy=True,scale=0.95+0.05*min(1,lt/0.3),y_off=60))
+    elif sc=="cta":
+        content=bed_scene("grandpa","happy",tt,0,0,1.0,uid="cz")
+        vw=600; vh=vw*H/W; vx=540-vw/2; vy=990-vh*0.58
+        P.append(f'<svg x="0" y="0" width="{W}" height="{H}" viewBox="{vx} {vy} {vw} {vh}" preserveAspectRatio="xMidYMid slice">{content}</svg>')
+        P.append(f'<rect width="{W}" height="{H}" fill="#14102A" opacity=".55"/>')
+        k=min(1,lt/0.22); pop=1+0.18*math.sin(k*math.pi) if k<1 else 1.0; pop*=k if k<1 else 1
+        on=lt>0.8
+        P.append(f'<g transform="translate(0,470) translate(540,960) scale({max(pop,0.01)}) translate(-540,-960)">'
+                 f'<rect x="90" y="700" width="900" height="520" rx="50" fill="#FFFFFF" stroke="{K}" stroke-width="12"/>'
+                 f'<text x="540" y="850" text-anchor="middle" font-family="Archivo Black" font-size="96" fill="{K}">FOLLOW</text>'
+                 f'<text x="540" y="950" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="46" fill="#555">so Grandpa doesn\'t win again</text>'
+                 f'<rect x="300" y="1010" width="480" height="140" rx="70" fill="{"#2E8B57" if on else "#E2232E"}" stroke="{K}" stroke-width="10"/>'
+                 f'<text x="540" y="1102" text-anchor="middle" font-family="Archivo Black" font-size="62" fill="#fff">{"FOLLOWING" if on else "+ FOLLOW"}</text></g>')
+        if k>=1:
+            px=600+ (0 if lt>0.75 else (0.75-lt)*400); py=1110+(0 if lt>0.75 else (0.75-lt)*300); press=0.85 if 0.72<lt<0.88 else 1
+            P.append(f'<g transform="translate({px},{py+470}) scale({press})"><path d="M0,0 l0,90 l24,-22 l18,40 l20,-9 l-18,-39 l32,-2z" fill="#fff" stroke="{K}" stroke-width="7" stroke-linejoin="round"/></g>')
     elif sc in("final","final_hold"):
         m=mouth_at(T,"grandpa",tt) if sc=="final" else 0
         # ECU no Avô: recorte apertado na cara, luz dourada do nascer do sol

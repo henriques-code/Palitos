@@ -1,7 +1,12 @@
 # S02 — 3 AM Comment War (metadados para publicação)
 
-**Título (EN):** Pineapple on pizza at 3AM 🍍🍕 #shorts
+**Título (EN, preferido):** Pineapple on pizza at 3AM 🍍 #shorts
+**Alternativas:** "Never argue with Grandpa online 👴" · "The 3AM pizza war 🍕"
 **Título (PT, tradução):** Ananás na pizza às 3 da manhã
+
+**Nota de potencial viral:** 9/10 (gancho: relógio 3:00 + grito; identificação: discussões online; surpresa: estão em casa e o Avô ganha; partilha: debate ananás na pizza)
+**Chamada para ação (fim):** cartão "FOLLOW — so Grandpa doesn't win again" (+ FOLLOW → FOLLOWING)
+**Lip sync:** Rhubarb Lip Sync 1.14.0 (MIT), visemas A–H/X
 
 **Descrição (EN):**
 Matchy and StickBot fought all night online... from the next room. Then Grandpa joined the chat. 👴🏆
