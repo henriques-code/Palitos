@@ -197,7 +197,7 @@ def face(c,expr,hx,hy,m=0.0,uid="x",back=True,blink=False):
     if C.get("robot"):
         o.append(_robot_face(hx,hy,expr,m)); o.append(head(hx,hy,C["rx"],C["ry"],C["base"],C["shade"],f"h{uid}")); o.append(_robot_visor(hx,hy,expr,m)); return "".join(o)
     if C["acc"] and back: o.append(C["acc"](hx,hy,expr,False))
-    o.append(head(hx,hy,C["rx"],C["ry"],C["base"],C["shade"],f"h{uid}"))
+    o.append(C["custom_head"](hx,hy,uid) if C.get("custom_head") else head(hx,hy,C["rx"],C["ry"],C["base"],C["shade"],f"h{uid}"))
     if C.get("base_tint"): o.append(f'<ellipse cx="{hx}" cy="{hy+45}" rx="120" ry="60" fill="#A8C46A" opacity=".55"/>')
     if not C.get("base_tint"): o.append(_fx(hx,hy,C["rx"],C["ry"],dict(e,fx=[f for f in e["fx"] if f=="green"]),0,0,0))
     if C.get("glasses"):
