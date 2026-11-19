@@ -1,0 +1,20 @@
+# S02 — 3 AM Comment War (metadados para publicação)
+
+**Título (EN):** Pineapple on pizza at 3AM 🍍🍕 #shorts
+**Título (PT, tradução):** Ananás na pizza às 3 da manhã
+
+**Descrição (EN):**
+Matchy and StickBot fought all night online... from the next room. Then Grandpa joined the chat. 👴🏆
+Pineapple on pizza: YES or NO? 👇
+#shorts #animation #funny #pizza #pineapplepizza #relatable #palitoons
+
+**Descrição (PT, tradução):**
+O Matchy e o StickBot discutiram a noite toda online... do quarto ao lado. Até o Avô entrar no chat.
+Ananás na pizza: SIM ou NÃO? 👇
+
+**Comentário fixado:** "Pineapple on pizza: YES or NO? 🍍🍕"
+
+**Definições:** Privado até ao OK · Não é para crianças · Categoria: Comédia · Idioma: Inglês
+**Legendas:** carregar `Palitoons_S02_legendas_EN.srt` (Inglês) e `Palitoons_S02_legendas_PT.srt` (Português)
+**Dobragem automática:** ligar (inclui português)
+**Música:** nenhuma. SFX sintetizados em código (sem direitos de terceiros). Vozes: Kokoro-82M (Apache 2.0).
