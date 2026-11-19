@@ -158,8 +158,8 @@ def pizza(x,y,r,pine=True):
 
 def room(who,sky=0.0,uid="r"):
     R=ROOM[who]; o=[]
-    o.append(f'<rect width="{W}" height="{H}" fill="{R["wall"]}"/>')
-    o.append(''.join(f'<rect x="{x}" y="0" width="54" height="{H}" fill="#00000010"/>' for x in range(0,W,108)))
+    o.append(f'<rect x="-420" width="{W+840}" height="{H}" fill="{R["wall"]}"/>')
+    o.append(''.join(f'<rect x="{x}" y="0" width="54" height="{H}" fill="#00000010"/>' for x in range(-432,W+432,108)))
     # janela com céu (noite -> nascer do sol)
     def mix(c1,c2,k):
         a=[int(c1[i:i+2],16) for i in (1,3,5)]; b=[int(c2[i:i+2],16) for i in (1,3,5)]
@@ -192,7 +192,7 @@ def blanket(who):
     R=ROOM[who]
     return (f'<path d="M150,1400 q120,-40 240,-6 q150,40 300,0 q120,-30 240,8 L1000,{H} L150,{H}Z" fill="{R["blanket"]}" stroke="{K}" stroke-width="10" stroke-linejoin="round"/>'
             f'<path d="M150,1400 q120,-40 240,-6 q150,40 300,0 q120,-30 240,8 L990,1450 q-120,-30 -240,0 q-150,40 -300,0 q-120,-34 -240,6Z" fill="{R["blanket2"]}"/>'
-            f'<rect x="0" y="1700" width="{W}" height="{H-1700}" fill="#4A3426"/>'
+            f'<rect x="-420" y="1700" width="{W+840}" height="{H-1700}" fill="#4A3426"/>'
             f'<path d="M150,1700 h850" stroke="{K}" stroke-width="10"/>')
 
 def phone(cx,cy,glow=1.0,typing=0.0,tt=0.0,uid="p"):
@@ -216,8 +216,8 @@ def night(who,cx,cy,dark,uid,flame=False):
        f'<radialGradient id="pg{uid}" cx="{cx}" cy="{cy+120}" r="330" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8FD8FF" stop-opacity="{0.35*dark}"/><stop offset="1" stop-color="#8FD8FF" stop-opacity="0"/></radialGradient>']
     if flame: o.append(f'<radialGradient id="fg{uid}" cx="{cx}" cy="{cy-250}" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF9A3C" stop-opacity="{0.45*dark}"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></radialGradient>')
     o.append('</defs>')
-    o.append(f'<rect width="{W}" height="{H}" fill="url(#nl{uid})"/><rect width="{W}" height="{H}" fill="url(#pg{uid})"/>')
-    if flame: o.append(f'<rect width="{W}" height="{H}" fill="url(#fg{uid})"/>')
+    o.append(f'<rect x="-420" width="{W+840}" height="{H}" fill="url(#nl{uid})"/><rect x="-420" width="{W+840}" height="{H}" fill="url(#pg{uid})"/>')
+    if flame: o.append(f'<rect x="-420" width="{W+840}" height="{H}" fill="url(#fg{uid})"/>')
     return "".join(o)
 
 def mouth_at(T,key,tt):
@@ -246,10 +246,22 @@ def phone_sparks(tt,typing,uid):
         o.append(f'<path d="M{sx},{sy} l{random.uniform(-16,16)},{-random.uniform(16,34)}" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".95"/>')
     return "".join(o)
 
+NOMES={"matchy":("MATCHY","#E3402F"),"olive":("OLIVE","#7FA03A"),"stickbot":("STICKBOT","#5A7BD6"),"grandpa":("GRANDPA STICK","#B07A3E")}
+def name_tag(who,lt,x=60,y=1590):
+    nm,col=NOMES[who]; k=min(1,max(0,lt/0.25)); k=1-(1-k)**3
+    w=len(nm)*50+90
+    return (f'<g transform="translate({x-(w+x)*(1-k)},{y})"><rect x="0" y="0" width="{w}" height="104" rx="22" fill="#FFFFFF" stroke="{K}" stroke-width="8"/>'
+            f'<rect x="0" y="0" width="34" height="104" rx="14" fill="{col}" stroke="{K}" stroke-width="8"/>'
+            f'<text x="56" y="72" font-family="Archivo Black" font-size="58" fill="{K}">{nm}</text></g>')
+
 def panel(content,y,h,vb,label=None,col="#FFFFFF"):
     o=[f'<svg x="0" y="{y}" width="{W}" height="{h}" viewBox="{vb}" preserveAspectRatio="xMidYMid slice">{content}</svg>',
        f'<rect x="0" y="{y}" width="{W}" height="{h}" fill="none" stroke="{K}" stroke-width="12"/>']
-    if label: o.append(f'<rect x="24" y="{y+22}" width="{len(label)*25+44}" height="64" rx="32" fill="{col}" stroke="{K}" stroke-width="6"/><text x="{46}" y="{y+67}" font-family="Poppins" font-weight="700" font-size="38" fill="{K}">{label}</text>')
+    if label:
+        who={"Matchy_Fire":"matchy","StickBot42":"stickbot","Grandpa_1952":"grandpa"}[label]; nm,cc=NOMES[who]
+        w=max(len(nm)*38,len(label)*18)+100
+        o.append(f'<rect x="24" y="{y+22}" width="{w}" height="104" rx="22" fill="#FFFFFF" stroke="{K}" stroke-width="6"/><rect x="24" y="{y+22}" width="26" height="104" rx="12" fill="{cc}" stroke="{K}" stroke-width="6"/>'
+                 f'<text x="66" y="{y+70}" font-family="Archivo Black" font-size="44" fill="{K}">{nm}</text><text x="66" y="{y+108}" font-family="Poppins" font-weight="700" font-size="28" fill="#666">@{label}</text>')
     return "".join(o)
 
 def chat_ui(msgs,typing_bubble=False,tt=0.0,scale=1.0,y_off=0.0,trophy=False,hl=None):
@@ -317,6 +329,7 @@ def frame(f):
         ex="angry"; m=mouth_at(T,"matchy",tt)
         z=1+0.04*min(1,lt/0.25)
         P.append(f'<g transform="translate(540,1150) scale({z}) translate(-540,-1150)">'+bed_scene("matchy",ex,tt,m,typing=(1 if T["id"]=="l1" else 0.4),uid="m")+'</g>')
+        P.append(name_tag("matchy",lt))
     elif sc=="olive":
         m=mouth_at(T,"olive",tt)
         P.append(f'<rect width="{W}" height="{H}" fill="#0B1030"/>')
@@ -325,6 +338,7 @@ def frame(f):
         P.append(f'<rect x="0" y="1760" width="{W}" height="{H-1760}" fill="#2A1E16"/>')
         P.append(f'<g transform="translate(540,{700-4*m}) scale(1.3)">{character("olive","suspicious","crossed",0,0,m,"ol",((tt%3.1)<0.1))}</g>')
         P.append(f'<path d="M180,1760 L-200,{H} H1280 L900,1760z" fill="#FFD27A" opacity=".25"/>')
+        P.append(name_tag("olive",lt,y=1600))
     elif sc=="pan":
         k=lt/dur; k=k*k*(3-2*k)
         a=bed_scene("matchy","angry",tt,0,0.4,uid="pm"); b=bed_scene("stickbot","suspicious",tt,0,0.4,uid="ps")
@@ -334,6 +348,7 @@ def frame(f):
     elif sc=="stickbot":
         m=mouth_at(T,"stickbot",tt); z=1+0.04*min(1,lt/0.25)
         P.append(f'<g transform="translate(540,1150) scale({z}) translate(-540,-1150)">'+bed_scene("stickbot","suspicious",tt,m,typing=0.6,uid="s")+'</g>')
+        P.append(name_tag("stickbot",lt))
     elif sc=="split2":
         shake=5*math.sin(tt*70)
         P.append(f'<rect width="{W}" height="{H}" fill="{K}"/>')
@@ -401,6 +416,7 @@ def frame(f):
             s=1.0 if sc=="final_hold" else gk
             gx,gy=(473-vx)*W/vw,(983-vy)*H/vh
             P.append(f'<g transform="translate({gx},{gy}) scale({s}) rotate({tt*90})"><path d="M0,-70 L12,-12 L70,0 L12,12 L0,70 L-12,12 L-70,0 L-12,-12Z" fill="#FFFFFF" stroke="{K}" stroke-width="4"/></g>')
+    if sc in("final","final_hold"): P.append(name_tag("grandpa",(tt-[x for x in timeline if x["id"]=="l10"][0]["t0"]),y=1700))
     P.append(caption(cap) if cap and sc not in("split2","split3","dawn") else '')
     P.append('</svg>')
     return "".join(P)
