@@ -93,7 +93,7 @@
 - **Idade aparente:** 22.
 - **Personalidade:** **tudo é conteúdo.** Vive para os likes e fala em linguagem de redes sociais ("guys", "link in bio").
 - **Feitio:** vaidosa, otimista ao ponto do delírio e, lá no fundo, carente.
-- **Frase típica:** *"Wait, wait — do that again, but for the content."*
+- **Frase típica:** *"Oh my gosh, you guys! Wait, wait, do that again, but for the content!"*
 - **Manias:** faz beicinho automaticamente, o anel de luz liga-se sozinho quando há drama e o selo de verificado brilha quando ganha seguidores. Faz selfies em emergências.
 - **Fraqueza:** bateria a 1% e zero visualizações.
 - **Relações:** tenta tornar a Azeitona famosa (ela recusa); o Avô acha que ela é "da televisão"; o Fósforo é o seu conteúdo viral preferido.
@@ -112,17 +112,17 @@
 
 ## 5. Vozes (inglês, grátis, open source)
 
-Motor: **Kokoro-82M** (licença Apache 2.0, uso comercial permitido), mais efeitos ffmpeg por personagem. Amostras em `vozes/`.
+Motor: **Kokoro-82M** (licença Apache 2.0, uso comercial permitido), mais efeitos ffmpeg por personagem. Amostras em `vozes/`. Vozes v2: Avô e Influencer aprovados pelo João; os outros 5 ainda por confirmar.
 
 | Personagem | Voz Kokoro | Ajuste |
 |---|---|---|
 | Fósforo | am_fenrir | velocidade 1.1, ligeiramente mais agudo |
 | Azeitona | bf_isabella (britânica) | velocidade 0.95, seca |
-| Avô | bm_george (britânico) | velocidade 0.8, mais grave, tremido |
+| Avô | bm_lewis (britânico), envelhecida | velocidade 0.8, mais grave, menos brilho, tremor leve de volume, sem eco (opção F, aprovada) |
 | O Bufas | am_eric | velocidade 0.9, mais grave |
 | Palito IA | am_echo | efeito robótico (flanger + eco curto) |
 | Gamer | am_puck | velocidade 1.2, mais agudo |
-| Influencer | af_bella | velocidade 1.08, mais aguda |
+| Influencer | af_nova | velocidade 1.2, muito aguda e anasalada, irritante (opção C, aprovada) |
 
 Para mais emoção no futuro: o **Chatterbox** (Resemble AI, MIT) tem controlo de exagero emocional, mas pede GPU para ser prático.
 

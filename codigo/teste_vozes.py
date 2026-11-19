@@ -1,18 +1,18 @@
 # Teste de vozes: cada personagem v2 diz a sua frase com boca animada pelo volume do áudio.
 import sys, os, subprocess, numpy as np
-sys.path.insert(0,'/home/claude/Palitos/codigo')
-src=open('/home/claude/Palitos/codigo/charsheet.py').read().split('\nCH=[')[0]
+AQUI=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,AQUI)
+src=open(os.path.join(AQUI,'charsheet.py')).read().split('\nCH=[')[0]
 g={}; exec(compile(src,'charsheet','exec'),g)
 K=g['K']; defs=g['defs']
 VOZ='/mnt/user-data/outputs/vozes'; FPS=30; W,H=1080,1920
 # nome, card, fundo, mp3, frase, hy offset, info da boca
 C=[("FÓSFORO",g['card_fosforo'],"#FFE9D6","01_Fosforo","I'm totally calm. This is my calm face... OKAY, I'M NOT CALM!",150,dict(dy=66,cov="#E3402F",crx=46,cry=20)),
  ("AZEITONA",g['card_azeitona'],"#EEF3DC","02_Azeitona","Wow. Bold choice. Wrong, but bold.",170,dict(dy=72,cov="#7FA03A",crx=56,cry=26)),
- ("AVÔ",g['card_avo'],"#F3EADB","03_Avo","Back in my day, we didn't have Wi-Fi. We had sticks. And we liked it.",160,dict(dy=104,cov=None,crx=0,cry=0)),
+ ("AVÔ",g['card_avo'],"#F3EADB","03_Avo","Back in my day... we didn't have Wi-Fi. We had sticks. And we liked it!",160,dict(dy=104,cov=None,crx=0,cry=0)),
  ("O BUFAS",g['card_bufas'],"#EEF0D6","04_Bufas","Nobody panic... but I ate the gas station burrito.",160,dict(dy=72,cov="#C3CD80",crx=68,cry=20)),
  ("PALITO IA",g['card_ia'],"#E3EEF8","05_Palito_IA","Processing... Done! I have made it worse by 400%.",160,dict(dy=40,cov="#14202E",crx=40,cry=18,led=True)),
  ("GAMER",g['card_gamer'],"#EAE2F7","06_Gamer","Real life is so laggy. Where's the respawn button?",160,dict(dy=75,cov="#F1D2A2",crx=40,cry=14)),
- ("INFLUENCER",g['card_influ'],"#FCE4EF","07_Influencer","Wait, wait! Do that again, but for the content!",160,dict(dy=72,cov="#F2CE98",crx=40,cry=22))]
+ ("INFLUENCER",g['card_influ'],"#FCE4EF","07_Influencer","Oh my gosh, you guys! Wait, wait, do that again, but for the content!",160,dict(dy=72,cov="#F2CE98",crx=40,cry=22))]
 PRE,POST=0.5,0.7
 def env(mp3):
     a=subprocess.run(['ffmpeg','-loglevel','error','-i',mp3,'-ac','1','-ar','24000','-f','s16le','-'],capture_output=True).stdout
