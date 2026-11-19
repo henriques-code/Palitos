@@ -1,6 +1,6 @@
 # S02 — 3 AM Comment War (metadados para publicação)
 
-**Título (EN, preferido):** Pineapple on pizza at 3AM 🍍 #shorts
+**Título (EN, escolhido pelo João):** Pineapple on pizza at 3AM 🍍 #shorts
 **Alternativas:** "Never argue with Grandpa online 👴" · "The 3AM pizza war 🍕"
 **Título (PT, tradução):** Ananás na pizza às 3 da manhã
 
