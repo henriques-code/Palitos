@@ -10,7 +10,7 @@
 
 ---
 
-## 1. Password Expired 🔑
+## 1. Password Expired 🔑 (PRODUZIDO: S01)
 **Elenco:** Grandpa Stick, StickBot · **Cenário:** sala do Avô, computador antigo · **≈ 24 s**
 - 0:00 **StickBot** (neutral / talk): *"Your password has expired."* · A tua palavra-passe expirou.
 - 0:02 **Grandpa** (surprised / point): *"Expired? It's a password, not a yogurt!"* · Expirou? É uma palavra-passe, não é um iogurte!
@@ -93,6 +93,7 @@
 - 0:18 **StickBot** (happy): *"Playing 'Baby Shark'—"* · A tocar "Baby Shark"—
 - 0:19 **Grandpa** (angry): *"RADIO!"* → **LOOP**
 - **Comentários:** "What does your smart speaker always get wrong?"
+- **Nota:** usar uma música original inventada no lugar de "Baby Shark" (direitos de autor).
 
 ## 8. The Group Photo 📸
 **Elenco:** Lexi Likes, Matchy, Gassy Gus · **Cenário:** jardim · **≈ 22 s**

@@ -126,6 +126,6 @@ Motor: **Kokoro-82M** (licença Apache 2.0, uso comercial permitido), mais efeit
 
 Para mais emoção no futuro: o **Chatterbox** (Resemble AI, MIT) tem controlo de exagero emocional, mas pede GPU para ser prático.
 
-## 6. Nomes em inglês (proposta, por decidir)
+## 6. Nomes em inglês (decididos pelo João)
 
-O público é global e "Fósforo" e "Bufas" não se entendem em inglês. Proposta: **Matchy** (Fósforo), **Olive** (Azeitona), **Grandpa Stick** (Avô), **Gassy Gus** (O Bufas), **StickBot** (Palito IA), **Lagzilla** (Gamer), **Lexi Likes** (Influencer).
+O público é global e "Fósforo" e "Bufas" não se entendem em inglês. Nomes oficiais: **Matchy** (Fósforo), **Olive** (Azeitona), **Grandpa Stick** (Avô), **Gassy Gus** (O Bufas), **StickBot** (Palito IA), **Lagzilla** (Gamer), **Lexi Likes** (Influencer).
