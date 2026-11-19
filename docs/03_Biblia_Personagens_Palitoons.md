@@ -112,7 +112,7 @@
 
 ## 5. Vozes (inglês, grátis, open source)
 
-Motor: **Kokoro-82M** (licença Apache 2.0, uso comercial permitido), mais efeitos ffmpeg por personagem. Amostras em `vozes/`. Vozes v2: Avô e Influencer aprovados pelo João; os outros 5 ainda por confirmar.
+Motor: **Kokoro-82M** (licença Apache 2.0, uso comercial permitido), mais efeitos ffmpeg por personagem. Amostras em `vozes/`. Vozes v3 aprovadas pelo João (todas as 7), sem graves a retumbar e sem eco.
 
 | Personagem | Voz Kokoro | Ajuste |
 |---|---|---|
@@ -120,7 +120,7 @@ Motor: **Kokoro-82M** (licença Apache 2.0, uso comercial permitido), mais efeit
 | Azeitona | bf_isabella (britânica) | velocidade 0.95, seca |
 | Avô | bm_lewis (britânico), envelhecida | velocidade 0.8, mais grave, menos brilho, tremor leve de volume, sem eco (opção F, aprovada) |
 | O Bufas | am_eric | velocidade 0.9, mais grave |
-| Palito IA | am_echo | efeito robótico (flanger + eco curto) |
+| Palito IA | am_echo | efeito metálico leve (flanger), sem eco |
 | Gamer | am_puck | velocidade 1.2, mais agudo |
 | Influencer | af_nova | velocidade 1.2, muito aguda e anasalada, irritante (opção C, aprovada) |
 
