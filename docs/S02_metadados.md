@@ -6,6 +6,7 @@
 
 **Nota de potencial viral:** 9/10 (gancho: relógio 3:00 + grito; identificação: discussões online; surpresa: estão em casa e o Avô ganha; partilha: debate ananás na pizza)
 **Chamada para ação (fim):** cartão "FOLLOW — so Grandpa doesn't win again" (+ FOLLOW → FOLLOWING)
+**Capa (escolhida pelo João):** B — Matchy em fúria, "3AM WAR" + "PINEAPPLE ON PIZZA?" (S02_capa_B_matchy.png)
 **Lip sync:** Rhubarb Lip Sync 1.14.0 (MIT), visemas A–H/X
 
 **Descrição (EN):**
