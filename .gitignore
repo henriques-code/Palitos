@@ -1,0 +1,10 @@
+frames*/
+*.wav
+*.mp3
+*.mp4
+*.png
+*.jpg
+*.onnx
+*.bin
+__pycache__/
+.env
