@@ -8,3 +8,6 @@ frames*/
 *.bin
 __pycache__/
 .env
+.freeso/
+*.key
+freesound_key.txt
