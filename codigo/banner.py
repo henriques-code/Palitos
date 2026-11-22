@@ -52,7 +52,7 @@ def banner_svg(guias=False):
     o.append(texto(W/2, 625, "PALITOONS", 132, fill="#FFFFFF", sw=22))
     # frases dos lados (computador e TV)
     o.append(pill(260, 650, 420, 190, "#FFD23F", ["ANIMATED", "COMEDY", "UNIVERSE"], K, 46))
-    o.append(pill(2300, 650, 420, 190, "#E3402F", ["NEW SHORTS", "EVERY DAY"], "#FFFFFF", 46))
+    o.append(pill(2300, 650, 420, 190, "#E3402F", ["NEW SHORTS", "EVERY WEEK"], "#FFFFFF", 46))
     o.append(pill(2300, 800, 400, 76, "#FFFFFF", ["@PalitoonsTV"], K, 40))
     o.append(pill(260, 800, 400, 76, "#FFFFFF", ["STICKVILLE"], K, 40))
     if guias:

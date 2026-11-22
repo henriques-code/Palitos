@@ -191,7 +191,66 @@ def _rua_frente(dx):
          f'<path d="M760,1520 h200" stroke="{K}" stroke-width="7"/><path d="M800,1470 l20,-40 h80 l20,40" fill="#3F7A3A" stroke="{K}" stroke-width="8"/>')
     return _g(dx, 1.3, o)
 
+def _produtos(x0, y, n, seed):
+    """Prateleira de produtos inventados (sem marcas reais)."""
+    cols = ("#E3402F", "#F2B95C", "#5A7BD6", "#7FA03A", "#FF7EB6", "#F4F1E8", "#8E5D38", "#34C6FF")
+    o = []
+    x = x0
+    for i in range(n):
+        c = cols[(i * 5 + seed) % len(cols)]; k = (i * 7 + seed) % 4
+        if k == 0:   # caixa
+            w, h = 62, 96; o.append(f'<rect x="{x}" y="{y-h}" width="{w}" height="{h}" rx="5" fill="{c}" stroke="{K}" stroke-width="5"/><rect x="{x+10}" y="{y-h+18}" width="{w-20}" height="22" rx="4" fill="#FFFFFF" opacity=".75"/>')
+        elif k == 1:  # garrafa
+            w, h = 40, 110; o.append(f'<path d="M{x+12},{y-h} h16 v18 q12,10 12,26 V{y} H{x} V{y-h+44} q0,-16 12,-26z" fill="{c}" stroke="{K}" stroke-width="5"/><rect x="{x+3}" y="{y-56}" width="34" height="22" fill="#FFFFFF" opacity=".7"/>')
+        elif k == 2:  # lata
+            w, h = 50, 70; o.append(f'<rect x="{x}" y="{y-h}" width="{w}" height="{h}" rx="8" fill="{c}" stroke="{K}" stroke-width="5"/><path d="M{x},{y-h+14} h{w} M{x},{y-14} h{w}" stroke="{K}" stroke-width="3" opacity=".5"/>')
+        else:         # saco de batatas
+            w, h = 70, 84; o.append(f'<path d="M{x+4},{y-h} h{w-8} l4,{h} h{-w}z" fill="{c}" stroke="{K}" stroke-width="5" stroke-linejoin="round"/><circle cx="{x+w/2}" cy="{y-h/2}" r="14" fill="#FFE27A" stroke="{K}" stroke-width="3"/>')
+        x += w + 10
+    return ''.join(o)
+
+def _supermercado(noite, uid, dx):
+    """Supermercado moderno de Stickville, zona de self-checkout (luz fluorescente fria)."""
+    far = _wall("#DCE7EA", stripe=False)
+    far += ''.join(f'<path d="M{X0},{y} H{X0+XW}" stroke="#C2D2D6" stroke-width="4"/>' for y in range(240, 1380, 90))
+    far += ''.join(f'<path d="M{x},240 V1380" stroke="#C2D2D6" stroke-width="4"/>' for x in range(-420, 1500, 120))
+    # corredores ao fundo: estantes com produtos
+    for sx in (-400, 260, 920):
+        far += (f'<rect x="{sx}" y="560" width="560" height="760" rx="10" fill="#E9EEF2" stroke="{K}" stroke-width="8"/>'
+                f'<rect x="{sx}" y="540" width="560" height="60" rx="8" fill="#5A7BD6" stroke="{K}" stroke-width="7"/>')
+        for k, sy in enumerate((780, 980, 1180)):
+            far += _produtos(sx + 22, sy, 7, sx // 10 + k * 3)
+            far += f'<rect x="{sx+8}" y="{sy}" width="544" height="18" fill="#B9C3D0" stroke="{K}" stroke-width="5"/>'
+    far += (f'<text x="-120" y="584" text-anchor="middle" font-family="Archivo Black" font-size="36" fill="#FFFFFF">SNACKS</text>'
+            f'<text x="540" y="584" text-anchor="middle" font-family="Archivo Black" font-size="36" fill="#FFFFFF">DRINKS</text>'
+            f'<text x="1200" y="584" text-anchor="middle" font-family="Archivo Black" font-size="36" fill="#FFFFFF">FROZEN</text>')
+    # lâmpadas fluorescentes
+    lights = ''.join(f'<rect x="{x}" y="120" width="300" height="34" rx="12" fill="#F7FFFF" stroke="{K}" stroke-width="6"/>' for x in (-360, 200, 760, 1320))
+    lights += (f'<defs><linearGradient id="fl{uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8FBFF" stop-opacity=".55"/>'
+               f'<stop offset="1" stop-color="#E8FBFF" stop-opacity="0"/></linearGradient></defs><rect x="{X0}" y="150" width="{XW}" height="700" fill="url(#fl{uid})"/>')
+    # placa pendurada e promoção
+    sign = (f'<path d="M330,0 V300 M750,0 V300" stroke="{K}" stroke-width="6"/>'
+            f'<rect x="230" y="300" width="620" height="170" rx="22" fill="#2E8B57" stroke="{K}" stroke-width="9"/>'
+            f'<text x="540" y="380" text-anchor="middle" font-family="Archivo Black" font-size="58" fill="#FFFFFF">SELF-CHECKOUT</text>'
+            f'<text x="540" y="440" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="38" fill="#D8FFE6">FASTER! (not really)</text>')
+    promo = (f'<g transform="rotate(-6 -120 760)"><rect x="-300" y="660" width="330" height="200" rx="14" fill="#FFE04A" stroke="{K}" stroke-width="8"/>'
+             f'<text x="-135" y="735" text-anchor="middle" font-family="Archivo Black" font-size="36" fill="#E2232E">BUY 1</text>'
+             f'<text x="-135" y="800" text-anchor="middle" font-family="Archivo Black" font-size="36" fill="#E2232E">GET 1 ANGRY</text></g>')
+    floor = (f'<rect x="{X0}" y="1380" width="{XW}" height="{H-1380}" fill="#C9CFD6"/>'
+             + ''.join(f'<rect x="{x}" y="{y}" width="120" height="90" fill="#B3BBC5"/>' for y in range(1380, H, 180) for x in range(-420 + (0 if (y // 180) % 2 else 120), 1500, 240))
+             + ''.join(f'<rect x="{x}" y="{y}" width="120" height="90" fill="#B3BBC5"/>' for y in range(1470, H, 180) for x in range(-420 + (120 if (y // 180) % 2 else 0), 1500, 240))
+             + f'<path d="M{X0},1380 H{X0+XW}" stroke="{K}" stroke-width="10"/>'
+             + f'<ellipse cx="540" cy="1640" rx="700" ry="60" fill="#FFFFFF" opacity=".25"/>')
+    return _g(dx, 0.25, far) + _g(dx, 0.4, lights) + _g(dx, 0.5, sign + promo) + floor + _night(noite * 0.5, uid)
+
+def _supermercado_frente(dx, noite=0.0):
+    # cestos empilhados no canto inferior esquerdo (primeiro plano)
+    o = ''.join(f'<path d="M{-380+k*10},{1760-k*26} h300 l-24,140 h-252z" fill="#E3402F" stroke="{K}" stroke-width="8" stroke-linejoin="round"/>' for k in range(3))
+    o += f'<path d="M-330,1700 q120,-90 220,0" stroke="{K}" stroke-width="10" fill="none"/>'
+    return _g(dx, 1.3, o)
+
 CENARIOS = {
+    "supermercado": (_supermercado, _supermercado_frente, "Supermercado: zona de self-checkout, estantes e luz fluorescente"),
     "cozinha":    (_cozinha,    _cozinha_frente,    "Cozinha com micro-ondas no 0:01 e frigorífico"),
     "sala":       (_sala,       _sala_frente,       "Sala com sofá vermelho e TV em primeiro plano"),
     "escola":     (_escola,     _escola_frente,     "Sala de aula com quadro e carteira (teste com F-)"),
