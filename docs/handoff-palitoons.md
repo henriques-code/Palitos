@@ -130,6 +130,7 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 | Gmail Palitoons | palitoons.tv@gmail.com (privado) |
 | Instagram | @palitoonstv; MBS business_id `1220343936988256`, asset_id `1368925856312124` |
 | TikTok | @palitoonstv, pessoal; nome muda a **28/11/2026** → "Palitoons • Stickman Comedy" |
+| Facebook | Página **Palitoons** criada 22/11/2026, ID `61596794613115` (https://www.facebook.com/profile.php?id=61596794613115), gerida pelo perfil pessoal do João (conta Meta joaopaulojesushenriques@gmail.com, sem amigos convidados); ligada ao IG @palitoonstv; no MBS o Reel publica em "Palitoons e palitoonstv" (asset 1490905350766758). Falta: e-mail de contacto na página (o João põe) |
 | Contacto público | jphcasa.criativa@gmail.com |
 | vidIQ | ligado (joaopaulojesushenriques@gmail.com); API de estatísticas atrasa 2–3 dias |
 | yutu | 0.11.1 em `C:\Users\Joaop\Yutu-palitoons\`, não configurado |
