@@ -37,7 +37,7 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 1. Palavra-código: começar todas as respostas com "Yes Boss!".
 2. "não vamos alterar nada de personalidades, vamos manter tudo como está na bíblia" (Bíblia v1).
 3. "manter sempre as mesmas personagens sem alterar nada, incluindo a voz de cada um".
-4. Vídeos "entre 15 e 45 segundos" (alvo aceite 18–28 s; ver secção 12 sobre 15–22 s).
+4. Vídeos "entre 15 e 45 segundos" → a 22/11 o João aprovou **15–22 s**.
 5. "Bom Gancho logo no primeiro segundo do vídeo" e "no final remata com o melhor".
 6. "Usa títulos simples e apelativos" (≤ 50 caracteres; dar 3 opções).
 7. "Coloca uma chamada para ação no final ("Segue para mais", "Parte 2 amanhã", etc.)".
@@ -107,6 +107,9 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 | YouTube "Utilização de IA" = Não; TikTok/Instagram rótulo IA = ligado | |
 | Legendas PT não precisas; só .srt EN | |
 | Público 13–34; personagens novas com regra | |
+| (22/11) Duração passa a **15–22 s** | S02 27,5 s ficou em 42,3% a continuar; mais curto = mais retenção e loop |
+| (22/11) **2 ganchos por episódio** (A/B); Instagram: os dois como Trial Reels (A 22:00, B 22:30), vencedor às 72 h; YouTube/TikTok/Facebook levam o A | testar o 1.º segundo |
+| (22/11) **Página de Facebook Palitoons** para Reels, ligada ao IG no MBS; Reel FB sai às 22:00 com o IG | +1 plataforma (720 publicações em 6 meses) |
 
 ## 7. Changed / rejected
 - ❌ Automação total por API por agora (OAuth Testing expira 7 dias; API TikTok só privado)
@@ -204,10 +207,7 @@ Estatísticas YouTube a 22/11 16:18: **1 108 visualizações**, **42,3% continua
 6. 28/11: mudar o nome do TikTok.
 
 ## 12. Open questions ⚠️
-- Encurtar o alvo de duração para 15–22 s? (recomendado: sim / manter 18–28 s)
-- Criar página de Facebook do Palitoons para Reels? (recomendado: sim / não)
 - 2 vídeos por dia no TikTok quando houver 7 de reserva? (recomendado: sim / não)
-- Testar 2 ganchos por episódio com Trial Reels? (recomendado: sim / não)
 - Instalar Google Drive para computador? (sim, guiar / não)
 
 ## 13. Re-attach checklist
