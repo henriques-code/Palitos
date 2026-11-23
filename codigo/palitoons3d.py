@@ -149,7 +149,35 @@ def teardrop(name,base,r,h,col,tilt=0.0,strength=1.3,dy=0.0):
     sphere(name+"_b",b,(r,r*0.8,r),col,0,mat=flat(col,strength))
     tip=b+Vector((math.sin(math.radians(tilt))*h,0,math.cos(math.radians(tilt))*h))
     cyl(name+"_p",b,tip,r*0.98,col,0,mat=flat(col,strength),r2=0.0)
+def flame_shape(name,pts,col,loc,scale,depth,extrude,outline=0.0,strength=1.4,sharp=()):
+    cu=bpy.data.curves.new(name,'CURVE'); cu.dimensions='2D'; cu.fill_mode='BOTH'
+    sp=cu.splines.new('BEZIER'); sp.bezier_points.add(len(pts)-1); sp.use_cyclic_u=True
+    for i,(x,y) in enumerate(pts):
+        bp=sp.bezier_points[i]; bp.co=(x*scale,y*scale,0)
+        bp.handle_left_type=bp.handle_right_type=('VECTOR' if i in sharp else 'AUTO')
+    cu.extrude=extrude; cu.bevel_depth=extrude*0.9; cu.bevel_resolution=4; cu.resolution_u=16
+    o=bpy.data.objects.new(name,cu); bpy.context.scene.collection.objects.link(o)
+    o.location=loc; o.rotation_euler=(math.radians(90),0,0)
+    o.data.materials.append(flat(col,strength))
+    bpy.context.view_layer.objects.active=o
+    for x in bpy.context.selected_objects: x.select_set(False)
+    o.select_set(True); bpy.ops.object.convert(target='MESH'); o=bpy.context.object
+    o.data.materials.append(outline_mat())
+    if outline:
+        md=o.modifiers.new("contorno","SOLIDIFY"); md.thickness=outline; md.offset=1; md.use_flip_normals=True; md.material_offset=1; md.use_rim=False
+    return _link(o)
+FLAME=[(0.0,0.0),(0.36,0.06),(0.46,0.28),(0.4,0.5),(0.3,0.64),(0.44,0.86),(0.2,0.76),(0.16,0.98),(0.04,1.24),
+       (-0.06,0.98),(-0.16,0.86),(-0.3,1.04),(-0.3,0.78),(-0.42,0.58),(-0.46,0.32),(-0.36,0.08)]
+FLAME_TIPS=(5,8,11)
 def flame(base,k=1.0):
+    """Chama do Matchy (v2): silhueta cartoon com 3 línguas, 3 camadas, volume e contorno."""
+    b=Vector(base)
+    flame_shape("chama_ext",FLAME,"#F2461C",(b.x,b.y+0.02,b.z-0.12*k),0.78*k,0,0.07*k,0.014,1.35,FLAME_TIPS)
+    flame_shape("chama_med",FLAME,"#FF9A1F",(b.x,b.y-0.07*k,b.z-0.08*k),0.56*k,0,0.05*k,0.0,1.45,FLAME_TIPS)
+    flame_shape("chama_int",FLAME,"#FFE27A",(b.x,b.y-0.13*k,b.z-0.04*k),0.32*k,0,0.035*k,0.0,1.6,FLAME_TIPS)
+    # faúlhas
+    for x,z,r in ((-0.42,0.95,0.035),(0.48,0.72,0.03),(0.3,1.18,0.025)): sphere("faulha",(b.x+x*k,b.y-0.05,b.z+z*k),(r,r,r),"#FFC23A",0,mat=flat("#FFC23A",1.6))
+def flame_old(base,k=1.0):
     """Chama do Matchy: 3 camadas (laranja, amarelo, branco-quente) com línguas tortas."""
     b=Vector(base)
     for t,dx,s in ((-24,-0.16,0.7),(0,0,1.0),(26,0.17,0.75)): teardrop(f"ch_o{t}",b+Vector((dx*k,0,0.1*k)),0.27*k*s,0.62*k*s,"#FF5A1F",t,1.4)
@@ -157,7 +185,7 @@ def flame(base,k=1.0):
     teardrop("ch_w",b+Vector((0,0,0.06*k)),0.09*k,0.22*k,"#FFF2A8",4,1.6,dy=-0.2*k)
 
 # ------------------------------------------------------------------ corpos
-def body_standard(sk,shirt,shirt_sh,pants,hip_z=0.86,sh_z=1.56,w=0.32,belly=0.0,hunch=0.0,shoes="#2A2A2A",stripes=None,hood=None,lean=0.0):
+def body_standard(sk,shirt,shirt_sh,pants,hip_z=0.86,sh_z=1.56,w=0.32,belly=0.0,hunch=0.0,shoes="#2A2A2A",stripes=None,hood=None,lean=0.0,shorts=None,legs=None,grain=None):
     """Tronco (camisa), pernas e sapatos. Devolve pontos dos ombros e topo do tronco."""
     tz=(hip_z+sh_z)/2; h=(sh_z-hip_z)
     rbox("tronco",(lean,0,tz),(w,0.22,h/2+0.04),shirt,0.022,bevel=0.14,rot=(math.radians(hunch),0,0))
@@ -170,11 +198,26 @@ def body_standard(sk,shirt,shirt_sh,pants,hip_z=0.86,sh_z=1.56,w=0.32,belly=0.0,
             torus("risca",(lean,0,z),1,0.03,stripes,scale=(w*1.03,0.245,1),rot=(0,0,0))
     if hood:
         sphere("capuz",(lean,0.16,sh_z+0.02),(w*0.85,0.16,0.12),hood,0.02)
-    # pernas
+    if grain:   # veios de madeira no tronco (corpo de pau)
+        for k,(x,z0,z1) in enumerate(((-0.14,hip_z+0.22,sh_z-0.2),(0.05,hip_z+0.3,sh_z-0.08),(0.18,hip_z+0.24,hip_z+0.5))):
+            pts=[(x+0.025*math.sin(i*1.3+k),z0+(z1-z0)*i/6) for i in range(7)]
+            cu=bpy.data.curves.new("veio",'CURVE'); cu.dimensions='3D'; sp=cu.splines.new('POLY'); sp.points.add(len(pts)-1)
+            for i,(xx,zz) in enumerate(pts): sp.points[i].co=(xx+lean,-0.235,zz,1)
+            cu.bevel_depth=0.009; cu.bevel_resolution=2
+            o=bpy.data.objects.new("veio",cu); bpy.context.scene.collection.objects.link(o); o.data.materials.append(flat(grain)); _link(o)
+    # pernas (calças) ou calções + pernas à vista
     for s in (-1,1):
         a=(s*w*0.5+lean,0,hip_z); b=(s*w*0.55,-0.02,0.12)
-        limb(f"perna{s}",a,b,0.075,pants,0.018)
+        if shorts:
+            knee=Vector(a).lerp(Vector(b),0.42)
+            limb(f"perna{s}",a,b,0.055,legs or WOOD,0.016)
+            cyl(f"calcao{s}",(a[0],a[1],hip_z+0.04),(knee.x*1.06,knee.y,knee.z),0.135,shorts,0.022,r2=0.15)
+        else:
+            limb(f"perna{s}",a,b,0.075,pants,0.018)
         shoe(f"sapato{s}",(b[0],b[1],0.0),shoes,1.0,dx=s*0.02)
+    if shorts:
+        rbox("calcoes",(lean,0,hip_z+0.02),(w*1.02,0.235,0.13),shorts,0.022,bevel=0.1)
+        rbox("cos",(lean,0,hip_z+0.14),(w*1.04,0.245,0.03),"#D9661E",0.015,bevel=0.025)
     shL=Vector((-w-0.02+lean,0,sh_z-0.08)); shR=Vector((w+0.02+lean,0,sh_z-0.08))
     return shL,shR,Vector((lean,0,sh_z))
 def arm(name,sh,hand_p,col,skin,r=0.06,bend=(0,-1,0),elbow_out=0.0,fist=False,point=None,hand_dir=None,sleeve_end=None):
@@ -190,7 +233,8 @@ def arm(name,sh,hand_p,col,skin,r=0.06,bend=(0,-1,0),elbow_out=0.0,fist=False,po
 # ------------------------------------------------------------------ PERSONAGENS
 def matchy():
     """MATCHY — o pavio curto. Cabeça de fósforo vermelha, chama que cresce com a raiva, mãos na cintura."""
-    shL,shR,top=body_standard(WOOD,"#2B2B2E","#18181A","#3B3B4F",w=0.3)
+    WD="#B9783F"   # madeira mais escura do que o pescoço
+    shL,shR,top=body_standard(WOOD,WD,"#9A6232",None,w=0.3,shorts="#FF8A1F",legs=WOOD,grain="#8E5A2B")
     # o pescoço É o pau do fósforo
     stick_neck(top,(0,0,2.1),0.075)
     hc=(0,0,2.5); r=(0.42,0.4,0.5)
@@ -210,7 +254,7 @@ def matchy():
     curve("veia",[(-1,0),(1,0)],"#FFD0C8",vp,vn,0.016,scale=0.07); curve("veia2",[(0,-1),(0,1)],"#FFD0C8",vp,vn,0.016,scale=0.07)
     # mãos na cintura (mania: injustiçado)
     for s,sh in ((-1,shL),(1,shR)):
-        arm(f"braco{s}",sh,(s*0.38,-0.05,1.0),"#2B2B2E",WOOD,bend=(s,0.2,0),fist=True)
+        arm(f"braco{s}",sh,(s*0.38,-0.05,1.0),WD,WOOD,bend=(s,0.2,0),fist=True)
     return dict(nome="MATCHY",pt="Fósforo",bg="#FFE1CF",frase="\"I'm totally calm. This is my calm face.\"",
                 traits=["Pavio curto: explode por tudo","A chama cresce com a raiva","Mãos na cintura quando injustiçado"])
 
