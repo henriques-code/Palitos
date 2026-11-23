@@ -185,7 +185,8 @@ def name_tag(who,lt,x=60,y=1640):
             f'<text x="56" y="72" font-family="Archivo Black" font-size="54" fill="{K}">{nm}</text></g>')
 
 # ---------------------------------------------------------------------------------
-SC=1.35
+SC=1.0     # v2 (23/11): bonecos inteiros e mais pequenos, bem dentro do cenário
+TOP=900; FEET=TOP+SC*544
 def actor(c,expr,arms,legs,tt,m=0.0,uid="a",cx=0,top=760,blink_off=0.0,bob=True,belly=0.0,shake=0.0):
     C=CHARS[c]; b,hands,jy=rig.body(c,0,322,arms,legs)
     if C.get("robot"): m=mnum(m)
@@ -245,7 +246,7 @@ def cam(content,cx,cy,vw,shake=0.0,tt=0.0):
     vh=vw*H/W; sx=shake*math.sin(tt*67); sy=shake*math.cos(tt*53)
     return f'<svg x="0" y="0" width="{W}" height="{H}" viewBox="{cx-vw/2+sx:.1f} {cy-vh/2+sy:.1f} {vw:.1f} {vh:.1f}" preserveAspectRatio="xMidYMid slice">{content}</svg>'
 
-OX,GX,BX=40,540,1040        # Olive, Gus, StickBot na sala de aula
+OX,GX,BX=230,560,880        # Olive, Gus, StickBot na sala de aula (corpo inteiro)
 def room(uid): return fundo("escola",0.0,0,uid)
 def desk(): return frente("escola",0.0,0)
 def T_of(i): return [x for x in timeline if x["id"]==i][0]
@@ -263,11 +264,24 @@ def belly_at(tt):
     if tt>=T_of("toot")["t0"]: return 0.15
     return 0.35+0.65*ease((tt-t0)/(t_over-t0))
 
-def classroom(tt,uid,gus_expr="strain",olive_expr="suspicious",bot_expr="neutral",mo=0.0,mg=0.0,mb=0.0,gus_arms=("clench","clench"),gus_legs="stand",gus_top=760,gshake=0.0,extra=''):
-    ol,_=actor("olive",olive_expr,("down","down"),"stand",tt,mo,uid+"o",OX,780,0.7)
-    bt,_=actor("stickbot",bot_expr,("down","hip"),"stand",tt,mb,uid+"b",BX,760,1.3)
+def school_desk(x,paper_on=True):
+    o=(f'<rect x="{x-150}" y="1290" width="300" height="34" rx="8" fill="#C9763A" stroke="{K}" stroke-width="8"/>'
+       f'<rect x="{x-130}" y="1322" width="18" height="110" fill="#55524B" stroke="{K}" stroke-width="6"/><rect x="{x+112}" y="1322" width="18" height="110" fill="#55524B" stroke="{K}" stroke-width="6"/>')
+    if paper_on: o+=f'<rect x="{x+40}" y="1276" width="80" height="20" rx="3" fill="#FFFFFF" stroke="{K}" stroke-width="4" transform="rotate(-4 {x+80} 1286)"/>'
+    return o
+def talk_arms(m,tt,a,b):   # gesto alterna enquanto fala
+    return a if (mnum(m)>0 and (tt*2.2)%2<1) else b
+def classroom(tt,uid,gus_expr="strain",olive_expr="suspicious",bot_expr="neutral",mo=0.0,mg=0.0,mb=0.0,gus_arms=("clench","clench"),gus_legs="stand",gus_top=None,gshake=0.0,extra='',olive_arms=None,bot_arms=None):
+    gus_top=TOP if gus_top is None else gus_top
+    oa=olive_arms or (talk_arms(mo,tt,("point","down"),("talk","down")) if mo else ("cross","cross"))
+    ba=bot_arms or (talk_arms(mb,tt,("talk","point"),("down","talk")) if mb else ("down","hip"))
+    ol,_=actor("olive",olive_expr,oa,"stand",tt,mo,uid+"o",OX,TOP,0.7)
+    bt,_=actor("stickbot",bot_expr,ba,"stand",tt,mb,uid+"b",BX,TOP,1.3)
     gs,_=actor("gus",gus_expr,gus_arms,gus_legs,tt,mg,uid+"g",GX,gus_top,0,True,belly_at(tt),gshake)
-    return room(uid)+ol+bt+gs+extra+desk()
+    return room(uid)+school_desk(OX)+school_desk(GX)+ol+bt+gs+extra+desk()
+def shot(w_,cx,vw,shake=0.0,tt=0.0):
+    vh=vw*H/W; cy=max(vh/2,FEET-0.30*vh)
+    return cam(w_,cx,cy,vw,shake,tt)
 
 def frame(f):
     tt=f/FPS; T=seg_at(tt); sc=T["scene"]; lt=tt-T["t0"]; dur=T["t1"]-T["t0"]; k=lt/max(dur,1e-6)
@@ -276,7 +290,7 @@ def frame(f):
     if sc=="flash":
         # gancho B: só imagem — barriga enorme, medidor a encher, alarme vermelho
         w_=classroom(tt,"fl",gshake=6)+light(0.1,1.0,tt,"fl")
-        P.append(cam(w_,GX,1180,560+60*k,10,tt))
+        P.append(shot(w_,GX,780-100*k,10,tt))
         P.append(gauge(0.6+0.4*eout(k/0.8)))
         P.append(f'<text x="540" y="420" text-anchor="middle" font-family="Archivo Black" font-size="96" fill="#FFE04A" stroke="{K}" stroke-width="4" opacity="{0.5+0.5*((tt*6)%1<0.5)}">⚠ WARNING ⚠</text>')
         if lt>dur-0.25: P.append(f'<rect width="{W}" height="{H}" fill="#FFFFFF" opacity="{(lt-(dur-0.25))/0.25*0.9:.2f}"/>')
@@ -284,69 +298,69 @@ def frame(f):
         # fotograma 0: grande plano do Gus a inchar e a suar + timer; a Olive avisa (whip-pan para ela a meio)
         m=mouth_at(T,"olive",tt)
         w_=classroom(tt,"w",mo=m,gshake=2+3*k)+light(0.22,0,tt,"w")
-        if k<0.5: P.append(cam(w_,GX,1180,520-40*k,0,tt))
+        if k<0.5: P.append(shot(w_,GX-60,820-40*k,0,tt))
         else:
-            j=ease((k-0.5)/0.18); P.append(cam(w_,GX+(OX+20-GX)*j,1180-140*j,520+40*j,0,tt))
+            j=ease((k-0.5)/0.18); P.append(shot(w_,GX-60+(OX+90-GX+60)*j,800,0,tt))
         if k<0.55: P.append(f'<g opacity="{1-ease((k-0.4)/0.15):.2f}"><g transform="translate(540,1560) rotate(-2)"><rect x="-440" y="-66" width="880" height="132" rx="30" fill="#FFE04A" stroke="{K}" stroke-width="10"/><text x="0" y="20" text-anchor="middle" font-family="Archivo Black" font-size="50" fill="#E2232E">ONE SOUND = EVERYONE FAILS</text></g></g>')
         tim=True; tag="olive" if k>=0.5 else None
     elif sc=="bot":
         m=mouth_at(T,"stickbot",tt)
         w_=classroom(tt,"b",mb=m,gshake=2)+light(0.22,0,tt,"b")
-        P.append(cam(w_,(GX+BX)/2+60,1150,900-80*k,0,tt)); tim=True; tag="stickbot"
+        P.append(shot(w_,(GX+BX)/2,900-60*k,0,tt)); tim=True; tag="stickbot"
     elif sc=="rumble":
         # barriga a roncar: zoom brusco na barriga, o Gus aperta-a
         w_=classroom(tt,"r",gus_expr="strain",gshake=6)+light(0.2,0.3*k,tt,"r")
-        P.append(cam(w_,GX,1330-100*k,560-120*ease(k),6,tt))
+        P.append(shot(w_,GX,780-120*ease(k),6,tt))
         P.append(burst(540,1500,"GRRRUMBLE",eout(lt/0.2)*(1-0.15*k),"#5A3A8A",-5,58)); cap=None; tim=True
     elif sc=="squeak":
         # chiado! todos olham para o Gus
         look=lt>0.3
-        w_=classroom(tt,"s",gus_expr="scared",olive_expr="angry" if look else "surprised",bot_expr="suspicious" if look else "surprised")+light(0.22,0,tt,"s")
-        P.append(cam(w_,GX,1150,980-60*k,8*max(0,1-lt/0.3),tt))
+        w_=classroom(tt,"s",gus_expr="scared",olive_expr="angry" if look else "surprised",bot_expr="suspicious" if look else "surprised",gus_arms=("shrug","shrug") if look else ("clench","clench"),olive_arms=("point","down") if look else ("down","down"),bot_arms=("down","point") if look else ("down","down"))+light(0.22,0,tt,"s")
+        P.append(shot(w_,540,1080,8*max(0,1-lt/0.3),tt))
         if lt<0.45: P.append(burst(540,1500,"SQUEAK!",eout(lt/0.12),"#E2232E",6))
-        if look: P.append(''.join(f'<path d="M{x},{1120} l{(GX-x)*0.25},20" stroke="#E2232E" stroke-width="10" stroke-linecap="round" opacity=".8"/>' for x in (180,900)))
+        if look: P.append(''.join(f'<path d="M{x},{1010} l{(GX-x)*0.25},20" stroke="#E2232E" stroke-width="10" stroke-linecap="round" opacity=".8"/>' for x in (250,840)))
         cap=None; tim=True
     elif sc=="chair":
         m=mouth_at(T,"stickbot",tt)
         w_=classroom(tt,"c",gus_expr="happy" if k>0.5 else "scared",bot_expr="neutral",mb=m)+light(0.25,0,tt,"c")
-        P.append(cam(w_,BX-120,1130,700,0,tt)); tag="stickbot"; tim=True
+        P.append(shot(w_,BX-150,820,0,tt)); tag="stickbot"; tim=True
     elif sc=="count":
         # 0:03… 0:02… 0:01 — três grandes planos cada vez mais apertados
         n=min(2,int(k*3)); txt=f"0:0{3-n}"
         w_=classroom(tt,"n",gus_expr="sick" if n==2 else "strain",gshake=4+4*n)+light(0.2,0.25*n,tt,"n")
-        P.append(cam(w_,GX,1060+40*n,600-110*n,3+3*n,tt))
+        P.append(shot(w_,GX,860-60*n,3+2*n,tt))
         P.append(timer_ui(txt,True,1-((k*3)%1),540,360,1.6)); cap=None
     elif sc=="over":
         m=mouth_at(T,"stickbot",tt)
         w_=classroom(tt,"o",gus_expr="surprised",bot_expr="happy",mb=m)+light(0.3,0,tt,"o")
-        P.append(cam(w_,(GX+BX)/2,1150,960,0,tt)); P.append(timer_ui("0:00",False,0,820,420)); tag="stickbot"
+        P.append(shot(w_,(GX+BX)/2-40,980,0,tt)); P.append(timer_ui("0:00",False,0,820,420)); tag="stickbot"
     elif sc=="didit":
         # o Gus salta de alegria
         m=mouth_at(T,"gus",tt); jump=-170*math.sin(math.pi*min(1,k*1.1))
-        w_=classroom(tt,"d",gus_expr="laugh",olive_expr="neutral",bot_expr="neutral",mg=m,gus_arms=("fist_up","fist_up"),gus_top=760+jump)+light(0.3,0,tt,"d")
-        P.append(cam(w_,GX,1080,760,0,tt)); tag="gus"
+        w_=classroom(tt,"d",gus_expr="laugh",olive_expr="neutral",bot_expr="neutral",mg=m,gus_arms=("fist_up","fist_up"),gus_top=TOP+jump)+light(0.3,0,tt,"d")
+        P.append(shot(w_,GX,920,0,tt)); tag="gus"
     elif sc=="toot":
         # aterragem: PFFRRT + nuvem verde (cartoon)
-        w_=classroom(tt,"t",gus_expr="embarrassed",olive_expr="surprised",bot_expr="surprised",gus_arms=("fist_up","fist_up"),extra=gas(GX,1520,k*1.4,tt,1.3))+light(0.2,0,tt,"t",0.12*k)
-        P.append(cam(w_,GX,1200,720+120*k,18*(1-k),tt))
+        w_=classroom(tt,"t",gus_expr="embarrassed",olive_expr="surprised",bot_expr="surprised",gus_arms=("fist_up","fist_up"),extra=gas(GX,1400,k*1.4,tt,1.1))+light(0.2,0,tt,"t",0.12*k)
+        P.append(shot(w_,GX,880+160*k,18*(1-k),tt))
         P.append(burst(540,330,"PFFRRRT!",1.25*eout(lt/0.15),"#3E7A1E",-6,70)); cap=None
     elif sc=="fail":
         # alarme do StickBot, papéis a voar com F
         m=mouth_at(T,"stickbot",tt)
         rr=random.Random(7)
         papers=''.join(paper(rr.uniform(-200,1300)+60*math.sin(tt*3+j), 1500-900*((k*1.2+j*0.13)%1.1), rr.uniform(-40,40)+tt*90*(1 if j%2 else -1),0.9,"F" if j%3==0 else None) for j in range(9))
-        w_=classroom(tt,"f",gus_expr="embarrassed",olive_expr="angry",bot_expr="angry",mb=m)+light(0.15,0.45,tt,"f")+gas(GX,1450,1.0,tt,1.2)+papers
-        P.append(cam(w_,(GX+BX)/2,1120,1000,4,tt)); tag="stickbot"
+        w_=classroom(tt,"f",gus_expr="embarrassed",olive_expr="angry",bot_expr="angry",mb=m,olive_arms=("facepalm","down"))+light(0.15,0.45,tt,"f")+gas(GX,1390,1.0,tt,1.1)+papers
+        P.append(shot(w_,540,1080,4,tt)); tag="stickbot"
     elif sc=="olive":
         # punchline visual: extreme close-up da Olive, impávida, com a nuvem a passar
         m=mouth_at(T,"olive",tt)
-        w_=classroom(tt,"v",gus_expr="embarrassed",olive_expr="neutral",mo=m,extra='')
-        w_+=gas(OX+260-120*k,1040,1.0,tt,1.0)+light(0.25,0,tt,"v",0.10)
-        P.append(cam(w_,OX+5,1000,420,0,tt)); tag="olive"
+        w_=classroom(tt,"v",gus_expr="embarrassed",olive_expr="neutral",mo=m,extra='',olive_arms=("cross","cross"))
+        w_+=gas(OX+230-110*k,1080,1.0,tt,0.8)+light(0.25,0,tt,"v",0.10)
+        P.append(shot(w_,OX+60,640,0,tt)); tag="olive"
     elif sc=="cta":
         # CTA pequeno sobre o grande plano do Gus a inchar outra vez: "RETAKE 0:20" (liga ao fotograma 0)
         w_=classroom(tt,"z",gshake=3)+light(0.22,0,tt,"z")
-        P.append(cam(w_,GX,1180,520,0,tt))
+        P.append(shot(w_,GX-60,820,0,tt))
         P.append(timer_ui("0:20",True,0.5+0.5*math.sin(tt*8),820,420))
         P.append(f'<text x="820" y="560" text-anchor="middle" font-family="Archivo Black" font-size="46" fill="#FFFFFF" stroke="{K}" stroke-width="3">RETAKE</text>')
         kk=eout(lt/0.2)
