@@ -24,16 +24,15 @@ SONS=os.environ.get("SONS",os.path.join(AQUI,'..','sons'))
 # ---------------------------------------------------------------------------------
 SEGS=[
  ("l1","hook","01_Fosforo","You.","You. If you laugh... I EXPLODE.","Tu. Se te rires... eu EXPLODO.",0.22),
- ("l1b","hook","01_Fosforo","If you laugh... I explode!","You. If you laugh... I EXPLODE.","Tu. Se te rires... eu EXPLODO.",0.25),
- ("l2","calm","01_Fosforo","This is my calm face.","This is my calm face.","Esta é a minha cara calma.",0.6),
+ ("l1b","hook","01_Fosforo","If you laugh... I explode!","You. If you laugh... I EXPLODE.","Tu. Se te rires... eu EXPLODO.",0.65),
  ("l3","gus1","04_Bufas","Nobody panic...","Nobody panic...","Ninguém entre em pânico...",None),
  ("f1","fart1",None,None,None,None,0.75),
  ("l4","notfunny","01_Fosforo","Not.","Not. Funny.","Não. Tem. Graça.",0.2),
  ("l4b","notfunny","01_Fosforo","Funny.","Not. Funny.","Não. Tem. Graça.",0.1),
- ("f2","fart2",None,None,None,None,2.2),
+ ("f2","fart2",None,None,None,None,2.5),
  ("l5","excuse","04_Bufas","Excuse me.","...Excuse me.","...Com licença.",None),
  ("pip","pip",None,None,None,None,0.85),
- ("l6","laugh","01_Fosforo","Pfft... ha ha ha ha!","Pfft— HAHAHA!",None,None),
+ ("l6","laugh","01_Fosforo","Ha ha ha ha!","HA HA HA HA!",None,None),
  ("boom","boom",None,None,None,None,0.8),
  ("hold","hold",None,None,None,None,0.35),
  ("l7","ash","01_Fosforo","That one doesn't count.","...That one doesn't count.","...Essa não conta.",0.15),
@@ -216,7 +215,7 @@ def flame_scaled(hx,hy,e):
     return f'<g transform="translate({cx},{cy}) scale({k:.3f}) translate({-cx},{-cy})">{_flame_plus(hx,hy,"neutral")}</g>'
 rig._flame=flame_scaled
 def flame_k(tt):
-    pts=[(0,1.3),(S("l2"),1.3),(S("f1",0.1),1.3),(S("f1",0.35),1.6),(S("l4"),1.65),(S("l4b",0.4),1.75),(S("f2",0.55),1.8),(S("f2",0.85),2.4),
+    pts=[(0,1.3),(S("l3",-0.6),1.3),(S("f1",0.1),1.3),(S("f1",0.35),1.6),(S("l4"),1.65),(S("l4b",0.4),1.75),(S("f2",0.55),1.8),(S("f2",0.85),2.4),
          (S("l5"),2.4),(S("pip",0.15),2.45),(S("pip",0.45),2.6),(S("l6"),2.65),(S("boom"),3.0)]
     if tt>=S("boom"): return 0.0
     for (a,ka),(b,kb) in zip(pts,pts[1:]):
@@ -226,7 +225,7 @@ def flame_k(tt):
 def agenda():
     A={}
     A["matchy"]=[(0,"determined",("hips","aim")),(S("l1b",0.8),"angry",("hips","aim")),
-        (S("l2"),"fakecalm",("hips","hips")),(S("l3"),"glare_l",("hips","hips")),(S("f1",0.15),"shocked",("down","down")),
+        (S("l3",-0.6),"fakecalm",("hips","hips")),(S("l3"),"glare_l",("hips","hips")),(S("f1",0.15),"shocked",("down","down")),
         (S("l4"),"angry",("clench","clench")),(S("l4b"),"angry",("clench","clench")),(S("f2"),"glare_l",("clench","clench")),(S("f2",0.6),"shake_calm",("clench","clench")),
         (S("l5"),"shake_calm",("clench","clench")),(S("pip",0.12),"holdin",("nose","clench")),
         (S("l6"),"laugh",("laughbelly","laughbelly")),(S("l6",0.6),"laugh",("fist_up","laughbelly"))]
@@ -249,9 +248,12 @@ def state(c,tt):
 BACK_FLOOR=1300           # linha de chão junto à parede do fundo (perspetiva)
 BW0,BW1,BT=150,930,380    # parede do fundo: x0, x1, topo
 DOOR_X0,DOOR_X1,DOOR_T=380,700,800
+ROCKET=lambda: (S("f2",0.55),1.4)     # a bufa-trompete dispara o elevador: 3 -> 99 andares
 def floor_num(tt):
+    a,d=ROCKET()
     if tt<S("l3",-0.5): return "2"
-    if tt<S("boom"): return "3"
+    if tt<a: return "3"
+    if tt<S("boom"): return str(min(99,int(3+96*ease((tt-a)/d))))
     return "?"
 def elevator_bg(tt,uid,door=0.0,flick=1.0):
     o=[]
@@ -290,7 +292,12 @@ def elevator_bg(tt,uid,door=0.0,flick=1.0):
     # portas (o corredor aparece quando abrem)
     dw=DOOR_X1-DOOR_X0; half=dw/2; op=door*half
     o.append(f'<rect x="{DOOR_X0}" y="{DOOR_T}" width="{dw}" height="{BACK_FLOOR-DOOR_T}" fill="url(#hall{uid})"/>')
-    o.append(f'<rect x="{DOOR_X0+40}" y="{DOOR_T+90}" width="120" height="150" fill="#9FD8FF" stroke="{K}" stroke-width="5"/>'
+    if tt>=S("boom"):   # andar 99: as portas abrem para o céu
+        o.append(f'<rect x="{DOOR_X0}" y="{DOOR_T}" width="{dw}" height="{BACK_FLOOR-DOOR_T}" fill="#7EC8FF"/>'
+                 f'<g fill="#FFFFFF" stroke="{K}" stroke-width="4"><ellipse cx="{DOOR_X0+90}" cy="{DOOR_T+130}" rx="60" ry="26"/><ellipse cx="{DOOR_X0+230}" cy="{DOOR_T+260}" rx="70" ry="28"/><ellipse cx="{DOOR_X0+120}" cy="{DOOR_T+400}" rx="55" ry="22"/></g>'
+                 f'<path d="M{DOOR_X0+250},{DOOR_T+90} l14,-8 14,8 -14,-4z" fill="{K}"/>')
+    else:
+        o.append(f'<rect x="{DOOR_X0+40}" y="{DOOR_T+90}" width="120" height="150" fill="#9FD8FF" stroke="{K}" stroke-width="5"/>'
              f'<path d="M{DOOR_X1-80},{BACK_FLOOR} v-70 q-30,-60 0,-120 q30,60 0,120" fill="#3E8E41" stroke="{K}" stroke-width="4"/>'
              f'<rect x="{DOOR_X1-100}" y="{BACK_FLOOR-60}" width="40" height="60" fill="#D9774A" stroke="{K}" stroke-width="4"/>')
     for sd,x0 in ((-1,DOOR_X0),(1,DOOR_X0+half)):
@@ -383,7 +390,7 @@ def fart_fx(tt,gx,view="front"):
         for j in range(3):
             r=(46+22*j)*eout(lt/0.5); o.append(cloud(max(110,hipx-30-35*j-25*lt),hipy-30-60*j-40*lt,r,max(0,0.95-lt/2.6)))
         if lt<1.2: o.append(''.join(f'<path d="M{hipx-40},{hipy+dy} h-{90+40*j}" stroke="{K}" stroke-width="6" stroke-linecap="round" opacity="{0.8*(1-lt/1.2):.2f}"/>' for j,dy in enumerate((-30,0,30))))
-    o.append(onoma("BRRRAAAP!",gx+60,hipy-500,tt-a,80,-5,"#9BD24A",1.4))
+    o.append(onoma("BRRRAAAP!",gx+40,hipy-345,tt-a,86,-5,"#9BD24A",1.4))   # mais baixo: o mostrador (3 -> 99) tem de se ver
     a=S("pip",0.08); lt=tt-a
     if 0<=lt<1.0: o.append(cloud(hipx-30,hipy-10-20*lt,14+8*eout(lt/0.3),max(0,0.9-lt)))
     o.append(onoma("pip.",gx-110,hipy-60,tt-a,44,-4,"#C9E68A",0.8))
@@ -482,8 +489,14 @@ def scene(tt):
     if a2<=tt<a2+0.6: flick=0.35 if int((tt-a2)*14)%2 else 1.0          # a luz pisca com a bufa-trompete
     if S("boom")<=tt<S("boom",0.5): flick=0.3 if int((tt-S("boom"))*16)%2 else 1.0
     W_=[elevator_bg(tt,uid,doors(tt),flick),floor_bg(uid,flick),phone_item(tt)]
+    ra,rd=ROCKET(); g=0.0
+    if ra<=tt<ra+rd: g=math.sin(math.pi*(tt-ra)/rd)          # força G: 0 -> 1 -> 0
+    if g>0:   # linhas de velocidade nas paredes laterais (o elevador sobe a disparar)
+        for j in range(10):
+            yy=((tt-ra)*2600+j*260)%1500+260; xx=[30,70,110,960,1010,1050,40,1040,90,990][j]
+            W_.append(f'<path d="M{xx},{yy:.0f} v{90+60*g:.0f}" stroke="#4E5A62" stroke-width="9" stroke-linecap="round" opacity="{0.8*g:.2f}"/>')
     # ---- Gus
-    gp=gus_pos(tt)
+    gp=gus_pos(tt); FX_TOP=""
     if gp:
         x,fl,gsc,walking=gp
         exG,armsG=state("gus",tt); mG=mouth_at(T,"gus",tt) if sid in("l3","l5") else 0.0
@@ -499,9 +512,10 @@ def scene(tt):
         if view=="front":
             if mG and armsG[1]=="belly": armsG=(arms_mix("wave","talk",0.5+0.5*math.sin(tt*6)) if sid=="l5" else armsG[0],armsG[1])
             if tt>=S("hold"): armsG=(arms_mix("wave","talk",0.5+0.5*math.sin(tt*14)),armsG[1])   # abana a mão (o cheiro)
+        if g>0: sq=(sq[0]*(1+0.14*g),sq[1]*(1-0.18*g))
         W_.append(f'<ellipse cx="{x:.0f}" cy="{fl+12:.0f}" rx="{130*gsc/SC:.0f}" ry="16" fill="#00000040"/>'+
                   actor_any("gus",view,exG,armsG,legs,tt,mG,"gs",x,fl,gsc,0.9,shake=shG,sq=sq,bob=not walking,phase=ph,flip=flip))
-        W_.append(fart_fx(tt,x,view))
+        FX_TOP=fart_fx(tt,x,view)
     # ---- Matchy / cinza
     FL["t"]=tt; FL["k"]=flame_k(tt)
     if tt<S("boom",0.25):
@@ -516,11 +530,13 @@ def scene(tt):
             sh=4; rot=-7-5*math.sin(tt*13)          # inclina-se para o lado do Gus (nada sai do quadro); sq=(1.04,0.95) if (tt*8)%1<0.5 else (0.98,1.02)
             if lt>0.5: legs="crouch"                                          # dobra-se a rir
         if sid=="boom": sq=(1+0.4*eout(lt/0.25),1+0.3*eout(lt/0.25)); sh=8
+        if g>0: sq=(sq[0]*(1+0.14*g),sq[1]*(1-0.18*g)); sh=max(sh,6*g)
         if view=="front" and mM and armsM[1] in("hips",): armsM=(armsM[0],arms_mix("hips","talk",0.5+0.5*math.sin(tt*6)))
         W_.append(f'<ellipse cx="{MX}" cy="{FLOOR+12}" rx="115" ry="16" fill="#00000040"/>'+actor_any("matchy",view,exM,armsM,legs,tt,mM,"mt",MX,FLOOR,SC,1.1,shake=sh,sq=sq,rot=rot,flip=flip))
     else:
         mA=mouth_at(T,"matchy",tt) if sid=="l7" else 0.0
         W_.append(ash(tt,mA))
+    W_.append(FX_TOP)                                                      # bufas e onomatopeias por cima das personagens
     if sid=="l6":                                                          # o riso lê-se sem som
         for j,(dx,dy,r) in enumerate(((-150,-560,-12),(130,-610,10),(-40,-700,-4))):
             W_.append(onoma("HA!",MX+dx,FLOOR+dy,lt-0.15*j,70-6*j,r,"#FFD23F",1.6))
@@ -550,7 +566,7 @@ def cta_card(tt):
 def frame(f):
     tt=f/FPS; world,T,sid,lt,dur,k=scene(tt)
     P=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',defs(),RINGGLOW]
-    cams={"l1":(MX,1150,1.0,0),"l1b":(MX,1150,1.0+0.03*ease(k),0),"l4b":(MX,1100,1.04,2*(1-min(1,lt/0.3))),"l2":(MX,1150,1.03,0),"l3":(420,1150,1.0+0.02*ease(k),0),"f1":(480,1150,1.02,2*(1-min(1,lt/0.3))),
+    cams={"l1":(MX,1150,1.0,0),"l1b":(MX,1150,1.0+0.03*ease(k),0),"l4b":(MX,1100,1.04,2*(1-min(1,lt/0.3))),"l3":(420,1150,1.0+0.02*ease(k),0),"f1":(480,1150,1.02,2*(1-min(1,lt/0.3))),
           "l4":(MX,1100,1.03,0),"f2":(500,1150,1.0+0.03*ease(k),3*(1-min(1,max(0,lt-0.55)/0.4)) if lt>0.55 else 0),"l5":(420,1150,1.02,0),
           "pip":(MX,1100,1.0+0.03*ease(k),0),"l6":(600,1100,1.03,4),"boom":(MX,1100,1.05,10*(1-min(1,lt/0.6))),"hold":(MX,1200,1.03,0),
           "l7":(MX,1200,1.04,0),"cta":(540,960,1.0,0)}
@@ -559,7 +575,7 @@ def frame(f):
     cap=T.get("en"); bottom=110
     if cap:
         c_,bottom=caption(cap,1.0 if T['id'] in('l1','l1b','l4b') else lt); P.append(c_)
-    tag={"l1":"matchy","l1b":"matchy","l4b":"matchy","l2":"matchy","l3":"gus","l4":"matchy","l5":"gus","l6":"matchy","l7":"matchy"}.get(sid)
+    tag={"l1":"matchy","l1b":"matchy","l4b":"matchy","l3":"gus","l4":"matchy","l5":"gus","l6":"matchy","l7":"matchy"}.get(sid)
     if tag: P.append(name_tag(tag,1.0 if sid in("l1","l1b","l4b") else lt,70,bottom+14))
     if sid=="cta": P.append(cta_card(tt))
     P.append('</svg>')
@@ -581,7 +597,7 @@ if MODO=='still':
     sys.exit()
 if MODO in('storyboard','animatic'):
     # quadros-chave por beat (com tempos escolhidos à mão para mostrar a ação); animatic = quadros fixos sobre o áudio final
-    keys=[(0.0,"l1 gancho"),(S("l1b",0.9),"l1b"),(S("l2",0.6),"l2 calma"),(S("l3",0.5),"l3 Gus entra"),(S("f1",0.25),"f1 PFFT"),
+    keys=[(0.0,"l1 gancho"),(S("l1b",0.9),"l1b"),(S("l3",0.5),"l3 Gus entra"),(S("f1",0.25),"f1 PFFT"),
           (S("l4b",0.3),"l4 Not funny"),(S("f2",0.4),"f2 baixa-se"),(S("f2",0.9),"f2 BRRRAP"),(S("l5",0.4),"l5 Excuse me"),
           (S("pip",0.35),"pip"),(S("l6",0.5),"l6 ri-se"),(S("boom",0.12),"BOOM"),(S("l7",0.6),"l7 cinza"),(S("cta",0.5),"CTA")]
     sb=os.path.join(OUT,'sb'); os.makedirs(sb,exist_ok=True)
