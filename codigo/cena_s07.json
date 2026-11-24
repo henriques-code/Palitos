@@ -1,0 +1,16 @@
+{
+  "saida": "render",
+  "formato": "mp4",
+  "fps": 30,
+  "duracao": 4.0,
+  "motor": "EEVEE",
+  "camara": {"zoom": [1.0, 1.04], "zoom_tipo": "dolly", "pan_px": [[-15, 0], [20, -15]], "suavizar": true,
+             "foco": "personagens", "desfoque": 1.4},
+  "neblina": {"cor": "#E8F4F0", "forca": 0.15},
+  "camadas": [
+    {"nome": "parede", "ficheiro": "camadas/parede.png", "prof": 9.0, "cobrir": true},
+    {"nome": "chao", "ficheiro": "camadas/chao.png", "prof": 7.2, "cobrir": true},
+    {"nome": "personagens", "ficheiro": "camadas/personagens/f0001.png", "prof": 6.0, "sequencia": true},
+    {"nome": "frente", "ficheiro": "camadas/frente.png", "prof": 3.6}
+  ]
+}
