@@ -1,0 +1,79 @@
+{
+ "duration_s": 28.744353741496596,
+ "loop_coverage": 1.0,
+ "uncovered_spans": [],
+ "max_info_gap_s": 3.03,
+ "max_info_gap_at_s": 7.23,
+ "info_events": [
+  0.0,
+  2.77,
+  2.85,
+  4.43,
+  7.23,
+  10.26,
+  10.34,
+  12.64,
+  14.94,
+  15.79,
+  17.14,
+  17.22,
+  20.15,
+  22.4,
+  23.65,
+  23.73,
+  26.59,
+  27.34
+ ],
+ "first_loop_open_s": 0.0,
+ "main_loop_closes_at_punch": true,
+ "long_secondary_loops": [
+  "O Matchy vai conseguir pagar?"
+ ],
+ "unclosed_loops": [],
+ "escalation_steps": 5,
+ "punch_words": 5,
+ "punch_pause_s": 1.495,
+ "punch_to_cta_s": 3.61,
+ "tail_after_punch_s": 2.31,
+ "gates": [
+  {
+   "gate": "duração 15–22 s",
+   "ok": false,
+   "detail": "28.74 s"
+  },
+  {
+   "gate": "conflito até 1 s",
+   "ok": true,
+   "detail": "1.º loop aos 0.00 s"
+  },
+  {
+   "gate": "rosto no fotograma 0",
+   "ok": false,
+   "detail": "fotograma 0 sem personagem"
+  },
+  {
+   "gate": "payoff fecha o loop principal",
+   "ok": true,
+   "detail": "O Matchy vai explodir?"
+  },
+  {
+   "gate": "nenhum loop por fechar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "payoff perto do fim",
+   "ok": true,
+   "detail": "punchline 3.6 s antes da CTA"
+  }
+ ],
+ "veto": true,
+ "_meta": {
+  "engine": "0.1.0",
+  "rules_wps_band": [
+   1.6,
+   2.6
+  ],
+  "evaluated_at": "2026-11-24T20:34:16+00:00"
+ }
+}

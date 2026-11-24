@@ -1,0 +1,63 @@
+# ⚠️ TESTE TÉCNICO DO MOTOR (PCE v1.0) — NÃO É UM EPISÓDIO, NÃO PUBLICAR.
+# Serve para provar a frente Produção: episódio em YAML → vozes + lip sync → cenário em cache →
+# personagens vetoriais → MP4, e a frente Aprendizagem: notas + Audience + Early Exit no mesmo passo.
+id: T0001
+title: "Teste do motor (não publicar)"
+seed: 11
+scene: {environment: escola, night: 0.0}
+scale: 0.95                     # ~25% da altura do ecrã, corpo inteiro
+cast:
+  olive:    {x: 230}
+  gus:      {x: 540}
+  stickbot: {x: 850}
+
+beats:
+  - id: b1
+    line: {who: olive, text: "One sound, and we ALL fail."}
+    expr: {olive: determined, gus: scared, stickbot: neutral}
+    arms: {olive: [hips, point]}
+    camera: push
+  - id: b2
+    pause: 0.8
+    expr: {gus: fakecalm, olive: suspicious}
+    camera: snap
+    focus: gus
+    sfx: cartoon/apito_sobe.wav
+    caption: "(belly rumbling)"
+  - id: b3
+    line: {who: stickbot, text: "Silence level: PERFECT."}
+    expr: {stickbot: happy, gus: fakecalm}
+    camera: full
+  - id: b4
+    pause: 0.7
+    expr: {gus: pop, olive: shocked, stickbot: surprised}
+    hop: [gus]
+    camera: snap
+    focus: gus
+    sfx: cartoon/boing.wav
+  - id: b5
+    line: {who: olive, text: "Wow."}
+    expr: {olive: deadpan, gus: embarrassed, stickbot: neutral}
+    arms: {olive: [cross, cross]}
+    camera: push
+
+cta: {text: "PCE TEST", seconds: 1.2}
+
+story:                          # mesmo esquema da base de conhecimento (knowledge/episodes/*/card.yaml)
+  id: T0001
+  title: "Teste do motor"
+  status: draft
+  hook: {type: stakes_rule, text: "One sound, and we ALL fail.", face_frame0: true, caption_frame0: true, intensity: 0.7}
+  conflict: "Teste: o Gus tem de aguentar o gás"
+  curiosity:
+    device: none
+    loops:
+      - {q: "O Gus aguenta?", open: 0.0, close: null, main: true}   # fechado pelo builder na punchline
+  escalation: ["rumble", "pop"]
+  twist: {type: none, text: "", recontextualizes: false}
+  punchline: {text: "Wow.", at: null}                                  # preenchido pelo builder
+  payoff: {valence_flip: false, reaction_intensity: 0.6, sfx: true, camera_accent: true}
+  final: {type: freeze_reaction, cta_start: null}                      # preenchido pelo builder
+  gags: 2
+  hidden_details: 0
+  beats: {b1: hook, b2: escalation, b3: setup, b4: escalation, b5: payoff, cta: cta}

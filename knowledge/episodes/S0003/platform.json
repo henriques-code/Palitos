@@ -1,0 +1,6 @@
+{"readings": [
+ {"date": "2026-11-23", "platform": "youtube",   "views": 219, "avg_view_duration_s": null, "pct_viewed": null, "likes": null, "comments": null, "source": "handoff #8/#10 (análise 23/11)"},
+ {"date": "2026-11-23", "platform": "instagram", "views": 504, "avg_view_duration_s": null, "pct_viewed": null, "likes": null, "comments": null, "source": "handoff #8/#10 (análise 23/11)"},
+ {"date": "2026-11-23", "platform": "tiktok",    "views": 124, "avg_view_duration_s": null, "pct_viewed": null, "likes": null, "comments": null, "source": "handoff #8/#10 (análise 23/11)"},
+ {"date": "2026-11-23", "platform": "facebook",  "views": null, "avg_view_duration_s": null, "pct_viewed": null, "likes": null, "comments": null, "source": "sem dado"}
+]}

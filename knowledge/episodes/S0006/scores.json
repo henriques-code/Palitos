@@ -1,0 +1,278 @@
+{
+ "hook": {
+  "value": 94.8,
+  "components": [
+   {
+    "name": "rosto no fotograma 0",
+    "weight": 20,
+    "score": 1.0,
+    "measured": true
+   },
+   {
+    "name": "conflito até 1 s",
+    "weight": 20,
+    "score": 1.0,
+    "measured": 0.0
+   },
+   {
+    "name": "1.ª fala até 0,5 s",
+    "weight": 15,
+    "score": 1.0,
+    "measured": 0.03
+   },
+   {
+    "name": "intensidade 0–1 s",
+    "weight": 15,
+    "score": 1.0,
+    "measured": 0.8
+   },
+   {
+    "name": "movimento no 1.º segundo",
+    "weight": 10,
+    "score": 0.48,
+    "measured": 0.0072
+   },
+   {
+    "name": "legenda no fotograma 0",
+    "weight": 10,
+    "score": 1.0,
+    "measured": true
+   },
+   {
+    "name": "premissa ≤ 8 palavras",
+    "weight": 10,
+    "score": 1.0,
+    "measured": 5
+   }
+  ]
+ },
+ "curiosity": {
+  "value": 100.0,
+  "components": [
+   {
+    "name": "cobertura de loops",
+    "weight": 30,
+    "score": 1.0,
+    "measured": 0.868
+   },
+   {
+    "name": "ritmo de informação",
+    "weight": 25,
+    "score": 1.0,
+    "measured": 3.3
+   },
+   {
+    "name": "duração dos loops",
+    "weight": 15,
+    "score": 1.0,
+    "measured": {
+     "longos": [],
+     "principal_fecha": true
+    }
+   },
+   {
+    "name": "dispositivo de progresso",
+    "weight": 15,
+    "score": 1.0,
+    "measured": "counter"
+   },
+   {
+    "name": "escalada",
+    "weight": 15,
+    "score": 1.0,
+    "measured": 3
+   }
+  ]
+ },
+ "retention": {
+  "value": 79.9,
+  "components": [
+   {
+    "name": "tempo parado máximo",
+    "weight": 30,
+    "score": 0.667,
+    "measured": 1.8333
+   },
+   {
+    "name": "progressão/escalada",
+    "weight": 20,
+    "score": 1.0,
+    "measured": 3
+   },
+   {
+    "name": "movimento contínuo",
+    "weight": 15,
+    "score": 0.582,
+    "measured": 0.6618
+   },
+   {
+    "name": "mudanças de plano / 10 s",
+    "weight": 15,
+    "score": 1.0,
+    "measured": 5.4446
+   },
+   {
+    "name": "intervalo sem fala",
+    "weight": 10,
+    "score": 0.616,
+    "measured": 3.46
+   },
+   {
+    "name": "ritmo de fala",
+    "weight": 10,
+    "score": 1.0,
+    "measured": 1.828
+   }
+  ]
+ },
+ "payoff": {
+  "value": 99.9,
+  "components": [
+   {
+    "name": "posição (≤ 3 s antes da CTA)",
+    "weight": 20,
+    "score": 1.0,
+    "measured": 2.78
+   },
+   {
+    "name": "contraste",
+    "weight": 25,
+    "score": 1.0,
+    "measured": {
+     "viragem": true,
+     "reação": 0.9
+    }
+   },
+   {
+    "name": "fecha o loop principal",
+    "weight": 20,
+    "score": 1.0,
+    "measured": true
+   },
+   {
+    "name": "punchline curta",
+    "weight": 15,
+    "score": 1.0,
+    "measured": 3
+   },
+   {
+    "name": "pausa antes do golpe",
+    "weight": 10,
+    "score": 0.987,
+    "measured": 0.608
+   },
+   {
+    "name": "pontuação SFX + câmara",
+    "weight": 10,
+    "score": 1.0,
+    "measured": {
+     "sfx": true,
+     "câmara": true
+    }
+   }
+  ]
+ },
+ "rewatch": {
+  "value": 87.0,
+  "components": [
+   {
+    "name": "final em loop",
+    "weight": 25,
+    "score": 0.5,
+    "measured": "in_world_cta"
+   },
+   {
+    "name": "twist que muda o início",
+    "weight": 25,
+    "score": 1.0,
+    "measured": true
+   },
+   {
+    "name": "densidade de piadas / 10 s",
+    "weight": 15,
+    "score": 1.0,
+    "measured": 2.72
+   },
+   {
+    "name": "detalhes escondidos",
+    "weight": 15,
+    "score": 1.0,
+    "measured": 3
+   },
+   {
+    "name": "duração curta",
+    "weight": 10,
+    "score": 0.946,
+    "measured": 18.38
+   },
+   {
+    "name": "CTA que não mata o loop",
+    "weight": 10,
+    "score": 1.0,
+    "measured": 1.4
+   }
+  ]
+ },
+ "emotion": {
+  "value": 100.0,
+  "components": [
+   {
+    "name": "mudanças de expressão / s",
+    "weight": 35,
+    "score": 1.0,
+    "measured": 1.469
+   },
+   {
+    "name": "variedade de expressões",
+    "weight": 25,
+    "score": 1.0,
+    "measured": 12
+   },
+   {
+    "name": "intensidade da reação final",
+    "weight": 25,
+    "score": 1.0,
+    "measured": 0.9
+   },
+   {
+    "name": "intensidade do gancho",
+    "weight": 15,
+    "score": 1.0,
+    "measured": 0.8
+   }
+  ]
+ },
+ "quality": {
+  "value": 100.0,
+  "components": [
+   {
+    "name": "duração dentro da regra",
+    "weight": 40,
+    "score": 1.0,
+    "measured": 18.38
+   },
+   {
+    "name": "sem cortes secos (doc 06)",
+    "weight": 30,
+    "score": 1.0,
+    "measured": 0
+   },
+   {
+    "name": "sem cartão final parado",
+    "weight": 30,
+    "score": 1.0,
+    "measured": "in_world_cta"
+   }
+  ]
+ },
+ "PRI": 92.7,
+ "quality_gate_ok": true,
+ "_meta": {
+  "engine": "0.1.0",
+  "rules_wps_band": [
+   1.6,
+   2.6
+  ],
+  "evaluated_at": "2026-11-24T20:34:16+00:00"
+ }
+}

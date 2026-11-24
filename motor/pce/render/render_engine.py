@@ -19,6 +19,8 @@ from collections import OrderedDict
 from dataclasses import dataclass, field
 from typing import Any, Optional, Protocol
 
+import numpy as np
+
 from .encoder import FFmpegPipe
 from .rsvg import png_to_array, svg_to_png
 
@@ -78,6 +80,15 @@ def _raster(f: int) -> tuple[int, bytes, bool]:
     return f, png, False
 
 
+def _rgb(f: int) -> tuple[int, bytes, bool]:
+    """Fontes por camadas (episódios YAML): o processo devolve o fotograma RGB já composto."""
+    arr = _SRC.frame_rgb(f)
+    if (arr.shape[1], arr.shape[0]) != _OUT_SIZE:
+        from PIL import Image
+        arr = np.asarray(Image.fromarray(arr).resize(_OUT_SIZE, Image.LANCZOS))
+    return f, arr.tobytes(), False
+
+
 def _job_png(args: tuple[int, str]) -> tuple[int, bool]:
     f, out_dir = args
     f, png, hit = _raster(f)
@@ -87,13 +98,16 @@ def _job_png(args: tuple[int, str]) -> tuple[int, bool]:
 
 
 def _job_bytes(f: int) -> tuple[int, bytes, bool]:
+    if hasattr(_SRC, "frame_rgb"):
+        return _rgb(f)
     return _raster(f)
 
 
 # ---------------------------------------------------------------- API
 def render(spec: SourceSpec, *, png_dir: Optional[str] = None, mp4: Optional[str] = None,
            audio: Optional[str] = None, frames: Optional[range] = None, workers: Optional[int] = None,
-           out_size: Optional[tuple[int, int]] = None, crf: int = 20, preset: str = "medium") -> RenderStats:
+           out_size: Optional[tuple[int, int]] = None, crf: int = 20, preset: str = "medium",
+           collect_gray: Optional[list] = None) -> RenderStats:
     """Renderiza fotogramas de `spec` para uma pasta de PNGs e/ou um MP4 (pipe)."""
     if not png_dir and not mp4:
         raise ValueError("indicar png_dir e/ou mp4")
@@ -109,11 +123,20 @@ def render(spec: SourceSpec, *, png_dir: Optional[str] = None, mp4: Optional[str
         if mp4:
             enc = FFmpegPipe(mp4, probe.fps, size, audio=audio, crf=crf, preset=preset)
             try:
-                for f, png, hit in pool.imap(_job_bytes, frames, chunksize=chunk):
+                rgb_src = hasattr(probe, "frame_rgb")
+                for f, payload, hit in pool.imap(_job_bytes, frames, chunksize=chunk):
+                    if rgb_src:
+                        arr = np.frombuffer(payload, np.uint8).reshape(size[1], size[0], 3)
+                    else:
+                        arr = png_to_array(payload, "RGB")
                     if png_dir:
-                        with open(os.path.join(png_dir, f"f{f:04d}.png"), "wb") as fh:
-                            fh.write(png)
-                    enc.write(png_to_array(png, "RGB"))
+                        from PIL import Image
+                        Image.fromarray(arr).save(os.path.join(png_dir, f"f{f:04d}.png"))
+                    if collect_gray is not None:
+                        from PIL import Image
+                        collect_gray.append(np.asarray(Image.fromarray(arr).convert("L").resize((270, 480), Image.BILINEAR),
+                                                       np.float32) / 255.0)
+                    enc.write(arr)
                     stats.frames += 1
                     stats.cache_hits += hit
                 enc.close()

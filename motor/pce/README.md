@@ -2,7 +2,9 @@
 
 Motor de Shorts orientado para a **retenção**, construído sobre o motor 2D aprovado (`codigo/rig.py` + `codigo/rig_plus.py`).
 
-- Arquitetura: [`architecture.md`](architecture.md) (v1.2)
+- **Diretrizes permanentes: [`DIRETRIZES.md`](DIRETRIZES.md)** (ler primeiro)
+- Arquitetura: [`architecture.md`](architecture.md)
+- Versões: [`versoes/`](versoes/) (apresentação antes de cada versão)
 - Roadmap: [`ROADMAP.md`](ROADMAP.md)
 - Fase 0: [`FASE0_inventario.md`](FASE0_inventario.md)
 - Fase 1: [`RELATORIO_S03_S05_S06.md`](RELATORIO_S03_S05_S06.md) (benchmark S06 + padrões de retenção)
@@ -25,6 +27,13 @@ python -m pce golden /caminho/S06/frames /caminho/S06_pce
 
 # 4) métricas de retenção (lógicas + píxeis)
 python -m pce analyze short06_views.py /caminho/S06 --png /caminho/S06_pce --json S06_metricas.json
+
+# episódio novo em YAML (áudio + MP4 + métricas + notas num só comando)
+python -m pce produce ../episodes/T0001_teste_motor.yaml --out out/T0001
+
+# aprendizagem contínua: notas + Audience + Early Exit → base de conhecimento; relatório dos vencedores
+python -m pce learn S0003 S0005 S0006
+python -m pce winners          # → knowledge/WINNERS_REPORT.md
 
 # testes
 python -m pytest -q pce/tests

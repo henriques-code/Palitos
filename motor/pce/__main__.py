@@ -4,6 +4,9 @@
                               [--workers N] [--scale 0.5] [--from A --to B]
   python -m pce golden <dir_a> <dir_b> [--json FILE]
   python -m pce analyze <script> <out_dir> --png DIR [--json FILE]
+  python -m pce learn S0003 S0005 S0006     (aprendizagem: notas + Audience + Early Exit)
+  python -m pce winners [--print]           (Growth Director → WINNERS REPORT)
+  python -m pce produce episodes/T0001_teste_motor.yaml [--out DIR] [--workers N]
 
 Correr a partir de PALITOS/motor (para o pacote `pce` estar no caminho).
 """
@@ -67,6 +70,64 @@ def cmd_analyze(a) -> int:
     return 0
 
 
+def cmd_learn(a) -> int:
+    from .growth.learn import learn
+    for ep in a.ids:
+        print(json.dumps(learn(ep), ensure_ascii=False))
+    return 0
+
+
+def cmd_catalog(a) -> int:
+    from .growth.catalog import rebuild
+    print(rebuild())
+    return 0
+
+
+def cmd_winners(a) -> int:
+    from .growth.growth_director import build_report
+    out = build_report()
+    print(out if a.print else "knowledge/WINNERS_REPORT.md atualizado")
+    return 0
+
+
+def cmd_produce(a) -> int:
+    """Frente Produção + Aprendizagem no mesmo passo: YAML → áudio → MP4 → métricas → notas."""
+    import time
+    import numpy as np
+    from .production.episode import load_spec, build_audio
+    from .production.frame_source import YamlSpec
+    from .metrics import logical, pixel
+    spec = load_spec(a.episode)
+    out = os.path.abspath(a.out or os.path.join("out", spec.id))
+    os.makedirs(out, exist_ok=True)
+    t0 = time.perf_counter()
+    if a.force_audio or not os.path.exists(os.path.join(out, "timeline.json")):
+        build_audio(spec, out)
+    t_audio = time.perf_counter() - t0
+    with open(os.path.join(out, "timeline.json"), encoding="utf-8") as f:
+        tl = json.load(f)
+    viol = rules.check_duration(tl["DUR"])
+    gray: list = []
+    mp4 = os.path.join(out, f"{spec.id}.mp4")
+    st = render_engine.render(YamlSpec(os.path.abspath(a.episode), out), mp4=mp4,
+                              audio=os.path.join(out, "master.wav"), workers=a.workers, collect_gray=gray)
+    lg = logical.analyze_segments(tl["timeline"], tl["DUR"])
+    px_rep, motion = pixel.analyze(np.stack(gray), spec.fps)
+    metrics = {"episode": spec.id, "logical": lg.to_json(), "pixel": px_rep.to_json()}
+    with open(os.path.join(out, "metrics.json"), "w", encoding="utf-8") as f:
+        json.dump(metrics, f, ensure_ascii=False, indent=1)
+    with open(os.path.join(out, "motion.json"), "w") as f:
+        json.dump([round(float(x), 5) for x in motion], f)
+    report = {"episode": spec.id, "mp4": mp4, "duration_s": round(tl["DUR"], 3),
+              "rules_violations": [v.detail for v in viol], "master": tl.get("master"), "sfx": tl.get("sfx"),
+              "audio_s": round(t_audio, 1), "render": st.to_json()}
+    if spec.story:
+        from .growth.learn import learn_produced
+        report["learning"] = learn_produced(spec, out)
+    print(json.dumps(report, ensure_ascii=False, indent=1, default=float))
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="pce", description="Palitoons Cinematic Engine")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -87,6 +148,20 @@ def main(argv=None) -> int:
     z.add_argument("script"); z.add_argument("out_dir"); z.add_argument("--png", required=True)
     z.add_argument("--json"); z.add_argument("--env", action="append")
     z.set_defaults(fn=cmd_analyze)
+
+    l = sub.add_parser("learn", help="avalia episódios e guarda notas na base de conhecimento")
+    l.add_argument("ids", nargs="+", help="ex.: S0003 S0005 S0006")
+    l.set_defaults(fn=cmd_learn)
+    c = sub.add_parser("catalog", help="regenera knowledge/catalog.sqlite a partir dos ficheiros")
+    c.set_defaults(fn=cmd_catalog)
+    w = sub.add_parser("winners", help="Growth Director: gera knowledge/WINNERS_REPORT.md")
+    w.add_argument("--print", action="store_true")
+    w.set_defaults(fn=cmd_winners)
+
+    pr = sub.add_parser("produce", help="produz um episódio YAML (áudio + MP4 + métricas + notas)")
+    pr.add_argument("episode"); pr.add_argument("--out"); pr.add_argument("--workers", type=int)
+    pr.add_argument("--force-audio", action="store_true")
+    pr.set_defaults(fn=cmd_produce)
 
     a = p.parse_args(argv)
     return a.fn(a)

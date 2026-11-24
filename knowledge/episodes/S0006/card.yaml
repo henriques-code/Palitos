@@ -1,0 +1,34 @@
+# Base de conhecimento — S06 v2 "StickBot got me 1M views" (publicado 23/11/2026). Tempos do timeline.json (Fase 1).
+id: S0006
+title: "StickBot got me 1M views"
+status: published
+published: 2026-11-23
+script: short06_views.py
+cast: [lexi, stickbot, olive]
+environment: estudio_lexi
+hook:
+  type: demand_impossible
+  text: "StickBot! One MILLION views. NOW!"
+  face_frame0: true
+  caption_frame0: true
+  intensity: 0.8
+conflict: "A Lexi exige 1 milhão de views já; o StickBot cumpre à letra"
+curiosity:
+  device: counter
+  device_span: [4.37, 7.73]      # 3 → 1.000.000
+  loops:
+    - {q: "Ela vai chegar a 1M?", open: 0.0, close: 7.73}
+    - {q: "Quem viu o vídeo?", open: 9.61, close: 14.2, main: true}
+escalation: ["contador a subir", "dança", "I'M FAMOUS!"]
+twist:
+  type: reveal_recontextualize
+  text: "'Analyzing... Viewers: ONE.' → 'It was ME.'"
+  at: 11.4
+  recontextualizes: true
+punchline: {text: "It was ME.", at: 14.2}
+payoff: {valence_flip: true, reaction_intensity: 0.9, sfx: true, camera_accent: true}
+final: {type: in_world_cta, cta_start: 16.98, text: "Monitor: BE VIEWER #2 · FOLLOW"}
+gags: 5
+hidden_details: 3              # "REPLAY ×", cartaz #CONTENT, troféu #1
+beats: {l1: hook, l2: setup, tap: escalation, l3: escalation, door: turn, l4: turn, l5: twist,
+        beat: twist, l6: payoff, react: reaction, cta: cta}

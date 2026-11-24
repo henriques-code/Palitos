@@ -1,6 +1,6 @@
 # PALITOONS CINEMATIC ENGINE (PCE) — Arquitetura v1.0
 
-> Documento de arquitetura · 24/11/2026 · Estado: **v1.0 aprovada ("OK arquitetura") · v1.1 aprovada ("OK v1.1") · v1.2 = Story Director + Audience Director + 4 scores de narrativa + retenção acima do visual (24/11)**
+> Documento de arquitetura · 24/11/2026 · Estado: **v1.0 aprovada ("OK arquitetura") · v1.1 aprovada ("OK v1.1") · v1.2 = Story Director + Audience Director + 4 scores de narrativa + retenção acima do visual · v1.3 = diretrizes permanentes, duas frentes, Growth Director, aprendizagem contínua, Early Exit Detector (24/11)**
 > Inventário do motor atual: [`FASE0_inventario.md`](FASE0_inventario.md)
 > Base: motor 2D atual (`rig.py` + `rig_plus.py`, "OK toque" de 23/11). **Sem 3D, sem Blender, sem Grease Pencil** (regra 26).
 > Formato de saída: 1080×1920, **30 fps**, H.264, 15–22 s.
@@ -8,6 +8,8 @@
 ---
 
 ## 0. Resumo executivo
+
+> **Diretrizes permanentes (24/11/2026) — ler primeiro: [`DIRETRIZES.md`](DIRETRIZES.md).** O motor existe para maximizar **retenção e crescimento**, não a qualidade técnica; a retenção vence qualquer conflito; o **Story Director manda sobre os departamentos visuais**; o motor evolui em **duas frentes paralelas (Aprendizagem + Produção)** e nenhuma fase pode atrasar a produção de episódios.
 
 O PCE é um **estúdio de animação dentro de um programa**. Cada "departamento" de um estúdio profissional é um **Director**: um módulo Python independente que recebe o guião estruturado do episódio, toma decisões e escreve-as numa **linha temporal comum**. No fim, um único **Render Engine** desenha os fotogramas e um **Sound Director** monta o áudio sincronizado ao fotograma.
 
@@ -1005,7 +1007,7 @@ Medidas **por cena** (= beat do guião) e por **janelas de 1 s**, a partir de du
 | **Frequência de expressões** (EF) | Mudanças de expressão por personagem visível por segundo | Lógica | Quem fala **≥ 0,4/s**; quem ouve reage **≥ 1×** a cada fala do outro |
 | **Frequência de mudança de plano** (SF) | (Cortes + movimentos de câmara) por 10 s | Lógica | **3–6 por 10 s** (um corte a cada ~2–3,5 s) |
 | **Tempo morto** (DT) | Maior janela sem soma de mudança ≥ 1,0 (secção 11.3) | Lógica + píxeis | **≤ 1,5 s** (limite duro 2,0 s) |
-| **Ritmo de fala** (WPS) | Palavras por segundo de fala | Lógica | **2,3–3,5** |
+| **Ritmo de fala** (WPS) | Palavras por segundo de fala | Lógica | **1,6–2,6** (OK do João, 24/11) |
 | **Presença de rosto** | % de fotogramas com ≥ 1 rosto visível | Lógica | **≥ 95%** |
 | **Gancho** | Rosto no fotograma 0; tempo até à 1.ª fala/ação; intensidade emocional em 0–1 s | Lógica | Rosto = sim; **≤ 0,5 s**; intensidade **≥ 0,7** |
 | **Posição do payoff** | Tempo do pico emocional/cómico em relação ao fim | Lógica | Nos **últimos 3 s antes da CTA** |
@@ -1268,6 +1270,84 @@ Nos Shorts, as revisualizações contam como views. Um episódio que se vê duas
 
 ---
 
+## 31. Duas frentes paralelas: Aprendizagem + Produção
+
+| Frente | Objetivo | Entregas na v1.0 |
+|---|---|---|
+| **① Aprendizagem** | O motor fica **mais inteligente** a cada episódio | Base de conhecimento, Story Director, notas automáticas, Audience Director, Early Exit Detector, Growth Director, WINNERS REPORT |
+| **② Produção** | O motor fica **mais rápido** a cada versão | Episódios em YAML, cache do cenário (desenhado 1 vez), compositor por camadas, render paralelo, vozes + lip sync automáticos |
+
+**Regra:** nenhuma fase pode atrasar a capacidade de produzir episódios. Os scripts antigos continuam a funcionar (adaptador da Fase 1) até o YAML cobrir tudo o que eles fazem.
+
+## 32. Prioridade do Story Director sobre o visual
+- O Story Director corre primeiro e tem **direito de veto**: se a estrutura falhar um portão de história (gancho sem conflito até 1 s, sem loop aberto, payoff fora do fim, duração fora de 15–22 s), o builder **para antes do render**.
+- Os departamentos visuais (câmara, luz, FX, ambiente) recebem a pista `story` e **servem-na**: o plano `hero` vai para o payoff, a câmara mexe-se no gancho, o FX reforça a punchline. Nunca o contrário.
+- Em empate de decisões, uma alteração que melhore o visual e piore uma nota de história é rejeitada (secção 27.2).
+
+## 33. Audience Director: 4 janelas + Early Exit Detector
+
+### 33.1 As 4 janelas
+| Janela | Pergunta do espetador | O que se mede |
+|---|---|---|
+| **0–2 s** | "Percebo o que se passa e quero saber mais?" | Rosto no fotograma 0, conflito/loop aberto, 1.ª fala, legenda, movimento visual |
+| **2–5 s** | "Isto vai a algum lado?" | Informação nova, escalada, dispositivo de progresso, mudanças significativas |
+| **5–10 s** | "Ainda vale a pena?" (zona de quebra a meio) | Tempo parado, intervalos sem fala, loops abertos, novas reações |
+| **Recompensa final** | "Valeu a pena? Vejo outra vez?" | Payoff Score + Rewatch Score + cauda depois da punchline |
+
+Cada janela recebe uma nota 0–100. Junta-se o **índice de atenção** (modelo, 0–100), que é uma curva prevista e não uma previsão de views.
+
+### 33.2 Early Exit Detector (`audience/early_exit.py`)
+Marca cada **momento de risco de abandono**, com tempo, gravidade (alta/média/baixa), razão e correção sugerida:
+
+| Risco | Deteção |
+|---|---|
+| Sem rosto ou sem conflito no fotograma 0 | Cartão da história |
+| 1.º segundo visualmente parado | Movimento médio em 0–1 s abaixo do limiar |
+| Imagem parada | Janela sem mudança significativa > 1,5 s |
+| Sem pergunta em aberto | Intervalo sem loop aberto nem dispositivo de progresso > 2 s antes do payoff |
+| Silêncio sem ação | Intervalo sem fala > 2,5 s com pouco movimento |
+| Informação parada | > 3,5 s sem informação nova |
+| Payoff tardio | Punchline a mais de 3 s do início da CTA |
+| Cauda longa | Mais de 3 s depois da punchline |
+| Cartão final parado | Final do tipo `static_end_card` |
+| Duração | Fora de 15–22 s |
+
+## 34. Aprendizagem contínua e base de conhecimento
+
+### 34.1 O que se guarda por episódio (`knowledge/episodes/<ID>/`)
+| Ficheiro | Conteúdo |
+|---|---|
+| `card.yaml` | **Base de conhecimento:** Hook, Conflito, Curiosidade (loops e dispositivo de progresso), Escalada, Twist (tipo), Punchline, Final (tipo), elenco, cenário, beats com papéis e tempos |
+| `metrics.json` | Métricas lógicas e de píxeis (secção 22) |
+| `scores.json` | Hook, Curiosity, Retention, Payoff, Rewatch, Emotion, Quality, **PRI** + janelas do Audience Director + riscos do Early Exit |
+| `platform.json` | Leituras reais das plataformas (data, plataforma, views, duração média, % visto…). O que não houver fica `null` ("sem dado") |
+
+O Git guarda estes ficheiros (texto, leves). O catálogo SQLite (`knowledge/catalog.sqlite`) é **gerado** a partir deles (`pce catalog`) e não vai para o Git.
+
+### 34.2 Taxonomias (para comparar episódios)
+- **Gancho:** `demand_impossible`, `stakes_rule`, `conflict_object`, `question`, `cold_open_action`
+- **Dispositivo de curiosidade:** `counter`, `timer`, `meter`, `none`
+- **Twist:** `reveal_recontextualize`, `false_victory`, `reversal_third_party`, `callback_escalation`, `literal_ai`, `none`
+- **Final:** `loop_reset`, `in_world_cta`, `freeze_reaction`, `question_cta`, `static_end_card`
+
+Novos tipos acrescentam-se ao `knowledge/taxonomy.yaml`. O motor recusa tipos fora da lista, para que as comparações não se partam por erros de escrita.
+
+### 34.3 Ciclo
+```
+produzir → pce learn <ID> (cartão + métricas + notas) → publicar (só com OK)
+→ pce platform <ID> (leituras reais 24 h / 7 d) → pce winners (Growth Director)
+→ hipóteses e testes para os próximos guiões (Story Agent / João)
+```
+
+## 35. Growth Director e WINNERS REPORT (`growth/`)
+- **Ranking:** pelo PRI e, quando existirem, pelos dados reais (views, % visto). Nunca mistura plataformas nem inventa normalizações.
+- **Elementos comuns:** para cada atributo (tipo de gancho, dispositivo, twist, final, duração, elenco, cenário…) compara a média das notas e dos dados reais por categoria, **com o n de cada uma**.
+- **Tendências:** evolução do PRI e das janelas do Audience Director ao longo dos episódios.
+- **Hipóteses e testes sugeridos:** cada hipótese tem um nível de confiança (`fraca` com n < 5 por categoria; `média` com 5–14; `forte` com ≥ 15 e consistência com os dados reais). Os testes propõem mudar **uma variável de cada vez**.
+- **Saída:** `knowledge/WINNERS_REPORT.md`, regenerado em cada `pce winners`.
+
+---
+
 ## 26. Glossário rápido
 - **Beat:** momento curto do guião (gancho, setup, twist…).
 - **Bleed:** margem extra de cenário fora do ecrã, para a câmara se mexer sem mostrar bordas.
@@ -1278,6 +1358,6 @@ Nos Shorts, as revisualizações contam como views. Um episódio que se vê duas
 - **Identity Lock:** limite que impede a luz de mudar as cores das personagens.
 - **Contrato:** interface fixa (entradas, saídas, versão) que permite trocar um departamento sem mexer nos outros.
 - **Portão (gate):** verificação que bloqueia o avanço, independentemente das notas.
-- **Banda-alvo:** intervalo de valores bons para uma métrica (ex.: 2,3–3,5 palavras/s).
+- **Banda-alvo:** intervalo de valores bons para uma métrica (ex.: 1,6–2,6 palavras/s).
 - **Loop aberto:** pergunta que o vídeo põe na cabeça do espetador e que ele quer ver respondida ("ela vai chegar a 1M?").
 - **PRI (PCE Retention Index):** nota principal do episódio, só com métricas de retenção.

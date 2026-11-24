@@ -1,6 +1,6 @@
 # PCE — Roadmap até à v2.0
 
-> 24/11/2026 · Base: `architecture.md` v1.1 + `FASE0_inventario.md`
+> 24/11/2026 · Base: `architecture.md` + `DIRETRIZES.md` (duas frentes paralelas: cada versão tem de ser **mais inteligente E mais rápida**)
 > As escalas de impacto são **estimativas de engenharia**, não promessas de views. O impacto real na retenção mede-se com os Scores (secção 23 da arquitetura) e com os dados das plataformas.
 
 **Legenda:**
@@ -14,7 +14,7 @@
 
 | Versão | Nome | Fases da arquitetura | Retenção | Velocidade | Dificuldade | Prioridade |
 |---|---|---|---|---|---|---|
-| **v1.0** | Fundação medida | 1 + 2 | ★★☆☆☆ | ★★★★☆ | Alta | **P0** |
+| **v1.0** ✅ | Aprender enquanto produz | 1 + 2 + YAML | ★★★☆☆ | ★★★★☆ | Alta | **P0** |
 | **v1.1** | Vida e câmara | 3 + 4 | ★★★★☆ | ★★★☆☆ | Média-Alta | **P0** |
 | **v1.2** | Emoção, som e retenção automática + piloto | 5 (44 expr.) + 7 + 8 + 10 | ★★★★★ | ★★★★★ | Média | **P0** |
 | **v1.5** | Look de estúdio e biblioteca completa | 6 + 9 + 5 (8 expr. novas) + calibração | ★★★★☆ | ★★★☆☆ | Alta | **P1** |
@@ -28,39 +28,9 @@ v1.0 ──► v1.1 ──► v1.2 ══► PILOTO S05 v4 (1.º episódio 100% 
 
 ---
 
-## v1.0 — Fundação medida
+## v1.0 — "Aprender enquanto produz" ✅ (24/11/2026)
 
-**Objetivo:** o motor atual passa a ser um sistema modular, rápido e **medido**, sem mudar uma linha do desenho aprovado.
-
-### Funcionalidades
-- `rules.py`: todas as regras do canal num só ficheiro (duração 15–22 s, zoom ≤ 5%, corpo inteiro, zonas seguras, −12 LUFS, 1 SFX/2 s…)
-- Contratos (`contracts/`): interface comum dos Directors, registo por configuração, `engine_lock.json`, `decisions.jsonl`
-- Núcleo: linha temporal em fotogramas, barramento de eventos, aleatório com semente, *easing*, ruído
-- `rig_adapter` **isolado** (acaba o estado global partilhado entre episódios), `lipsync_adapter` (visemas num único sítio), `voice_adapter`, `master_adapter`
-- `scenery_adapter`: os 6 cenários de `cenarios.py` + o estúdio da Lexi em camadas
-- **Compositor híbrido + cache de cenário + render em paralelo + pipe direto para o ffmpeg**
-- **Episódios em YAML** (`python -m pce check / preview / build`) com os portões P1–P3
-- **Métricas** (densidade visual, movimento, expressões, mudanças de plano, tempo morto, ritmo de fala, gancho)
-- **Story Director** (papéis dos beats, loops abertos, punchlines) e notas de narrativa **Hook, Curiosity, Payoff e Rewatch** + Quality, Retention e Emotion por cena → **PRI** (retenção primeiro, secção 27) + `qc_report.md`
-- **Relatório comparativo S03 / S05 / S06** com padrões de retenção (primeira calibração)
-- Catálogo básico (SQLite) com os episódios S02–S06
-
-### Impacto na retenção ★★☆☆☆
-Ainda não anima melhor. O ganho é **defensivo**: os portões e as notas impedem outro S03 (fotograma 0 sem personagem, 29 s) e mostram, por cena, onde o vídeo perde força.
-
-### Impacto na velocidade ★★★★☆
-- Episódio novo = um YAML de ~80 linhas em vez de copiar e adaptar um script de ~530.
-- Render mais rápido com cache e paralelo (meta a medir: preview ≤ 2 min, final ≤ 10 min).
-
-### Dificuldade: Alta
-Isolar o `rig` sem mudar um píxel é o trabalho mais delicado do roadmap todo.
-
-### Prioridade: **P0**
-
-### Critério de saída
-- S06 v2 reproduzido no PCE com diferença visual ≈ 0 (*golden test*)
-- Benchmark de tempo registado
-- Calibração: **S06 > S03** nas três notas, com explicação por cena
+**Mudança de âmbito aprovada pelo João:** a v1.0 junta as duas frentes, ① **Aprendizagem** (base de conhecimento, Story/Audience/Growth Directors, Early Exit Detector, notas automáticas, WINNERS REPORT) e ② **Produção** (episódios em YAML, cenários em cache, compositor por camadas, render mais rápido). Detalhe e resultados em [`versoes/v1.0.md`](versoes/v1.0.md).
 
 ---
 

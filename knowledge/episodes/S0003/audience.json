@@ -1,0 +1,328 @@
+{
+ "windows": [
+  {
+   "window": "0-2s",
+   "from_s": 0.0,
+   "to_s": 2.0,
+   "score": 75.0,
+   "components": {
+    "rosto no fotograma 0": 0.0,
+    "conflito até 1 s": 1.0,
+    "1.ª fala até 0,5 s": 1.0,
+    "legenda no fotograma 0": 1.0,
+    "movimento visual": 1.0,
+    "mudança significativa": 1.0
+   }
+  },
+  {
+   "window": "2-5s",
+   "from_s": 2.0,
+   "to_s": 5.0,
+   "score": 88.8,
+   "components": {
+    "informação nova": 1.0,
+    "pergunta em aberto": 1.0,
+    "sem imagem parada": 1.0,
+    "fala ou ação": 0.922,
+    "dispositivo de progresso": 0.0
+   }
+  },
+  {
+   "window": "5-10s",
+   "from_s": 5.0,
+   "to_s": 10.0,
+   "score": 77.1,
+   "components": {
+    "informação nova": 0.5,
+    "pergunta em aberto": 1.0,
+    "sem imagem parada": 1.0,
+    "fala ou ação": 0.973,
+    "dispositivo de progresso": 0.0
+   }
+  },
+  {
+   "window": "recompensa final",
+   "from_s": 23.73,
+   "to_s": 28.744353741496596,
+   "score": 58.5,
+   "components": {
+    "payoff": 87.6,
+    "rewatch": 29.4
+   }
+  }
+ ],
+ "final_reward": 58.5,
+ "attention_end": 52.0,
+ "attention_curve": [
+  [
+   0.0,
+   92.0
+  ],
+  [
+   0.5,
+   92.5
+  ],
+  [
+   1.0,
+   91.5
+  ],
+  [
+   1.5,
+   90.5
+  ],
+  [
+   2.0,
+   89.5
+  ],
+  [
+   2.5,
+   88.5
+  ],
+  [
+   3.0,
+   89.0
+  ],
+  [
+   3.5,
+   88.0
+  ],
+  [
+   4.0,
+   87.0
+  ],
+  [
+   4.5,
+   87.5
+  ],
+  [
+   5.0,
+   86.5
+  ],
+  [
+   5.5,
+   85.5
+  ],
+  [
+   6.0,
+   84.5
+  ],
+  [
+   6.5,
+   83.5
+  ],
+  [
+   7.0,
+   82.5
+  ],
+  [
+   7.5,
+   83.0
+  ],
+  [
+   8.0,
+   82.0
+  ],
+  [
+   8.5,
+   81.0
+  ],
+  [
+   9.0,
+   80.0
+  ],
+  [
+   9.5,
+   79.0
+  ],
+  [
+   10.0,
+   78.0
+  ],
+  [
+   10.5,
+   78.5
+  ],
+  [
+   11.0,
+   77.5
+  ],
+  [
+   11.5,
+   76.5
+  ],
+  [
+   12.0,
+   75.5
+  ],
+  [
+   12.5,
+   74.5
+  ],
+  [
+   13.0,
+   75.0
+  ],
+  [
+   13.5,
+   74.0
+  ],
+  [
+   14.0,
+   73.0
+  ],
+  [
+   14.5,
+   72.0
+  ],
+  [
+   15.0,
+   72.5
+  ],
+  [
+   15.5,
+   71.5
+  ],
+  [
+   16.0,
+   72.0
+  ],
+  [
+   16.5,
+   71.0
+  ],
+  [
+   17.0,
+   70.0
+  ],
+  [
+   17.5,
+   70.5
+  ],
+  [
+   18.0,
+   69.5
+  ],
+  [
+   18.5,
+   68.5
+  ],
+  [
+   19.0,
+   67.5
+  ],
+  [
+   19.5,
+   66.5
+  ],
+  [
+   20.0,
+   65.5
+  ],
+  [
+   20.5,
+   66.0
+  ],
+  [
+   21.0,
+   63.5
+  ],
+  [
+   21.5,
+   62.5
+  ],
+  [
+   22.0,
+   61.5
+  ],
+  [
+   22.5,
+   62.0
+  ],
+  [
+   23.0,
+   61.0
+  ],
+  [
+   23.5,
+   60.0
+  ],
+  [
+   24.0,
+   62.0
+  ],
+  [
+   24.5,
+   61.0
+  ],
+  [
+   25.0,
+   60.0
+  ],
+  [
+   25.5,
+   59.0
+  ],
+  [
+   26.0,
+   58.0
+  ],
+  [
+   26.5,
+   57.0
+  ],
+  [
+   27.0,
+   57.5
+  ],
+  [
+   27.5,
+   58.0
+  ],
+  [
+   28.0,
+   55.0
+  ],
+  [
+   28.5,
+   52.0
+  ]
+ ],
+ "early_exits": [
+  {
+   "t_s": 0,
+   "severity": "alta",
+   "kind": "sem rosto no fotograma 0",
+   "why": "O espetador não vê quem está em conflito; sem som, a piada não existe",
+   "fix": "Abrir com a personagem principal e a expressão do conflito no fotograma 0"
+  },
+  {
+   "t_s": 22.0,
+   "severity": "alta",
+   "kind": "duração",
+   "why": "28.74 s fora de 15–22 s",
+   "fix": "Cortar escalada repetida; alvo 15–19 s"
+  },
+  {
+   "t_s": 27.34,
+   "severity": "alta",
+   "kind": "cartão final parado",
+   "why": "Ecrã inteiro parado no fim: quebra o loop e convida ao swipe",
+   "fix": "CTA dentro da cena (monitor, cartaz) ou final em loop"
+  },
+  {
+   "t_s": 23.73,
+   "severity": "baixa",
+   "kind": "payoff cedo",
+   "why": "Punchline 3.6 s antes da CTA (alvo ≤ 3 s)",
+   "fix": "Encurtar a reação depois da punchline"
+  }
+ ],
+ "_meta": {
+  "engine": "0.1.0",
+  "rules_wps_band": [
+   1.6,
+   2.6
+  ],
+  "evaluated_at": "2026-11-24T20:34:16+00:00"
+ }
+}

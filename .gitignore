@@ -11,3 +11,7 @@ __pycache__/
 .freeso/
 *.key
 freesound_key.txt
+
+# PCE: catálogo gerado a partir de knowledge/episodes (regenerar com: python -m pce catalog)
+knowledge/catalog.sqlite
+out/

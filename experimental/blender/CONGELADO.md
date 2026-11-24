@@ -13,3 +13,9 @@ Estes ficheiros ficam guardados aqui, **sem uso em produção**:
 | `blender_piloto_gus.py`, `palitoons3d.py`, `palitoons3d_v2.py` | Pilotos 3D (rejeitados a 23/11) |
 
 **Para voltar a usar:** precisa de um OK explícito do João. Se for aprovado, entra no PCE como `RenderBackend` alternativo (arquitetura, secção 21.5), sem duplicar o pipeline.
+
+## Critérios de reavaliação (diretriz 14, 24/11/2026)
+Só se reavalia quando as três condições se juntarem:
+1. **Dados suficientes:** o WINNERS REPORT mostrar que o limite do canal é visual, e não de história.
+2. **Necessidade real:** algo que o motor 2D não consiga fazer.
+3. **Hardware:** um PC que o justifique (o atual tem uma Intel UHD integrada).

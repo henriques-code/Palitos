@@ -43,7 +43,7 @@ TARGET_STATIC_S = 1.5
 HOOK_FIRST_ACTION_S = 0.5
 PAYOFF_WINDOW_S = 3.0
 CTA_MIN_S, CTA_MAX_S = 1.0, 2.0
-WPS_BAND = (2.3, 3.5)         # palavras por segundo de fala
+WPS_BAND = (1.6, 2.6)         # palavras por segundo de fala (OK do João 24/11: pausas cómicas são intencionais)
 
 # ------------------------------------------------------------------ som (regras 14, 20, 31; doc 06 §8)
 LOUDNESS_LUFS = -12.0         # fonte única (o −14 do README/LEIA-ME está desatualizado)
@@ -72,6 +72,9 @@ VOICE_FILE_ID = MappingProxyType({   # ids usados por gerar_vozes.falar()
     "matchy": "01_Fosforo", "olive": "02_Azeitona", "grandpa": "03_Avo", "gus": "04_Bufas",
     "stickbot": "05_Palito_IA", "lagzilla": "06_Gamer", "lexi": "07_Influencer",
 })
+
+# ------------------------------------------------------------------ Audience Director (diretriz 12)
+AUDIENCE_WINDOWS = (("0-2s", 0.0, 2.0), ("2-5s", 2.0, 5.0), ("5-10s", 5.0, 10.0))   # + "recompensa final"
 
 # ------------------------------------------------------------------ notas (arq. 23.5, 27.3)
 PRI_WEIGHTS = MappingProxyType({"hook": 0.25, "curiosity": 0.20, "retention": 0.20,

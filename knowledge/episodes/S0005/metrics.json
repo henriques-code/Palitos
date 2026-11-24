@@ -1,0 +1,47 @@
+{
+ "episode": "short05_v3.py",
+ "rules": {
+  "duration_ok": true
+ },
+ "logical": {
+  "duration_s": 18.496,
+  "segments": 12,
+  "lines": 7,
+  "speech_s": 11.506,
+  "speech_coverage": 0.622,
+  "words": 21,
+  "wps": 1.825,
+  "first_speech_s": 0.03,
+  "longest_no_speech_s": 2.51,
+  "hook_words": 6,
+  "hook_text": "One sound... and we ALL fail.",
+  "punchline_text": "Wow.",
+  "punchline_words": 1,
+  "punchline_at_s": 15.965,
+  "time_after_punchline_s": 1.4,
+  "mean_segment_s": 1.541,
+  "expression_changes": 35,
+  "expression_changes_per_s": 1.892,
+  "expressions_used": 12
+ },
+ "pixel": {
+  "frames": 554,
+  "fps": 30,
+  "duration_s": 18.4667,
+  "motion_mean": 0.0191,
+  "motion_p90": 0.0505,
+  "subtle_coverage": 0.8119,
+  "significant_per_s": 1.1372,
+  "shot_changes": 13,
+  "shot_changes_per_10s": 7.0397,
+  "hard_cuts": 0,
+  "mean_shot_s": 1.319,
+  "longest_quiet_s": 1.5333,
+  "longest_quiet_at_s": 9.8,
+  "quiet_2s_windows": 0,
+  "first_change_s": 0.0667,
+  "motion_first_1s": 0.0075,
+  "motion_last_3s": 0.0138,
+  "edge_density_mean": 0.0694
+ }
+}
