@@ -13,6 +13,7 @@ from __future__ import annotations
 import contextlib
 import os
 import sys
+import tempfile
 from typing import Iterator
 
 # módulos do motor 2D que têm estado mutável ou dependem dele
@@ -28,9 +29,16 @@ def fresh_modules(code_dir: str = REPO_CODE_DIR, names: tuple[str, ...] = LEGACY
     added_path = code_dir not in sys.path
     if added_path:
         sys.path.insert(0, code_dir)
+    # premium.py grava prem1.svg/prem2.svg na pasta atual quando é importado (efeito
+    # secundário antigo). Os imports correm numa pasta temporária para não sujar o repositório.
+    old_cwd = os.getcwd()
+    scratch = os.path.join(tempfile.gettempdir(), "pce_scratch")
+    os.makedirs(scratch, exist_ok=True)
+    os.chdir(scratch)
     try:
         yield
     finally:
+        os.chdir(old_cwd)
         for n in names:
             sys.modules.pop(n, None)
         sys.modules.update(saved)
