@@ -29,7 +29,10 @@ python -m pce golden /caminho/S06/frames /caminho/S06_pce
 python -m pce analyze short06_views.py /caminho/S06 --png /caminho/S06_pce --json S06_metricas.json
 
 # episódio novo em YAML (áudio + MP4 + métricas + notas num só comando)
+# ordem: áudio → veto do Story Director → Retention Director → Framing Guard → render → métricas → notas
 python -m pce produce ../episodes/T0001_teste_motor.yaml --out out/T0001
+#   --no-retention   desliga o Retention Director (só para comparações A/B)
+#   correções decididas ficam em out/T0001/retention.json
 
 # aprendizagem contínua: notas + Audience + Early Exit → base de conhecimento; relatório dos vencedores
 python -m pce learn S0003 S0005 S0006

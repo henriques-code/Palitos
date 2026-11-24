@@ -120,7 +120,19 @@ def cmd_produce(a) -> int:
                 print("Render cancelado. Corrigir o guião ou usar --ignore-veto (só para testes).")
                 return 2
             print("(--ignore-veto: a continuar só porque é um teste)")
-    # Framing Guard + vida: verificação completa antes de gastar tempo de render
+    # Retention Director (v1.2): nenhum momento parado > 1,5 s chega ao render
+    retention_rep = None
+    rpath = os.path.join(out, "retention.json")
+    if os.path.exists(rpath):
+        os.remove(rpath)                       # decidir sempre de novo a partir do guião atual
+    if not a.no_retention:
+        from .production import retention as rt
+        retention_rep = rt.direct(YamlSpec(os.path.abspath(a.episode), out).build(), out)
+        for fx in retention_rep.fixes:
+            print(f"🎬 RETENTION {fx.t0:5.2f}s  {fx.kind:<8} {fx.reason}  (intervalo de {fx.gap_s:.1f} s)")
+        if retention_rep.after_runs:
+            print(f"⚠️  RETENTION: ficam {len(retention_rep.after_runs)} momentos parados: {retention_rep.after_runs}")
+    # Framing Guard + vida: verificação completa (já com as correções) antes de gastar tempo de render
     src_check = YamlSpec(os.path.abspath(a.episode), out).build()
     production = src_check.dry_run()
     with open(os.path.join(out, "production_check.json"), "w", encoding="utf-8") as f:
@@ -144,6 +156,12 @@ def cmd_produce(a) -> int:
               "audio_s": round(t_audio, 1), "render": st.to_json()}
     report["production_check"] = {"framing": {k: production["framing"][k] for k in ("frames", "recentred", "zoom_reduced", "violation_frames")},
                                   "life_alive_fraction": production["life_alive_fraction"]}
+    if retention_rep is not None:
+        report["retention"] = {"version": retention_rep.version, "fixes": len(retention_rep.fixes),
+                               "by_kind": {k: sum(f.kind == k for f in retention_rep.fixes) for k in
+                                           sorted({f.kind for f in retention_rep.fixes})},
+                               "static_before_s": retention_rep.before_runs, "static_after_s": retention_rep.after_runs,
+                               "seconds": round(retention_rep.seconds, 1)}
     if spec.story:
         from .growth.learn import learn_produced
         from .metrics.indicators import headline
@@ -206,6 +224,7 @@ def main(argv=None) -> int:
     pr.add_argument("episode"); pr.add_argument("--out"); pr.add_argument("--workers", type=int)
     pr.add_argument("--force-audio", action="store_true")
     pr.add_argument("--ignore-veto", action="store_true", help="só para testes técnicos")
+    pr.add_argument("--no-retention", action="store_true", help="desliga o Retention Director (comparações A/B)")
     pr.add_argument("--verbose", action="store_true", help="mostra o relatório interno completo")
     pr.set_defaults(fn=cmd_produce)
 

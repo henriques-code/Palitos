@@ -25,7 +25,7 @@ from ..adapters.scenery_adapter import Scenery
 from ..core import easing
 from ..render import overlays, rsvg_lib
 from ..render.rsvg import svg_to_png
-from . import framing_guard, widgets as wg
+from . import framing_guard, retention as rt, widgets as wg
 from .episode import EpisodeSpec, load_spec
 from .life import LifeDirector
 
@@ -71,6 +71,8 @@ class YamlFrameSource:
         self.top = self.rig.top_for_floor(self.floor, spec.scale)
         self.guard = framing_guard.GuardStats(unregistered_scene_props=not self.scene.key_props)
         self._validate_framing()
+        # Correções do Retention Director (v1.2), decididas antes do render e gravadas em retention.json
+        self.retention: list = rt.load(out_dir)
 
     # ------------------------------------------------------------------ tempos "b3", "b3.end", "b3+0.5"
     def resolve_time(self, v) -> float:
@@ -124,6 +126,10 @@ class YamlFrameSource:
     def _beat(self, seg: dict):
         return next((b for b in self.spec.beats if b.id == seg["id"]), None)
 
+    def _fixes(self, t: float, kind: str | None = None, char: str | None = None):
+        return [x for x in self.retention if x.t0 <= t < x.t1 and (kind is None or x.kind == kind)
+                and (char is None or x.char == char)]
+
     def _state(self, c: str, t: float):
         ag = self._agenda[c]
         i = max(j for j, item in enumerate(ag) if t >= item[0])
@@ -158,6 +164,14 @@ class YamlFrameSource:
         return 0.0
 
     def _camera_request(self, seg: dict, t: float) -> tuple[float, float, float]:
+        fx, fy, z = self._camera_script(seg, t)
+        for c in self._fixes(t, "cut"):
+            fx, z = float(self.spec.cast[c.char]["x"]), 1.04
+        for p in self._fixes(t, "push"):
+            z += p.zoom * easing.smooth((t - p.t0) / 0.3)
+        return fx, fy, min(rules.MAX_ZOOM, z)
+
+    def _camera_script(self, seg: dict, t: float) -> tuple[float, float, float]:
         beat = self._beat(seg)
         cam = beat.camera if beat else "full"
         focus = (beat.focus or beat.who) if beat else None
@@ -184,13 +198,23 @@ class YamlFrameSource:
         states, boxes = [], []
         for i, (c, cfg) in enumerate(self.spec.cast.items()):
             e, arms, legs = self._state(c, t)
+            take = 0.0
+            for x in self._fixes(t, char=c):
+                if x.kind == "reaction":
+                    e = x.expr or e
+                    p = (t - x.t0) / rt.TAKE_S
+                    if p < 1.0:
+                        take = x.take_px * math.sin(math.pi * p)
+                elif x.kind == "pose" and x.arms:
+                    k = easing.smooth((t - x.t0) / 0.2)
+                    arms = (self.rig.arms_mix(arms[0], x.arms[0], k), self.rig.arms_mix(arms[1], x.arms[1], k))
             m = self._mouth(seg, c, t)
             speaking = m not in (0.0, "X") and seg.get("who") == c
             if speaking and arms[1] in ("talk", "down"):
                 arms = (arms[0], self.rig.arms_mix("talk", "down", 0.5 + 0.5 * math.sin(t * 6)))
             life = self.life.frame(c, f, e, self._gaze_target(c, seg, beat), speaking)
             bob = -(3 * (1.0 if isinstance(m, str) and m not in ("X", "A") else 0.0))
-            top = self.top
+            top = self.top - take
             if beat and c in beat.hop:
                 p = min(1.0, (t - seg["t0"]) / 0.6)
                 top -= 90 * math.sin(math.pi * p)
@@ -214,6 +238,9 @@ class YamlFrameSource:
         for st in states:
             world.append(self.rig.shadow(st.cx, self.floor, self.spec.scale))
             world.append(self.rig.draw(st))
+        for x in self._fixes(t, "fx"):
+            st = next(s for s in states if s.char == x.char)
+            world.append(_fx_svg(x.fx, st.cx + 70 * self.spec.scale, st.top - 20, t - x.t0))
         o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
              self.rig.defs(),
              f'<svg x="0" y="0" width="{W}" height="{H}" viewBox="{x0:.1f} {y0:.1f} {vw:.1f} {vh:.1f}">',
@@ -242,6 +269,18 @@ class YamlFrameSource:
         bg.alpha_composite(fg)
         return np.asarray(bg.convert("RGB"))
 
+    def frame_gray_proxy(self, f: int, size: tuple[int, int] = (270, 480)) -> np.ndarray:
+        """Fotograma em cinzento a baixa resolução (mesma escala das métricas de píxeis) para o Retention Director."""
+        svg, (x0, y0, vw, vh) = self.frame_svg_chars(f)
+        s = self._bg_scale
+        bg = self._bg.resize(size, Image.BILINEAR, box=(x0 * s, y0 * s, (x0 + vw) * s, (y0 + vh) * s))
+        if USE_LIB:
+            rgb = rsvg_lib.over(np.asarray(bg), rsvg_lib.svg_to_premult_bgra(svg, *size))
+        else:
+            fg = Image.open(io.BytesIO(svg_to_png(svg, *size))).convert("RGBA")
+            b2 = bg.convert("RGBA"); b2.alpha_composite(fg); rgb = np.asarray(b2.convert("RGB"))
+        return np.asarray(Image.fromarray(rgb).convert("L"), np.float32) / 255.0
+
     # ------------------------------------------------------------------ verificação antes do render (main)
     def dry_run(self) -> dict:
         """Passa por todos os fotogramas sem rasterizar: relatório do Framing Guard + cobertura de vida."""
@@ -257,3 +296,16 @@ class YamlFrameSource:
         return {"framing": self.guard.to_json(), "life_alive_fraction": round(alive / max(1, total), 4),
                 "life_director": self.life.version, "scene_approved": self.scene.approved,
                 "widgets": [w.id for w in self.widgets]}
+
+
+def _fx_svg(kind: str, x: float, y: float, lt: float) -> str:
+    """Acento visual do Retention Director: '!' , '?' ou gota de suor, com entrada elástica."""
+    k = min(1.0, lt / 0.22)
+    sc = 1.25 * easing.ease_out(k) if k < 1 else 1.0 + 0.04 * math.sin(lt * 9)
+    if kind == "sweat":
+        body = ('<path d="M0,-34 C14,-12 18,0 0,12 C-18,0 -14,-12 0,-34 Z" fill="#7EC8F2" stroke="#1B1B1B" '
+                'stroke-width="4"/><ellipse cx="-5" cy="-2" rx="4" ry="6" fill="#FFFFFF" opacity="0.8"/>')
+    else:
+        body = (f'<text x="0" y="0" font-family="DejaVu Sans" font-weight="bold" font-size="78" text-anchor="middle" '
+                f'fill="#FFD23F" stroke="#1B1B1B" stroke-width="6" paint-order="stroke">{kind}</text>')
+    return f'<g transform="translate({x:.1f},{y:.1f}) scale({sc:.3f})">{body}</g>'

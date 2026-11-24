@@ -77,6 +77,6 @@ def master(wav_in: str, wav_out: str) -> tuple[float, float]:
     with fresh_modules():
         import masterizar
     I, TP = masterizar.masterizar(wav_in, wav_out, alvo=rules.LOUDNESS_LUFS)
-    # Nota v1.1: com SFX de pico alto, a cadeia aprovada (limitador a 0,8) pode ficar até ~0,9 LU abaixo
-    # do alvo (T0002: −12,86). Não se mexe na cadeia aprovada sem OK; o QC assinala o desvio.
+    # v1.2 ("OK volume" 24/11/2026): limitador 0,87 + 6 passagens. T0002 −12,33 LUFS / −1,2 dBTP,
+    # T0001 −12,07 / −1,21 (antes, com 0,8: T0002 ficava em −12,86/−12,89).
     return I, TP
