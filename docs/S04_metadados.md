@@ -1,6 +1,6 @@
 # S04 — "Never bet against Grandpa"
 
-- **Estado:** produzido a 22/11/2026, QC passado, **não publicado** (à espera de "OK S04 todas").
+- **Estado:** AGENDADO a 23/11/2026 (OK do João: "S04 Grandpa" + "Todas", via questionário, 23/11/2026).
 - **OK de produção:** "OK motor S04" (João, 22/11/2026). Ideia do Viral Radar de 22/11 (padrão "truque que vence a aposta").
 - **Elenco:** Grandpa Stick (bm_lewis, voz aprovada) e Matchy (am_fenrir, voz aprovada). Cenário: sala (noite, luz da TV).
 - **Código:** `codigo/short04_bet.py` (HOOK=A ou B).
@@ -54,3 +54,14 @@
 - Guião, cenas e falas originais; nada copiado de outros criadores (só o padrão "aposta ganha por truque").
 - Sons: síntese em código + biblioteca PALITOS\sons (CC0, registados em sons_licencas.csv). Sem música com direitos.
 - Vozes Kokoro (Apache-2.0), lip sync Rhubarb (MIT). Público 13–34, não é para crianças.
+
+## Agendamento (23/11/2026, hora de Lisboa)
+- YouTube: agendado 23/11 21:00 — https://youtube.com/shorts/59I7b1dunQ8 (título "Never bet against Grandpa 👴💸 #shorts", capa A, legendas EN, IA = Não).
+- Instagram + Facebook (MBS): gancho A agendado 23/11 22:00 nas duas contas (capa A). O MBS não oferece Trial Reel nem rótulo de IA.
+- Gancho B (Trial 22:30): CANCELADO. Nem o MBS nem o Instagram web têm Trial nem agendamento; publicar B como Reel normal repetiria o episódio aos seguidores. Teste A/B fica para o próximo episódio pela app.
+- TikTok Studio: gancho A agendado 23/11 23:00, rótulo IA ligado, verificação leve ligada, capa A, 5 hashtags.
+- Comentário fixado no YouTube: publicar depois das 21:00 ("Would YOU take Grandpa's bet? 👴💸").
+
+## CANCELADO (23/11/2026, ~17:45 UTC)
+- A pedido do João ("Todas, apagar tudo"): vídeo do YouTube 59I7b1dunQ8 eliminado; Reels agendados do Instagram e Facebook eliminados no MBS; publicação agendada do TikTok eliminada.
+- Verificações das 21:05, 22:10 e 23:05 canceladas. Os ficheiros MP4 continuam no PC.
