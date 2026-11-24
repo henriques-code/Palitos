@@ -15,7 +15,7 @@
 | Versão | Nome | Fases da arquitetura | Retenção | Velocidade | Dificuldade | Prioridade |
 |---|---|---|---|---|---|---|
 | **v1.0** ✅ | Aprender enquanto produz | 1 + 2 + YAML | ★★★☆☆ | ★★★★☆ | Alta | **P0** |
-| **v1.1** | Vida e câmara | 3 + 4 | ★★★★☆ | ★★★☆☆ | Média-Alta | **P0** |
+| **v1.1** ✅ | Vida, proteção e 3 indicadores | 3 + 4 (parcial) | ★★★☆☆ | ★★★☆☆ | Média-Alta | **P0** |
 | **v1.2** | Emoção, som e retenção automática + piloto | 5 (44 expr.) + 7 + 8 + 10 | ★★★★★ | ★★★★★ | Média | **P0** |
 | **v1.5** | Look de estúdio e biblioteca completa | 6 + 9 + 5 (8 expr. novas) + calibração | ★★★★☆ | ★★★☆☆ | Alta | **P1** |
 | **v2.0** | Estúdio com agentes e aprendizagem | 11 + catálogo completo | ★★★★☆ (longo prazo) | ★★★★★ | Muito alta | **P2** |
@@ -34,7 +34,13 @@ v1.0 ──► v1.1 ──► v1.2 ══► PILOTO S05 v4 (1.º episódio 100% 
 
 ---
 
-## v1.1 — Vida e câmara
+## v1.1 — "Vida, proteção e os 3 indicadores" ✅ (24/11/2026)
+Vida obrigatória, Framing Guard (personagens, contadores, temporizadores, objetos, cenário), widgets, estúdio da Lexi na biblioteca, veto do Story Director antes do render, 3 indicadores, Correlation Report. Ganhos medidos e apresentação da v1.2 em [`versoes/v1.1.md`](versoes/v1.1.md).
+
+---
+
+## (plano original da v1.1, mantido para referência)
+
 
 **Objetivo:** os bonecos nunca parecem parados e a câmara trabalha para a retenção, sempre dentro das regras.
 

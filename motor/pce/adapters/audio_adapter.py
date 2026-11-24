@@ -76,4 +76,7 @@ def master(wav_in: str, wav_out: str) -> tuple[float, float]:
     """−12 LUFS / ≤ −1 dBTP com o masterizar.py aprovado. Devolve (LUFS, dBTP) medidos."""
     with fresh_modules():
         import masterizar
-    return masterizar.masterizar(wav_in, wav_out, alvo=rules.LOUDNESS_LUFS)
+    I, TP = masterizar.masterizar(wav_in, wav_out, alvo=rules.LOUDNESS_LUFS)
+    # Nota v1.1: com SFX de pico alto, a cadeia aprovada (limitador a 0,8) pode ficar até ~0,9 LU abaixo
+    # do alvo (T0002: −12,86). Não se mexe na cadeia aprovada sem OK; o QC assinala o desvio.
+    return I, TP

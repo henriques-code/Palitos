@@ -45,6 +45,7 @@ class Beat:
     sfx_gain: float = 0.6
     caption: Optional[str] = None      # por omissão = texto da fala
     hop: list = field(default_factory=list)   # personagens que dão um salto neste beat
+    look: dict = field(default_factory=dict)  # olhar: {"gus": "olive"} ou {"gus": "camera"}
 
 
 @dataclass
@@ -62,6 +63,8 @@ class EpisodeSpec:
     fps: int = rules.FPS
     story: Optional[dict] = None     # cartão de história (mesmo esquema de knowledge/), opcional
     path: str = ""
+    widgets: list = field(default_factory=list)    # contadores/temporizadores (production/widgets.py)
+    protect: dict = field(default_factory=dict)    # objetos importantes: {"telemovel": [x, y, w, h]}
 
 
 def load_spec(path: str) -> EpisodeSpec:
@@ -78,7 +81,7 @@ def load_spec(path: str) -> EpisodeSpec:
                   expr=dict(b.get("expr", {})), arms={k: tuple(v) for k, v in b.get("arms", {}).items()},
                   legs=dict(b.get("legs", {})), camera=b.get("camera", "full"), focus=b.get("focus"),
                   sfx=b.get("sfx"), sfx_gain=float(b.get("sfx_gain", 0.6)), caption=b.get("caption"),
-                  hop=list(b.get("hop", [])))
+                  hop=list(b.get("hop", [])), look=dict(b.get("look", {})))
         if (bt.text is None) == (bt.pause is None):
             raise ValueError(f"beat {bt.id}: tem de ter 'line' OU 'pause'")
         if bt.who and bt.who not in cast:
@@ -95,7 +98,8 @@ def load_spec(path: str) -> EpisodeSpec:
                        environment=sc["environment"], night=float(sc.get("night", 0.0)),
                        scale=float(d.get("scale", 0.95)), cast=cast, beats=beats,
                        cta_text=cta.get("text"), cta_seconds=float(cta.get("seconds", 1.4)),
-                       story=d.get("story"), path=os.path.abspath(path))
+                       story=d.get("story"), path=os.path.abspath(path),
+                       widgets=list(d.get("widgets", [])), protect=dict(d.get("protect", {})))
 
 
 def build_audio(spec: EpisodeSpec, out_dir: str, voices: Optional[au.Voices] = None) -> dict:

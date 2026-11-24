@@ -5,7 +5,17 @@
 
 ⚠️ **Amostra pequena (n = 3).** Tudo o que se segue são **hipóteses**, não conclusões. A confiança só sobe para "média" com ≥ 5 episódios por categoria.
 
-## 1. Episódios mais fortes
+## Os 3 indicadores
+
+| Episódio | Viral Potential | Story Strength | Production Quality |
+|---|---|---|---|
+| **S0006** StickBot got me 1M views | 87 | 98 | 80 |
+| **S0005** The quietest exam ever | 90 | 94 | 92 |
+| **S0003** Self-checkout vs. Matchy | 55 | 34 | 43 |
+
+_Tudo o que vem a seguir é detalhe interno do motor (para o Growth Director e para diagnóstico)._
+
+## 1. Episódios mais fortes (detalhe interno)
 
 | # | Episódio | Estado | PRI | Hook | Curiosity | Retention | Payoff | Rewatch | Emotion | Quality | Veto da história |
 |---|---|---|---|---|---|---|---|---|---|---|---|

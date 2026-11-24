@@ -1,6 +1,6 @@
 # PALITOONS CINEMATIC ENGINE (PCE) — Arquitetura v1.0
 
-> Documento de arquitetura · 24/11/2026 · Estado: **v1.0 aprovada ("OK arquitetura") · v1.1 aprovada ("OK v1.1") · v1.2 = Story Director + Audience Director + 4 scores de narrativa + retenção acima do visual · v1.3 = diretrizes permanentes, duas frentes, Growth Director, aprendizagem contínua, Early Exit Detector (24/11)**
+> Documento de arquitetura · 24/11/2026 · Estado: **v1.0 aprovada ("OK arquitetura") · v1.1 aprovada ("OK v1.1") · v1.2 = Story Director + Audience Director + 4 scores de narrativa + retenção acima do visual · v1.3 = diretrizes permanentes, duas frentes, Growth Director, aprendizagem contínua, Early Exit Detector · v1.4 = 3 indicadores, vida obrigatória, proteção contra cortes, Correlation Report, Universe Director planeado (24/11)**
 > Inventário do motor atual: [`FASE0_inventario.md`](FASE0_inventario.md)
 > Base: motor 2D atual (`rig.py` + `rig_plus.py`, "OK toque" de 23/11). **Sem 3D, sem Blender, sem Grease Pencil** (regra 26).
 > Formato de saída: 1080×1920, **30 fps**, H.264, 15–22 s.
@@ -1345,6 +1345,47 @@ produzir → pce learn <ID> (cartão + métricas + notas) → publicar (só com 
 - **Tendências:** evolução do PRI e das janelas do Audience Director ao longo dos episódios.
 - **Hipóteses e testes sugeridos:** cada hipótese tem um nível de confiança (`fraca` com n < 5 por categoria; `média` com 5–14; `forte` com ≥ 15 e consistência com os dados reais). Os testes propõem mudar **uma variável de cada vez**.
 - **Saída:** `knowledge/WINNERS_REPORT.md`, regenerado em cada `pce winners`.
+
+---
+
+## 36. Os 3 indicadores do João (v1.1)
+
+O João vê **só 3 números** (0–100). Tudo o resto fica interno.
+
+| Indicador | Pergunta | Como se calcula (interno, versionado em `metrics/indicators.py`) |
+|---|---|---|
+| **Viral Potential** | "Este vídeo segura e faz rever?" | 0,30 Retention + 0,20 Rewatch + 0,25 média das janelas do Audience Director (0–2, 2–5, 5–10, payoff) + 0,25 Hook − penalização por riscos de abandono de gravidade alta (−5 cada, máx. −20) |
+| **Story Strength** | "A história aguenta-se sozinha?" | 0,30 Hook + 0,25 Curiosity + 0,30 Payoff + 0,15 Emotion; −15 por cada portão de história falhado (máx. −45) |
+| **Production Quality** | "Está bem feito e dentro das regras?" | 0,40 Quality + 0,30 proteção contra cortes (fotogramas sem violações) + 0,30 vida (cobertura de movimento subtil) |
+
+Os pesos são **hipóteses iniciais**. O Correlation Report (secção 38) diz quais destas peças se correlacionam de facto com o desempenho real, e os pesos mudam com o OK do João.
+
+## 37. Vida obrigatória e proteção contra cortes (v1.1)
+
+### 37.1 Life Director (`production/life.py`)
+Aplicado a **todas** as personagens, em **todos** os fotogramas, sem nada no YAML:
+| Canal | Implementação |
+|---|---|
+| Piscar | Intervalos aleatórios de 2,5–5 s (com semente), 15% de duplo piscar; nunca em expressões de olhos arregalados |
+| Respiração | Escala vertical a partir dos pés: ±1,2% a 0,25 Hz (mais rápida em medo/choque) |
+| Micro-movimento | Ruído suave: deslocação ±3 px e inclinação ±1° a partir dos pés; troca de peso a cada 3–6 s |
+| Direção do olhar | As pupilas olham para quem fala (ou para o alvo do beat, ou para a câmara na CTA). Lexi (óculos escuros) e StickBot (visor): o corpo inclina-se 1,5° para o alvo |
+
+### 37.2 Framing Guard (`production/framing_guard.py`)
+- **Protege:** personagens (caixa real, medida pelo desenho), **widgets** (contadores, temporizadores), objetos marcados no YAML e **adereços-chave do cenário** (registados na biblioteca de cenários).
+- **Como:** antes de cada fotograma, a câmara pedida (foco + zoom ≤ 5%) é ajustada pelo guarda: primeiro recentra; se não chegar, reduz o zoom. Assim **nada fica cortado por construção**.
+- **Relatório:** `framing_report.json` com as correções feitas (quantos fotogramas tiveram o zoom reduzido, porquê).
+
+## 38. Correlation Report (`growth/correlation.py`)
+- Entradas: notas do PCE (Hook, Curiosity, Payoff, Retention, PRI e os 3 indicadores) × métricas reais registadas com `pce platform` (retenção real = % visto ou duração média, likes, comentários, rewatch estimado = views ÷ espetadores únicos quando existir).
+- Método: correlação de Spearman (ordens, robusta com poucos dados), por plataforma, **só com n ≥ 5 episódios com o mesmo dado**. Abaixo disso o relatório diz "insuficiente (n = X)" e não calcula nada.
+- Saída: `knowledge/CORRELATION_REPORT.md`, que diz que notas preveem o desempenho e quais não servem.
+
+## 39. Universe Director (planeado, versão futura)
+Objetivo: transformar a PalitoonsTV num **universo reconhecível**, com personagens, piadas, cenários e objetos recorrentes.
+- Usa a base de conhecimento para saber o que já apareceu e quantas vezes (ex.: o contador da Lexi, a chama do Matchy, o "Unexpected item").
+- Propõe *callbacks* (piadas que regressam) e equilibra com a regra de variação (secção 25.4), para ser reconhecível sem ser repetido.
+- Entra quando houver episódios suficientes na base para medir se os *callbacks* aumentam comentários e partilhas.
 
 ---
 

@@ -112,12 +112,20 @@ def analyze(card: StoryCard, segments: list[dict], duration_s: float) -> StoryAn
         tail_after_punch_s=round(duration_s - punch_end, 3),
     )
     g = an.gates
-    g.append({"gate": "duração 15–22 s", "ok": not rules.check_duration(duration_s), "detail": f"{duration_s:.2f} s"})
-    g.append({"gate": "conflito até 1 s", "ok": an.first_loop_open_s <= 1.0, "detail": f"1.º loop aos {an.first_loop_open_s:.2f} s"})
-    g.append({"gate": "rosto no fotograma 0", "ok": card.face_frame0, "detail": "" if card.face_frame0 else "fotograma 0 sem personagem"})
-    g.append({"gate": "payoff fecha o loop principal", "ok": main_ok, "detail": main.question if main else "sem loop principal"})
-    g.append({"gate": "nenhum loop por fechar", "ok": not unclosed, "detail": ", ".join(unclosed)})
-    g.append({"gate": "payoff perto do fim", "ok": an.punch_to_cta_s <= 5.0, "detail": f"punchline {an.punch_to_cta_s:.1f} s antes da CTA"})
+    # Diretriz 18: veto se falhar Hook, Conflito, Curiosidade, Twist ou Final (+ duração, regra 4)
+    def gate(cat: str, name: str, ok: bool, detail: str = "") -> None:
+        g.append({"category": cat, "gate": name, "ok": bool(ok), "detail": detail})
+    gate("Hook", "rosto no fotograma 0", card.face_frame0, "" if card.face_frame0 else "fotograma 0 sem personagem")
+    gate("Hook", "legenda no fotograma 0", card.caption_frame0, "" if card.caption_frame0 else "sem som, o gancho não se percebe")
+    gate("Conflito", "conflito até 1 s", an.first_loop_open_s <= 1.0 and bool(card.conflict.strip()),
+         f"1.º loop aos {an.first_loop_open_s:.2f} s")
+    gate("Curiosidade", "pergunta em aberto ≥ 60% do tempo", an.loop_coverage >= 0.60, f"{an.loop_coverage:.0%}")
+    gate("Curiosidade", "payoff fecha o loop principal", main_ok, main.question if main else "sem loop principal")
+    gate("Curiosidade", "nenhum loop por fechar", not unclosed, ", ".join(unclosed))
+    gate("Twist", "existe twist", card.twist_type != "none", "" if card.twist_type != "none" else "história sem viragem")
+    gate("Final", "payoff perto do fim", an.punch_to_cta_s <= 5.0, f"punchline {an.punch_to_cta_s:.1f} s antes da CTA")
+    gate("Final", "sem cartão final parado", card.final_type != "static_end_card", card.final_type)
+    gate("Duração", "duração 15–22 s", not rules.check_duration(duration_s), f"{duration_s:.2f} s")
     return an
 
 

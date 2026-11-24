@@ -45,6 +45,9 @@ def _bucket_dur(d: float) -> str:
     return "15–19 s" if d <= 19 else "19–22 s" if d <= 22 else "> 22 s (fora da regra)"
 
 
+KNOWLEDGE_DIR_FOR_ROWS = [KNOWLEDGE_DIR]
+
+
 def _rows(con: sqlite3.Connection) -> list[dict]:
     con.row_factory = sqlite3.Row
     eps = [dict(r) for r in con.execute("SELECT * FROM episodes ORDER BY id")]
@@ -55,6 +58,10 @@ def _rows(con: sqlite3.Connection) -> list[dict]:
         e["exits"] = [dict(r) for r in con.execute("SELECT * FROM early_exits WHERE id=? ORDER BY t_s", (e["id"],))]
         e["platform"] = [dict(r) for r in con.execute("SELECT * FROM platform WHERE id=? ORDER BY date", (e["id"],))]
         e["dur_bucket"] = _bucket_dur(e["duration_s"])
+        sp = os.path.join(KNOWLEDGE_DIR_FOR_ROWS[0], "episodes", e["id"], "scores.json")
+        if os.path.exists(sp):
+            import json as _json
+            e["indicators"] = _json.load(open(sp, encoding="utf-8")).get("indicators", {})
         e["cuts_bucket"] = "0" if e["hard_cuts"] == 0 else "≥ 1"
         e["face_frame0"] = "sim" if e["face_frame0"] else "não"
         e["device_present"] = "não" if e["device"] == "none" else "sim"
@@ -68,6 +75,7 @@ def _fmt(v, nd=0):
 
 def build_report(knowledge_dir: str = KNOWLEDGE_DIR) -> str:
     db = rebuild(knowledge_dir)
+    KNOWLEDGE_DIR_FOR_ROWS[0] = knowledge_dir
     con = sqlite3.connect(db)
     eps = _rows(con)
     con.close()
@@ -90,8 +98,17 @@ def build_report(knowledge_dir: str = KNOWLEDGE_DIR) -> str:
         L += [f"⚠️ **Amostra pequena (n = {n}).** Tudo o que se segue são **hipóteses**, não conclusões. "
               "A confiança só sobe para \"média\" com ≥ 5 episódios por categoria.", ""]
 
+    # 0. os 3 indicadores do João (diretriz 15)
+    L += ["## Os 3 indicadores", "", "| Episódio | Viral Potential | Story Strength | Production Quality |",
+          "|---|---|---|---|"]
+    for e in ranked:
+        ind = e.get("indicators", {})
+        L.append(f"| **{e['id']}** {e['title']} | {_fmt(ind.get('viral_potential'))} | {_fmt(ind.get('story_strength'))} | "
+                 f"{_fmt(ind.get('production_quality'))} |")
+    L += ["", "_Tudo o que vem a seguir é detalhe interno do motor (para o Growth Director e para diagnóstico)._", ""]
+
     # 1. ranking
-    L += ["## 1. Episódios mais fortes", "",
+    L += ["## 1. Episódios mais fortes (detalhe interno)", "",
           "| # | Episódio | Estado | PRI | Hook | Curiosity | Retention | Payoff | Rewatch | Emotion | Quality | Veto da história |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for i, e in enumerate(ranked, 1):

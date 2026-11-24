@@ -267,12 +267,36 @@
  },
  "PRI": 92.7,
  "quality_gate_ok": true,
+ "indicators": {
+  "viral_potential": 87.2,
+  "story_strength": 98.4,
+  "production_quality": 79.6,
+  "_why": {
+   "viral_potential": {
+    "retention": 79.9,
+    "rewatch": 87.0,
+    "janelas_média": 88.7,
+    "hook": 94.8,
+    "riscos_altos": 0
+   },
+   "story_strength": {
+    "portões_falhados": []
+   },
+   "production_quality": {
+    "quality": 100.0,
+    "proteção_cortes": null,
+    "vida": 52.36000000000001,
+    "nota": "episódio antigo: proteção contra cortes sem dado"
+   },
+   "version": "1.0.0"
+  }
+ },
  "_meta": {
   "engine": "0.1.0",
   "rules_wps_band": [
    1.6,
    2.6
   ],
-  "evaluated_at": "2026-11-24T20:34:16+00:00"
+  "evaluated_at": "2026-11-24T21:18:07+00:00"
  }
 }

@@ -36,6 +36,8 @@ class CharState:
     shake: float = 0.0
     squash: tuple[float, float] = (1.0, 1.0)
     uid: str = "a"
+    tilt: float = 0.0                            # graus, a partir dos pés (micro-movimento / olhar com o corpo)
+    gaze: float = 0.0                            # deslocação das pupilas em px (direção do olhar)
 
 
 class RigSVG:
@@ -118,12 +120,63 @@ class RigSVG:
         b, hands, jy = rig.body(st.char, 0, 322, arms, st.legs)
         hx, hy = 0, C["hyo"]
         behind = C["acc"](hx, hy, st.expr, False) if C["acc"] else ""
-        f = rig.face(st.char, st.expr, hx, hy, m, st.uid, back=False, blink=st.blink)
+        f = rig.face(st.char, self.expr_with_gaze(st.expr, st.gaze), hx, hy, m, st.uid, back=False, blink=st.blink)
         pr = rig.props(st.char, hands, arms, 322, 0)
         sqx, sqy = st.squash
         inner = f'<g transform="translate(0,{jy})">{behind}{b}{pr}{f}</g>'
         return (f'<g transform="translate({st.cx + st.shake:.1f},{st.top + st.bob:.1f}) scale({st.scale}) '
-                f'translate(0,{FOOT_Y}) scale({sqx:.3f},{sqy:.3f}) translate(0,{-FOOT_Y})">{inner}</g>')
+                f'translate(0,{FOOT_Y}) rotate({st.tilt:.2f}) scale({sqx:.4f},{sqy:.4f}) translate(0,{-FOOT_Y})">{inner}</g>')
+
+    # ------------------------------------------------------------------ olhar
+    def expr_with_gaze(self, expr: str, gaze: float) -> str:
+        """Expressão com as pupilas deslocadas `gaze` px (quantizado a 1 px). Cria uma variante na cópia isolada do rig."""
+        g = int(round(max(-9, min(9, gaze))))
+        if g == 0:
+            return expr
+        key = f"{expr}@g{g}"
+        E = self.rig.E
+        if key not in E:
+            base = dict(E[expr])
+            px, py = base.get("pup", (0, 0))
+            base["pup"] = (max(-12, min(12, px + g)), py)
+            E[key] = base
+            if expr in getattr(self.rig, "EXPR_PT", {}):
+                self.rig.EXPR_PT[key] = self.rig.EXPR_PT[expr]
+        return key
+
+    # ------------------------------------------------------------------ caixa real (Framing Guard)
+    def bbox(self, st: CharState, res: float = 0.25) -> tuple[float, float, float, float]:
+        """Caixa (x0, y0, x1, y1) no mundo, medida pelo desenho (alfa) a resolução reduzida, com cache."""
+        # A caixa mede-se na pose base (sem respiração, inclinação nem boca) e alarga-se por uma margem
+        # analítica que cobre a vida automática. Assim a cache acerta quase sempre (rápido) e é conservadora.
+        key = (st.char, self._base_expr(st.expr), st.arms, st.legs, round(st.scale, 3), round(st.top))
+        cache = self.__dict__.setdefault("_bbox_cache", {})
+        if key not in cache:
+            from ..render import rsvg_lib
+            import numpy as np
+            W, H = 1080, 1920
+            probe = CharState(st.char, self._base_expr(st.expr), st.arms, st.legs, W / 2, st.top, st.scale, 0.0,
+                              False, 0.0, 0.0, (1.0, 1.0), "bb", 0.0, 0.0)
+            svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
+                   f'{self.defs()}{self.draw(probe)}</svg>')
+            w, h = int(W * res), int(H * res)
+            if rsvg_lib.available():
+                a = rsvg_lib.svg_to_premult_bgra(svg, w, h)[..., 3]
+            else:
+                from ..render.rsvg import svg_to_array
+                a = svg_to_array(svg, w, h, "RGBA")[..., 3]
+            ys, xs = np.nonzero(a > 8)
+            if len(xs) == 0:
+                raise ValueError(f"{st.char}: desenho vazio ao medir a caixa")
+            cache[key] = (xs.min() / res - W / 2 - 2, ys.min() / res - 2, (xs.max() + 1) / res - W / 2 + 2, (ys.max() + 1) / res + 2)
+        x0, y0, x1, y1 = cache[key]
+        hgt = y1 - y0
+        mx = hgt * math.sin(math.radians(abs(st.tilt) + 0.5)) + 6      # inclinação a partir dos pés
+        my = hgt * (abs(st.squash[1] - 1.0) + 0.01) + 6                 # respiração + boca aberta
+        return (x0 + st.cx + st.shake - mx, y0 + st.bob - my, x1 + st.cx + st.shake + mx, y1 + st.bob + 2)
+
+    def _base_expr(self, expr: str) -> str:
+        return expr.split("@g", 1)[0]
 
     def shadow(self, cx: float, floor_y: float, scale: float) -> str:
         return f'<ellipse cx="{cx:.0f}" cy="{floor_y + 12:.0f}" rx="{130 * scale:.0f}" ry="16" fill="#00000030"/>'

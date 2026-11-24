@@ -107,6 +107,27 @@ def cmd_produce(a) -> int:
     with open(os.path.join(out, "timeline.json"), encoding="utf-8") as f:
         tl = json.load(f)
     viol = rules.check_duration(tl["DUR"])
+    # Diretriz 18: Story Director ANTES do render, com poder de veto
+    if spec.story:
+        from .growth.learn import story_check
+        st_an = story_check(spec, out)
+        failed = [g for g in st_an["gates"] if not g["ok"]]
+        if failed:
+            print("⛔ STORY DIRECTOR — a história falha antes do render:")
+            for g in failed:
+                print(f"   • {g.get('category', '')}: {g['gate']} ({g['detail']})")
+            if not a.ignore_veto:
+                print("Render cancelado. Corrigir o guião ou usar --ignore-veto (só para testes).")
+                return 2
+            print("(--ignore-veto: a continuar só porque é um teste)")
+    # Framing Guard + vida: verificação completa antes de gastar tempo de render
+    src_check = YamlSpec(os.path.abspath(a.episode), out).build()
+    production = src_check.dry_run()
+    with open(os.path.join(out, "production_check.json"), "w", encoding="utf-8") as f:
+        json.dump(production, f, ensure_ascii=False, indent=1)
+    if production["framing"]["violation_frames"]:
+        print(f"⛔ FRAMING GUARD: {production['framing']['violation_frames']} fotogramas com algo protegido fora do ecrã")
+        return 3
     gray: list = []
     mp4 = os.path.join(out, f"{spec.id}.mp4")
     st = render_engine.render(YamlSpec(os.path.abspath(a.episode), out), mp4=mp4,
@@ -121,10 +142,33 @@ def cmd_produce(a) -> int:
     report = {"episode": spec.id, "mp4": mp4, "duration_s": round(tl["DUR"], 3),
               "rules_violations": [v.detail for v in viol], "master": tl.get("master"), "sfx": tl.get("sfx"),
               "audio_s": round(t_audio, 1), "render": st.to_json()}
+    report["production_check"] = {"framing": {k: production["framing"][k] for k in ("frames", "recentred", "zoom_reduced", "violation_frames")},
+                                  "life_alive_fraction": production["life_alive_fraction"]}
     if spec.story:
         from .growth.learn import learn_produced
+        from .metrics.indicators import headline
         report["learning"] = learn_produced(spec, out)
-    print(json.dumps(report, ensure_ascii=False, indent=1, default=float))
+        print("\n▶ " + spec.id + ": " + headline(report["learning"]["indicators"]) + "\n")
+    with open(os.path.join(out, "produce_report.json"), "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=1, default=float)
+    print(json.dumps(report, ensure_ascii=False, indent=1, default=float) if a.verbose else
+          f"(detalhe interno em {os.path.join(out, 'produce_report.json')})")
+    return 0
+
+
+def cmd_platform(a) -> int:
+    from .growth.correlation import add_reading
+    rec = add_reading(a.id, a.platform, a.date, a.source, views=a.views, unique_viewers=a.unique_viewers,
+                      avg_view_duration_s=a.avg_view_duration, pct_viewed=a.pct_viewed, likes=a.likes,
+                      comments=a.comments, shares=a.shares)
+    print(json.dumps(rec, ensure_ascii=False))
+    return 0
+
+
+def cmd_correlation(a) -> int:
+    from .growth.correlation import build_report
+    out = build_report()
+    print(out if a.print else "knowledge/CORRELATION_REPORT.md atualizado")
     return 0
 
 
@@ -161,7 +205,20 @@ def main(argv=None) -> int:
     pr = sub.add_parser("produce", help="produz um episódio YAML (áudio + MP4 + métricas + notas)")
     pr.add_argument("episode"); pr.add_argument("--out"); pr.add_argument("--workers", type=int)
     pr.add_argument("--force-audio", action="store_true")
+    pr.add_argument("--ignore-veto", action="store_true", help="só para testes técnicos")
+    pr.add_argument("--verbose", action="store_true", help="mostra o relatório interno completo")
     pr.set_defaults(fn=cmd_produce)
+
+    pl = sub.add_parser("platform", help="regista uma leitura REAL de uma plataforma (o que não souber, não pôr)")
+    pl.add_argument("id"); pl.add_argument("platform", choices=["youtube", "tiktok", "instagram", "facebook"])
+    pl.add_argument("--date", required=True); pl.add_argument("--source", default="introduzido pelo João")
+    for n, t in (("views", int), ("unique-viewers", int), ("avg-view-duration", float), ("pct-viewed", float),
+                 ("likes", int), ("comments", int), ("shares", int)):
+        pl.add_argument(f"--{n}", type=t)
+    pl.set_defaults(fn=cmd_platform)
+    co = sub.add_parser("correlation", help="Correlation Report: notas × dados reais")
+    co.add_argument("--print", action="store_true")
+    co.set_defaults(fn=cmd_correlation)
 
     a = p.parse_args(argv)
     return a.fn(a)

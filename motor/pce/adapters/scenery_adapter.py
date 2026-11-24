@@ -34,7 +34,8 @@ class Scenery:
         self._c, self._p = cenarios, premium
         self.cache_dir = cache_dir
         os.makedirs(cache_dir, exist_ok=True)
-        self.names = tuple(cenarios.CENARIOS)
+        from .scenery_library import LIBRARY
+        self.names = tuple(sorted(LIBRARY))
         self.floor_y = float(cenarios.CHAO)
         self.stats = {"hits": 0, "renders": 0}
 
@@ -43,7 +44,17 @@ class Scenery:
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
                 f'{self._p.defs()}{body}</svg>')
 
+    def info(self, name: str):
+        from . import scenery_library
+        return scenery_library.get(name)
+
     def layer_svg(self, name: str, layer: str, night: float = 0.0) -> str:
+        info = self.info(name)
+        if info.source.startswith("legacy:"):
+            from .scenery_library import legacy_scene_svg
+            if layer == "back":
+                return self._svg(legacy_scene_svg(info.source.split(":", 1)[1], name))
+            return self._svg("")
         if name not in self._c.CENARIOS:
             raise ValueError(f"cenário desconhecido: {name} (disponíveis: {', '.join(self.names)})")
         if layer == "back":

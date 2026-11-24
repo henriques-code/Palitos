@@ -37,34 +37,64 @@
  "tail_after_punch_s": 2.31,
  "gates": [
   {
-   "gate": "duração 15–22 s",
-   "ok": false,
-   "detail": "28.74 s"
-  },
-  {
-   "gate": "conflito até 1 s",
-   "ok": true,
-   "detail": "1.º loop aos 0.00 s"
-  },
-  {
+   "category": "Hook",
    "gate": "rosto no fotograma 0",
    "ok": false,
    "detail": "fotograma 0 sem personagem"
   },
   {
+   "category": "Hook",
+   "gate": "legenda no fotograma 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "category": "Conflito",
+   "gate": "conflito até 1 s",
+   "ok": true,
+   "detail": "1.º loop aos 0.00 s"
+  },
+  {
+   "category": "Curiosidade",
+   "gate": "pergunta em aberto ≥ 60% do tempo",
+   "ok": true,
+   "detail": "100%"
+  },
+  {
+   "category": "Curiosidade",
    "gate": "payoff fecha o loop principal",
    "ok": true,
    "detail": "O Matchy vai explodir?"
   },
   {
+   "category": "Curiosidade",
    "gate": "nenhum loop por fechar",
    "ok": true,
    "detail": ""
   },
   {
+   "category": "Twist",
+   "gate": "existe twist",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "category": "Final",
    "gate": "payoff perto do fim",
    "ok": true,
    "detail": "punchline 3.6 s antes da CTA"
+  },
+  {
+   "category": "Final",
+   "gate": "sem cartão final parado",
+   "ok": false,
+   "detail": "static_end_card"
+  },
+  {
+   "category": "Duração",
+   "gate": "duração 15–22 s",
+   "ok": false,
+   "detail": "28.74 s"
   }
  ],
  "veto": true,
@@ -74,6 +104,6 @@
    1.6,
    2.6
   ],
-  "evaluated_at": "2026-11-24T20:34:16+00:00"
+  "evaluated_at": "2026-11-24T21:18:07+00:00"
  }
 }

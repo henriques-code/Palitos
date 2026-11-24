@@ -118,7 +118,9 @@ def render(spec: SourceSpec, *, png_dir: Optional[str] = None, mp4: Optional[str
     chunk = max(1, min(16, len(frames) // (workers * 4) or 1))
     stats = RenderStats(workers=workers)
     t0 = time.perf_counter()
-    ctx = mp.get_context("fork")
+    # "spawn" e não "fork": o processo principal pode já ter usado a librsvg/cairo/fontconfig
+    # (Framing Guard, verificação antes do render); fazer fork depois disso pode bloquear os filhos.
+    ctx = mp.get_context("spawn")
     with ctx.Pool(workers, initializer=_init_worker, initargs=(spec, size)) as pool:
         if mp4:
             enc = FFmpegPipe(mp4, probe.fps, size, audio=audio, crf=crf, preset=preset)

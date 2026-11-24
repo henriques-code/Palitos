@@ -1,12 +1,14 @@
 # PCE — Diretrizes permanentes
 
-> Decididas pelo João a 24/11/2026. Valem para todas as versões, fases e departamentos do motor.
+> Decididas pelo João a 24/11/2026 (1–14 na v1.0; 15–23 na aprovação da v1.1). Valem para todas as versões, fases e departamentos do motor.
 > Em caso de conflito com qualquer outro documento, **estas diretrizes vencem** (abaixo só das regras do canal em `rules.py` e da Bíblia).
 
-## A missão
+## A missão (permanente)
 1. **O motor existe para maximizar a retenção e o crescimento do canal**, não a qualidade técnica.
-2. **O objetivo do Palitoons Engine não é produzir episódios.** É criar um sistema que **aprende continuamente** quais os elementos que geram mais retenção, rewatch e crescimento.
+2. **Missão do Palitoons Engine: não criar vídeos.** Criar um sistema capaz de aprender continuamente quais os elementos que geram mais **retenção, rewatch, comentários, partilhas e crescimento**, e transformar esse conhecimento em episódios cada vez melhores.
 3. **Aprender enquanto produz. Não aprender primeiro e produzir depois.**
+4. **Toda a funcionalidade nova responde a uma pergunta:** *"Como é que isto aumenta a probabilidade de o espetador continuar a ver?"* Se não houver resposta, não entra.
+5. **Ordem de preferência:** história forte > animação bonita · retenção > complexidade · **publicação consistente > perfeccionismo**.
 
 ## Como se decide
 4. Quando houver conflito entre **qualidade visual**, **complexidade técnica** e **retenção**, **a retenção vence**.
@@ -28,6 +30,23 @@
 ## O que o motor avalia antes de publicar
 12. **Audience Director** avalia 4 janelas: **0–2 s**, **2–5 s**, **5–10 s** e a **recompensa final**.
 13. **Early Exit Detector** marca cada momento em que um espetador pode abandonar o vídeo, com a razão e a correção sugerida.
+
+## O que o João vê (v1.1)
+15. **Só 3 indicadores para o utilizador:** **Viral Potential**, **Story Strength** e **Production Quality** (0–100). Todas as outras métricas e notas ficam **internas** (ficheiros e relatórios técnicos). Sem excesso de dashboards.
+
+## Regras de produção (v1.1)
+16. **Vida automática obrigatória:** todas as personagens recebem sempre piscar de olhos, respiração, micro-movimento e direção do olhar. Nenhuma personagem pode parecer estática.
+17. **Proteção contra cortes** em todos os fotogramas: personagens, contadores, temporizadores, objetos importantes da história e elementos críticos do cenário.
+18. **Veto do Story Director antes do render:** se falhar Hook, Conflito, Curiosidade, Twist ou Final, o motor alerta e para antes de desenhar.
+19. **Audience Director:** foco em 0–2 s, 2–5 s, 5–10 s e payoff final; identificar momentos mortos e de risco de abandono.
+
+## Dados e conclusões
+20. **Todos os padrões atuais são hipóteses** (amostra: S03, S05, S06). Só os dados reais as podem confirmar.
+21. **Correlation Report:** quando existirem métricas reais do YouTube, comparar retenção real, likes, comentários e rewatch estimado contra Hook, Curiosity, Payoff e Retention Score, para descobrir quais as notas que realmente se correlacionam com o desempenho.
+22. **Antes da v1.2** apresentar: ganhos medidos · correlação com dados reais · impacto no tempo de produção · impacto na retenção.
+
+## Futuro
+23. **Universe Director (planeado):** personagens, piadas, cenários e objetos recorrentes, para transformar a PalitoonsTV num universo reconhecível.
 
 ## Blender
 14. **Continua congelado como experimental.** Só é reavaliado quando as três condições se juntarem:

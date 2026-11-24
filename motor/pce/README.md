@@ -35,6 +35,10 @@ python -m pce produce ../episodes/T0001_teste_motor.yaml --out out/T0001
 python -m pce learn S0003 S0005 S0006
 python -m pce winners          # → knowledge/WINNERS_REPORT.md
 
+# dados REAIS das plataformas (o que não se sabe, não se põe) + Correlation Report
+python -m pce platform S0006 youtube --date 2026-11-24 --views 1234 --pct-viewed 71 --likes 40 --comments 5
+python -m pce correlation      # → knowledge/CORRELATION_REPORT.md
+
 # testes
 python -m pytest -q pce/tests
 ```
