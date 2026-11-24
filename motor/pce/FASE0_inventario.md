@@ -39,7 +39,7 @@ episódio = 1 script Python monolítico (short06_views.py ≈ 530 linhas)
 | **Parâmetros de rosto** | abertura do olho, pálpebra, posição e escala da pupila, sobrancelhas (interior/exterior), assimetria, olhos fechados "felizes", ~16 bocas, acentos (`blush`, `blush_big`, `sweat`, `tear`, `tears_joy`, `vein`, `green`, `hearts`, `shake`) |
 | **Braços** | 22 posições (`down, hip, hips, front, belly, selfie, cane, talk, wave, point, shrug, facepalm, fist_up, cross, write, clench, nose, think, both_up, run_f, run_b, hold`) + mistura entre posições (`arms_mix`) |
 | **Pernas** | `stand, stand_k, jump, sit_front, crouch, kick` + ciclo de andar (`walk_legs`) |
-| **Vistas** | **Só de frente.** Não há 3/4, perfil nem costas |
+| **Vistas** | `rig.py`/`rig_plus.py`: só de frente. **Correção (Fase 1): o `rig2.py` (usado no S03) já tem vistas de lado e de costas**, deitado, sentado de lado, a andar e a correr, mas não está integrado com o `rig_plus` |
 | **Piscar de olhos** | Existe (`blink=True`), mas com período fixo de 3,6 s por personagem |
 | **Respiração** | Um *bob* vertical de ±3 px em seno (`actor3`) |
 | **Eye tracking** | A pupila tem deslocação (`pup`), mas é fixa por expressão. Não há alvo de olhar |
@@ -54,7 +54,7 @@ episódio = 1 script Python monolítico (short06_views.py ≈ 530 linhas)
 
 | # | Lacuna | Gravidade | Impacto no PCE |
 |---|---|---|---|
-| **G1** | **Só existe vista de frente.** A regra 30 / doc 06 §4 exige frente, 3/4, perfil e costas | 🔴 Alta | O Orbit simulado e as poses "de lado/costas" não são possíveis sem um "toque" nas personagens → precisa de "OK vistas" |
+| **G1** | ~~Só existe vista de frente~~ → **corrigido na Fase 1:** o `rig2.py` tem vistas de lado e de costas, mas foi feito antes do "toque" (`rig_plus`) e não está integrado com ele | 🟠 Média | Integrar e testar `rig2` + `rig_plus` e mostrar uma folha de vistas → "OK vistas". Não é preciso desenhar do zero |
 | **G2** | **21 expressões, não 52.** Mapeando as 52: **18 já existem**, **26 fazem-se só com parâmetros existentes** e **8 precisam de desenho pequeno novo** (olhos em estrela, olhos em espiral, piscar de **um** olho, boca de queixo caído, acentos "?", "!", estrelas de tontura, "mind blown") | 🟠 Média | A biblioteca de 52 sai em 2 fases: primeiro as de parâmetros, depois as 8 com folha de aprovação |
 | **G3** | O lip sync (visemas) está **copiado dentro de cada episódio**, não no rig | 🟠 Média | Passa para o `lipsync_adapter`, com uma única versão |
 | **G4** | **Estado global partilhado:** o `rig_plus` e cada episódio alteram o `rig` em tempo de execução (`rig.ARMS.update`, `rig._mouth = …`, `rig.LEGS["sit"]`). O `arms_mix` cria chaves novas no dicionário a cada mistura | 🔴 Alta | Impede usar vários processos de forma segura e torna os episódios dependentes uns dos outros. O `rig_adapter` tem de isolar isto |

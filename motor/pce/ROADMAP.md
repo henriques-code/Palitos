@@ -41,7 +41,8 @@ v1.0 ──► v1.1 ──► v1.2 ══► PILOTO S05 v4 (1.º episódio 100% 
 - **Compositor híbrido + cache de cenário + render em paralelo + pipe direto para o ffmpeg**
 - **Episódios em YAML** (`python -m pce check / preview / build`) com os portões P1–P3
 - **Métricas** (densidade visual, movimento, expressões, mudanças de plano, tempo morto, ritmo de fala, gancho)
-- **Quality, Retention e Emotion Score por cena** + `qc_report.md`
+- **Story Director** (papéis dos beats, loops abertos, punchlines) e notas de narrativa **Hook, Curiosity, Payoff e Rewatch** + Quality, Retention e Emotion por cena → **PRI** (retenção primeiro, secção 27) + `qc_report.md`
+- **Relatório comparativo S03 / S05 / S06** com padrões de retenção (primeira calibração)
 - Catálogo básico (SQLite) com os episódios S02–S06
 
 ### Impacto na retenção ★★☆☆☆
@@ -98,6 +99,7 @@ O Framing Guard com rotação, zoom e parallax tem de ser matematicamente certo.
 ### Funcionalidades
 - **Emotion Director** com **44 expressões** (18 existentes + 26 de parâmetros), transições com antecipação e *overshoot*, visemas por família emocional, perfis de rosto por personagem (incluindo o visor do StickBot e os óculos da Lexi)
 - **Sound Director:** eventos → SFX automáticos, sincronização ao fotograma (`contact` / `onset` / `anticipation`), 0 sobreposições, ≤ 1 SFX a cada 2 s, *ducking* da voz, música opcional baixa (máx. ~metade dos episódios), só sons com licença no CSV
+- **Audience Director:** curva de atenção prevista, pontos de risco de swipe, testes sem som / leitura / inglês simples
 - **Retention Director:** auditoria em janelas de 2 s + **injeção automática** (reação → micro push → pose → acento FX → corte) + `retention_map.png`
 - **Widgets reutilizáveis:** contador de views, ecrã de telemóvel/monitor, telemóvel a cair, confettis, legendas, etiquetas de nome, CTA
 - **Piloto:** **S05 v4 "The quietest exam ever"** 100% em YAML
@@ -130,7 +132,7 @@ Assenta na v1.0 e na v1.1. O mais difícil é afinar a injeção automática par
 - **Biblioteca de cenários:** cidade, escola, escritório (adaptados dos existentes) + **hospital, prisão, floresta, laboratório** (novos), todos com dia/noite → "OK cenário" um a um. Migração de cozinha, sala e supermercado
 - **8 expressões com desenho novo** (estrela, espiral, piscar um olho, queixo caído, "?", "!", *mind blown*, *rage explode*) → **"OK expressões"**
 - **Vistas 3/4, perfil e costas** para as 7 personagens → **"OK vistas"**. O Orbit simulado fica completo, com a rotação da personagem
-- **Calibração dos Scores** com os dados reais dos episódios publicados (a partir de ~10 medidos)
+- **Calibração do PRI e do Audience Director** com os dados reais dos episódios publicados (a partir de ~10 medidos)
 - **Regra de variação** (`novelty.py`) contra conteúdo repetido
 - **Produção em lote** para o domingo (`pce batch`)
 

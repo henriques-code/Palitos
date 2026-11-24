@@ -1,6 +1,6 @@
 # PALITOONS CINEMATIC ENGINE (PCE) — Arquitetura v1.0
 
-> Documento de arquitetura · 24/11/2026 · Estado: **v1.0 aprovada ("OK arquitetura", 24/11) · v1.1 = Fase 0 + objetivos novos — aguarda "OK v1.1"**
+> Documento de arquitetura · 24/11/2026 · Estado: **v1.0 aprovada ("OK arquitetura") · v1.1 aprovada ("OK v1.1") · v1.2 = Story Director + Audience Director + 4 scores de narrativa + retenção acima do visual (24/11)**
 > Inventário do motor atual: [`FASE0_inventario.md`](FASE0_inventario.md)
 > Base: motor 2D atual (`rig.py` + `rig_plus.py`, "OK toque" de 23/11). **Sem 3D, sem Blender, sem Grease Pencil** (regra 26).
 > Formato de saída: 1080×1920, **30 fps**, H.264, 15–22 s.
@@ -14,6 +14,8 @@ O PCE é um **estúdio de animação dentro de um programa**. Cada "departamento
 | Departamento de estúdio | Módulo PCE | O que decide |
 |---|---|---|
 | Realizador / produtor | `episode_builder.py` | Lê o guião e coordena todos os Directors pela ordem certa |
+| Editor de guião (estrutura) | `story_director.py` | Papel de cada beat, loops abertos, punchlines, escalada, payoff (secção 28) |
+| Espetador de teste | `audience_director.py` | Curva de atenção prevista, pontos de swipe, testes sem som/leitura/inglês simples (secção 29) |
 | Diretor de fotografia (câmara) | `camera_director.py` | Planos, enquadramento, movimentos, parallax, Dutch, Orbit simulado |
 | Diretor de fotografia (luz) | `lighting_director.py` | Ambiente de luz por cena (Comedy, Drama, Mystery, Night, Action) |
 | Departamento de arte | `environment_director.py` | Cenário, camadas de parallax, adereços, dia/noite |
@@ -31,7 +33,7 @@ O PCE é um **estúdio de animação dentro de um programa**. Cada "departamento
 | Prioridade | Critério | Exemplo de desempate |
 |---|---|---|
 | 0 · **Portões** (não negociáveis) | Regras do João + consistência das personagens (Bíblia, vozes, modelo) | Um plano mais "retentivo" que corta um boneco é rejeitado, sempre |
-| 1 | **Retenção** | Entre dois planos válidos, ganha o que tem mais mudança visual útil |
+| 1 | **Retenção** (Hook, Curiosity, Retention, Payoff, Rewatch — secção 27) | Entre dois planos válidos, ganha o que sobe o PRI; uma melhoria visual que baixe a retenção é rejeitada |
 | 2 | **Velocidade de produção** | Entre dois efeitos com retenção parecida, ganha o mais barato de renderizar |
 | 3 | **Reutilização de assets** | Entre um cenário novo e um aprovado que serve, ganha o aprovado |
 | 4 | **Consistência visual** (estilo, acabamento) | Polimento extra só se não atrasar nem baixar a retenção |
@@ -43,7 +45,7 @@ Cada Director regista **porque** tomou cada decisão (`decisions.jsonl`, secçã
 2. **Reutilização total.** Personagens, cenários, expressões, sons e predefinições de luz e câmara são **assets com ID, versão e estado de aprovação**. Só entra num episódio o que estiver aprovado.
 3. **Determinismo.** O mesmo guião com a mesma semente (`seed`) produz sempre o mesmo vídeo, fotograma a fotograma. Assim é possível corrigir um detalhe sem que o resto mude.
 4. **Departamentos independentes e substituíveis.** Cada Director cumpre um contrato (entradas, saídas, versão) e só comunica pela linha temporal e pelo barramento de eventos. Trocar um Director é mudar uma linha de configuração (secção 21).
-5. **Medir tudo.** Cada cena recebe métricas e três notas: **Quality Score**, **Retention Score** e **Emotion Score** (secções 22–23).
+5. **Medir tudo, com a retenção primeiro.** Nota principal: **PCE Retention Index (PRI)** = Hook + Curiosity + Retention + Payoff + Rewatch. A Quality é só portão e a Emotion apoia (secções 22, 23, 27 e 30).
 6. **Feito para 1000+ episódios** e para **agentes** (Story, Thumbnail, Voice, Scene Director, Publishing) que se ligam pelos mesmos contratos (secções 24–25).
 
 ---
@@ -73,7 +75,7 @@ Cada Director regista **porque** tomou cada decisão (`decisions.jsonl`, secçã
 
 ### 1.3 O que a Fase 0 confirmou (detalhe em `FASE0_inventario.md`)
 - **Desenho:** o rig gera **SVG** (strings) e o render é `rsvg-convert` fotograma a fotograma (~250 ms/fotograma, 1 processo, sem cache).
-- **Rig:** 7 personagens, **21 expressões**, 22 braços, 6 pernas + ciclo de andar, **só vista de frente**, piscar com período fixo, lip sync Rhubarb copiado em cada episódio.
+- **Rig:** 7 personagens, **21 expressões**, 22 braços, 6 pernas + ciclo de andar, vista de frente no `rig`/`rig_plus` (o `rig2.py` tem lado e costas, ainda por integrar), piscar com período fixo, lip sync Rhubarb copiado em cada episódio.
 - **Estado global partilhado:** `rig_plus` e os episódios alteram o `rig` em tempo de execução → o `rig_adapter` tem de isolar isto.
 - **Cenários:** 6 em `cenarios.py` (com dia/noite e parallax) + 3 desenhados dentro de episódios.
 - **Episódios = scripts Python monolíticos** (~530 linhas cada, copiados do anterior) → **não escala** para 1000 episódios. O PCE passa a episódios só em YAML.
@@ -87,7 +89,8 @@ Cada Director regista **porque** tomou cada decisão (`decisions.jsonl`, secçã
 ```mermaid
 flowchart TD
     A[Guião do episódio<br/>episodes/SNN.yaml] --> B[episode_builder]
-    B --> C1[1 Environment Director]
+    B --> C0[0 Story Director<br/>beats · loops · punchlines]
+    C0 --> C1[1 Environment Director]
     C1 --> C2[2 Blocking<br/>posições e marcas]
     C2 --> C3[3 Vozes Kokoro + Lip sync Rhubarb<br/>define a duração real]
     C3 --> C4[4 Emotion Director]
@@ -99,7 +102,9 @@ flowchart TD
     C7 --> C8[8 FX Director]
     C8 --> R{9 Retention Director<br/>auditoria}
     R -- buracos > 2 s --> C4
-    R -- ok --> S[10 Sound Director]
+    R -- ok --> AU[9b Audience Director<br/>curva de atenção prevista]
+    AU -- risco de swipe --> R
+    AU -- ok --> S[10 Sound Director]
     S --> RE[11 Render Engine<br/>compositor + cache]
     RE --> M[12 Master<br/>masterizar.py]
     M --> SC[13 Métricas + Scores<br/>Quality · Retention · Emotion]
@@ -916,7 +921,7 @@ Cada fase termina com um **teste de aceitação** e um vídeo curto para o João
 | 60 fps | Render 2× mais lento, sem ganho visível no telemóvel | Manter 30 fps |
 | Demasiado movimento automático pode cansar | Vídeo "nervoso" | Os limites estão no `rules.py` e o Retention prefere reações a cortes |
 | Complexidade do motor | Mais tempo antes do 1.º episódio | As fases entregam valor isoladamente; o S05 v4 é o piloto |
-| **Só existe vista de frente (Fase 0, G1)** | Orbit e poses de lado/costas limitados | "Toque" com folha de vistas → "OK vistas"; até lá o Orbit é só parallax |
+| **Vistas laterais (G1, corrigido)** | O `rig2.py` tem lado e costas, mas não está integrado com o `rig_plus` | Integrar + folha de vistas → "OK vistas"; até lá o Orbit é só parallax |
 | **Pipeline Blender 2.5D no repositório (G13)** | Dois caminhos de render para manter | Congelar como experimental; se um dia for preciso, entra como Render Engine alternativo pelo contrato (secção 21) → **precisa de OK** |
 | **Conteúdo repetido (YouTube "reused content")** | Risco de desmonetização com 1000 episódios a reutilizar assets | Regra de variação obrigatória (secção 25.4) |
 | **Notas a otimizar a nota e não o vídeo** | Vídeos "certos" no papel mas fracos | Recalibrar os pesos com dados reais das plataformas (secção 23.6); nunca inventar números |
@@ -1129,6 +1134,140 @@ Os assets só entram por aprovação e nunca se apagam: passam a `retired`, para
 
 ---
 
+## 27. Hierarquia de métricas: a retenção manda
+
+**Decisão do João (24/11/2026):** *"As métricas de retenção devem ter prioridade sobre métricas visuais. Objetivo: criar vídeos que maximizem retenção, não apenas qualidade gráfica."*
+
+### 27.1 Três níveis
+| Nível | Métricas/notas | Papel nas decisões |
+|---|---|---|
+| **1 · Decide** | **Hook**, **Curiosity**, **Retention**, **Payoff**, **Rewatch** (secções 23.3 e 30) | São estas que escolhem entre alternativas. Formam o **PCE Retention Index (PRI)** |
+| **2 · Apoia** | **Emotion**, tempo morto, frequência de mudanças, ritmo de fala | Entram dentro das notas do nível 1 (ex.: a intensidade emocional pesa no Hook e no Payoff) |
+| **3 · Só portão** | **Quality**, densidade visual, luz, FX, acabamento | **Não otimizam:** só têm de passar o mínimo (Quality ≥ 70 por cena, 0 violações de regras) |
+
+### 27.2 Regras de desempate
+1. Uma melhoria visual que **baixe qualquer nota do nível 1** é rejeitada.
+2. Uma melhoria de retenção que baixe métricas visuais é **aceite**, desde que os portões passem.
+3. Os Directors de luz e FX recebem um **orçamento**: só gastam tempo de render onde o Audience Director prevê risco de abandono (secção 29) ou no gancho e no payoff.
+
+### 27.3 PCE Retention Index (PRI), a nota principal de cada episódio
+```
+PRI = 0,25 × Hook + 0,20 × Curiosity + 0,20 × Retention + 0,20 × Payoff + 0,15 × Rewatch
+```
+- 0–100. É esta a nota que aparece primeiro no relatório, nas portas P2/P3 e no catálogo.
+- **Quality** e **Emotion** aparecem ao lado, mas não entram na conta: a Quality é portão e a Emotion já está dentro das outras.
+- Pesos em `scores.yaml` (com versão), recalibrados com dados reais (secção 23.6).
+
+---
+
+## 28. Story Director (`directors/story_director.py`)
+
+### 28.1 Papel
+É o **editor de guião estrutural** do estúdio. Corre **primeiro**, antes de qualquer imagem. É diferente do **Story Agent** (secção 24): o agente *escreve* ideias e guiões (criativo); o Story Director *analisa, estrutura e anota* o guião de forma determinística e bloqueia o que não tem estrutura de retenção.
+
+### 28.2 O que faz
+1. **Classifica cada beat** pelo seu papel: `hook`, `setup`, `escalation`, `turn`, `twist`, `payoff`, `reaction`, `cta`.
+2. **Mapeia os "loops abertos"** (perguntas na cabeça do espetador): onde cada pergunta abre e onde fecha. Ex. S06: *"Ela vai ter 1M?"* abre aos 0,0 s e fecha no contador; *"Quem viu?"* abre na fala da Olive e fecha em "It was ME."
+3. **Marca as punchlines** e a pausa antes delas (alvo: 0,3–0,6 s de silêncio ou de reação antes do golpe).
+4. **Verifica a estrutura mínima de retenção:**
+   - gancho com conflito no 1.º segundo;
+   - um loop aberto ativo em ≥ 80% do tempo;
+   - informação nova a cada ≤ 3,5 s;
+   - escalada (cada beat de `escalation` mais intenso do que o anterior);
+   - payoff nos últimos 3 s antes da CTA;
+   - punchline curta (≤ 5 palavras é o ideal: "It was ME.");
+   - CTA ≤ 2 s e sem matar o loop (secção 30.4).
+5. **Verifica a Bíblia:** cada personagem faz e diz o que a sua personalidade permite (regra 2).
+6. **Escreve a pista `story`** na linha temporal: papéis dos beats, loops, punchlines e tom (`tone:`) por fala. Todos os outros Directors leem esta pista (ex.: a câmara usa `hero` no `payoff`; o Sound reforça a punchline).
+
+### 28.3 Contrato
+```
+reads:  episode.yaml (falas, beats), dialogue
+writes: story (beat_roles, open_loops, punchlines, tone, info_events)
+emits:  loop_open, loop_close, punchline, reveal
+```
+Sem a pista `story` válida, o builder não avança da porta P1.
+
+---
+
+## 29. Audience Director (`directors/audience_director.py`)
+
+### 29.1 Papel
+É o **"espetador de teste"** do estúdio: um modelo do público-alvo (13–34 anos, global, inglês, telemóvel, muitas vezes **sem som**) que vê o episódio antes de ele existir e diz **onde vai fazer swipe**.
+
+### 29.2 O que faz
+1. **Curva de atenção prevista** (a cada 0,5 s), calculada a partir de:
+   - decaimento base de um Short;
+   - **+** gancho forte, loop aberto ativo, informação nova, mudança visual, punchline, reação forte;
+   - **−** tempo morto, fala lenta, premissa confusa no 1.º segundo, texto demasiado longo para ler, repetição.
+   Resultado: `attention_curve.json` + **pontos de risco de swipe** marcados no `retention_map.png`.
+   ⚠️ É uma **estimativa do modelo**, não uma previsão de views. Nunca é apresentada como promessa.
+2. **Testes do público-alvo:**
+   | Teste | Critério |
+   |---|---|
+   | **Sem som** | A piada percebe-se só com imagem + legendas (as legendas cobrem 100% das falas) |
+   | **Leitura** | Tempo de cada legenda ≥ nº de palavras ÷ 3 por segundo; tamanho ≥ 48 px |
+   | **Inglês simples** | Vocabulário de nível B1; frases curtas; sem referências locais (o público é global) |
+   | **Compreensão em 1 s** | Quem está em conflito com quem e porquê, logo no 1.º segundo |
+   | **Ecrã pequeno** | Rostos e objetos-chave grandes o suficiente para ler a expressão no telemóvel |
+3. **Depois de publicar:** recebe as curvas e métricas reais (quando as plataformas as dão) e compara-as com a curva prevista. A diferença calibra o modelo (secção 23.6). O que não existir fica "sem dado".
+
+### 29.3 Contrato
+```
+reads:  story, timeline completa (pós-Retention), captions, metrics
+writes: audience (attention_curve, swipe_risks, tests)
+emits:  swipe_risk  → o Retention Director tenta corrigir esses pontos primeiro
+```
+
+---
+
+## 30. Scores de narrativa: Hook, Curiosity, Payoff, Rewatch
+
+Todos vão de 0 a 100 e usam a mesma função de banda (secção 23.1). Fonte principal: a pista `story` (Story Director) + métricas lógicas + Audience Director.
+
+### 30.1 Hook Score (primeiros 3 s; o 1.º segundo pesa o dobro)
+| Componente | Peso | Critério |
+|---|---|---|
+| Rosto + personagem no fotograma 0 | 20 | Sim/não (o S03 falhou aqui) |
+| Conflito claro até 1,0 s | 20 | Loop principal aberto até 1,0 s |
+| 1.ª fala ou ação até 0,5 s | 15 | Tempo medido |
+| Intensidade emocional em 0–1 s | 15 | ≥ 0,7 |
+| Mudança visual no 1.º segundo | 10 | Pelo menos 1 evento com peso ≥ 0,5 |
+| Legenda visível no fotograma 0 | 10 | Funciona sem som |
+| Premissa curta | 10 | 1.ª fala ≤ 8 palavras |
+
+### 30.2 Curiosity Score (todo o episódio)
+| Componente | Peso | Critério |
+|---|---|---|
+| Cobertura de loops | 30 | % do tempo com ≥ 1 pergunta em aberto (alvo ≥ 80%) |
+| Ritmo de informação | 25 | Informação nova a cada ≤ 3,5 s |
+| Duração dos loops | 15 | Nenhum loop secundário fica aberto > 8 s; o principal fecha no payoff |
+| Sinais de "o que vem a seguir" | 15 | Contadores, temporizadores, portas a abrir, alguém a entrar |
+| Escalada | 15 | Cada `escalation` mais intenso do que o anterior |
+
+### 30.3 Payoff Score (o remate)
+| Componente | Peso | Critério |
+|---|---|---|
+| Posição | 20 | Pico nos últimos 3 s antes da CTA |
+| Força do contraste | 25 | Viragem de valência (ex.: euforia → choque) + intensidade da reação ≥ 0,8 |
+| Fecha o loop principal | 20 | A pergunta do gancho é respondida |
+| Punchline curta e clara | 15 | ≤ 5 palavras ideal; legenda em destaque |
+| Timing | 10 | Pausa de 0,3–0,6 s antes do golpe |
+| Pontuação audiovisual | 10 | SFX + câmara (`reaction_snap`/`hero`) no fotograma do golpe |
+
+### 30.4 Rewatch Score (vale a pena ver outra vez?)
+Nos Shorts, as revisualizações contam como views. Um episódio que se vê duas vezes vale o dobro.
+| Componente | Peso | Critério |
+|---|---|---|
+| Final em loop | 25 | O último plano liga ao primeiro (mesmo enquadramento ou *callback* da fala) |
+| Twist que muda o início | 25 | O payoff faz reinterpretar algo do início (ex.: S06: "Viewers: ONE" faz rever o contador) |
+| Densidade de piadas | 15 | Piadas/gags por 10 s |
+| Detalhes escondidos | 15 | *Easter eggs* no cenário ou no ecrã (ex.: "REPLAY ×…") |
+| Duração curta | 10 | 15–18 s pontua mais do que 20–22 s |
+| CTA que não mata o loop | 10 | CTA por cima da ação, ≤ 2 s, sem cartão final parado |
+
+---
+
 ## 26. Glossário rápido
 - **Beat:** momento curto do guião (gancho, setup, twist…).
 - **Bleed:** margem extra de cenário fora do ecrã, para a câmara se mexer sem mostrar bordas.
@@ -1140,3 +1279,5 @@ Os assets só entram por aprovação e nunca se apagam: passam a `retired`, para
 - **Contrato:** interface fixa (entradas, saídas, versão) que permite trocar um departamento sem mexer nos outros.
 - **Portão (gate):** verificação que bloqueia o avanço, independentemente das notas.
 - **Banda-alvo:** intervalo de valores bons para uma métrica (ex.: 2,3–3,5 palavras/s).
+- **Loop aberto:** pergunta que o vídeo põe na cabeça do espetador e que ele quer ver respondida ("ela vai chegar a 1M?").
+- **PRI (PCE Retention Index):** nota principal do episódio, só com métricas de retenção.
