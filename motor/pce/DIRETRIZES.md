@@ -45,6 +45,18 @@
 21. **Correlation Report:** quando existirem métricas reais do YouTube, comparar retenção real, likes, comentários e rewatch estimado contra Hook, Curiosity, Payoff e Retention Score, para descobrir quais as notas que realmente se correlacionam com o desempenho.
 22. **Antes da v1.2** apresentar: ganhos medidos · correlação com dados reais · impacto no tempo de produção · impacto na retenção.
 
+## Cenários (26/11/2026)
+24. **Cenários com dimensão e profundidade** (referência do João: estúdio de TV em perspetiva). A partir de agora todos os cenários novos são salas em perspetiva com:
+    - parede do fundo, paredes laterais a fugir para um ponto de fuga, teto com estrutura/luzes e chão em ladrilho com perspetiva;
+    - adereços do fundo mais pequenos (estão longe) e luz/vinheta para dar volume;
+    - primeiro plano só nas bordas e abaixo da linha dos pés (câmara, microfone, cantos de mesa, mochila…), com parallax 1,3×;
+    - **nunca tapa personagens** (o Framing Guard mede a sobreposição em todos os fotogramas) e nunca fica por cima das legendas;
+    - contornos grossos e cor chapada, iguais aos bonecos; os bonecos não mudam.
+    Cada cenário novo continua a precisar de "OK cenário <nome>" antes de ir para um episódio publicado.
+
+## Dados reais
+25. **Primeira leitura real (YouTube, 26/11/2026):** S06 92% visto, S03 72%. O S03 tem MAIS movimento e retém MENOS. Até haver n ≥ 5, movimento é hipótese fraca; história e duração ≤ 19 s explicam melhor estes dois casos.
+
 ## Futuro
 23. **Universe Director (planeado):** personagens, piadas, cenários e objetos recorrentes, para transformar a PalitoonsTV num universo reconhecível.
 

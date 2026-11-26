@@ -132,6 +132,15 @@ def cmd_produce(a) -> int:
             print(f"🎬 RETENTION {fx.t0:5.2f}s  {fx.kind:<8} {fx.reason}  (intervalo de {fx.gap_s:.1f} s)")
         if retention_rep.after_runs:
             print(f"⚠️  RETENTION: ficam {len(retention_rep.after_runs)} momentos parados: {retention_rep.after_runs}")
+    # Sound Director (v1.2): SFX automáticos a partir dos eventos (guião, emoções, widgets, saltos, retenção)
+    sound_rep = None
+    if not a.no_sound_director and os.path.exists(os.path.join(out, "voice.wav")):
+        from .production import sound
+        sound_rep = sound.direct(YamlSpec(os.path.abspath(a.episode), out).build(), out)
+        q = sound_rep["qc"]
+        print(f"🔊 SOUND {q['placed']} SFX colocados · {q['removed']} eliminados · sobreposições {q['sfx_overlaps']} · "
+              f"master {sound_rep['master']['lufs']} LUFS / {sound_rep['master']['true_peak_dbtp']} dBTP")
+        tl["master"] = sound_rep["master"]
     # Framing Guard + vida: verificação completa (já com as correções) antes de gastar tempo de render
     src_check = YamlSpec(os.path.abspath(a.episode), out).build()
     production = src_check.dry_run()
@@ -156,6 +165,9 @@ def cmd_produce(a) -> int:
               "audio_s": round(t_audio, 1), "render": st.to_json()}
     report["production_check"] = {"framing": {k: production["framing"][k] for k in ("frames", "recentred", "zoom_reduced", "violation_frames")},
                                   "life_alive_fraction": production["life_alive_fraction"]}
+    if sound_rep is not None:
+        report["sound"] = sound_rep["qc"]
+        report["master"] = sound_rep["master"]
     if retention_rep is not None:
         report["retention"] = {"version": retention_rep.version, "fixes": len(retention_rep.fixes),
                                "by_kind": {k: sum(f.kind == k for f in retention_rep.fixes) for k in
@@ -224,6 +236,7 @@ def main(argv=None) -> int:
     pr.add_argument("episode"); pr.add_argument("--out"); pr.add_argument("--workers", type=int)
     pr.add_argument("--force-audio", action="store_true")
     pr.add_argument("--ignore-veto", action="store_true", help="só para testes técnicos")
+    pr.add_argument("--no-sound-director", action="store_true", help="usa só os SFX do guião (mistura antiga)")
     pr.add_argument("--no-retention", action="store_true", help="desliga o Retention Director (comparações A/B)")
     pr.add_argument("--verbose", action="store_true", help="mostra o relatório interno completo")
     pr.set_defaults(fn=cmd_produce)

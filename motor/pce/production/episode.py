@@ -46,6 +46,7 @@ class Beat:
     caption: Optional[str] = None      # por omissão = texto da fala
     hop: list = field(default_factory=list)   # personagens que dão um salto neste beat
     look: dict = field(default_factory=dict)  # olhar: {"gus": "olive"} ou {"gus": "camera"}
+    comic_burst: bool = False                  # permite SFX a menos de 2 s neste beat (doc 06 §8)
 
 
 @dataclass
@@ -81,7 +82,7 @@ def load_spec(path: str) -> EpisodeSpec:
                   expr=dict(b.get("expr", {})), arms={k: tuple(v) for k, v in b.get("arms", {}).items()},
                   legs=dict(b.get("legs", {})), camera=b.get("camera", "full"), focus=b.get("focus"),
                   sfx=b.get("sfx"), sfx_gain=float(b.get("sfx_gain", 0.6)), caption=b.get("caption"),
-                  hop=list(b.get("hop", [])), look=dict(b.get("look", {})))
+                  hop=list(b.get("hop", [])), look=dict(b.get("look", {})), comic_burst=bool(b.get("comic_burst", False)))
         if (bt.text is None) == (bt.pause is None):
             raise ValueError(f"beat {bt.id}: tem de ter 'line' OU 'pause'")
         if bt.who and bt.who not in cast:
@@ -108,6 +109,7 @@ def build_audio(spec: EpisodeSpec, out_dir: str, voices: Optional[au.Voices] = N
     voices = voices or au.Voices()
     sr = au.SR
     audio = np.zeros(int(sr * 40), np.float32)
+    voice = np.zeros(int(sr * 40), np.float32)      # só vozes: o Sound Director (v1.2) põe os SFX por cima
     t, segs, last_sfx = 0.0, [], -99.0
     sfx_cues = []
     for b in spec.beats:
@@ -118,12 +120,13 @@ def build_audio(spec: EpisodeSpec, out_dir: str, voices: Optional[au.Voices] = N
             vis = au.lipsync(mp3, b.text, spec.fps)
             s = int((t + LEAD) * sr)
             audio[s:s + len(a)] += a * 0.9
+            voice[s:s + len(a)] += a * 0.9
             d = len(a) / sr + LEAD
             seg = dict(id=b.id, scene=b.id, t0=t, t1=t + d + GAP, talk0=t + LEAD, talk1=t + d,
                        vis={b.who: vis}, en=b.caption or b.text, who=b.who)
         else:
             seg = dict(id=b.id, scene=b.id, t0=t, t1=t + b.pause, en=b.caption)
-        if b.sfx:
+        if b.sfx and isinstance(b.sfx, str) and "@" not in b.sfx:
             at = seg["t0"] + 0.02
             if at - last_sfx < rules.SFX_MIN_GAP_S:
                 sfx_cues.append({"beat": b.id, "sfx": b.sfx, "skipped": "≤ 1 SFX a cada 2 s (doc 06 §8)"})
@@ -141,6 +144,7 @@ def build_audio(spec: EpisodeSpec, out_dir: str, voices: Optional[au.Voices] = N
         t += spec.cta_seconds
     dur = t
     audio = audio[: int(dur * sr) + 1]
+    sf.write(os.path.join(out_dir, "voice.wav"), np.clip(voice[: int(dur * sr) + 1], -1, 1), sr)
     mix = os.path.join(out_dir, "mix.wav")
     sf.write(mix, np.clip(audio, -1, 1), sr)
     lufs, tp = au.master(mix, os.path.join(out_dir, "master.wav"))

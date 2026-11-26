@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|---|
 | **v1.0** ✅ | Aprender enquanto produz | 1 + 2 + YAML | ★★★☆☆ | ★★★★☆ | Alta | **P0** |
 | **v1.1** ✅ | Vida, proteção e 3 indicadores | 3 + 4 (parcial) | ★★★☆☆ | ★★★☆☆ | Média-Alta | **P0** |
-| **v1.2** 🟡 | Emoção, som e retenção automática + piloto (Retention Director ✅, volume ✅) | 5 (44 expr.) + 7 + 8 + 10 | ★★★★★ | ★★★★★ | Média | **P0** |
+| **v1.2** ✅ | Emoção, som e retenção automática + piloto (Retention ✅, volume ✅, Emotion 44 ✅, Sound ✅, cenários com profundidade ✅, piloto S05 v4 ✅) | 5 (44 expr.) + 7 + 8 + 10 | ★★★★★ | ★★★★★ | Média | **P0** |
 | **v1.5** | Look de estúdio e biblioteca completa | 6 + 9 + 5 (8 expr. novas) + calibração | ★★★★☆ | ★★★☆☆ | Alta | **P1** |
 | **v2.0** | Estúdio com agentes e aprendizagem | 11 + catálogo completo | ★★★★☆ (longo prazo) | ★★★★★ | Muito alta | **P2** |
 
@@ -39,8 +39,8 @@ Vida obrigatória, Framing Guard (personagens, contadores, temporizadores, objet
 
 ---
 
-## v1.2 — "Emoção, som e retenção automática" 🟡 (em curso)
-**Feito (24/11/2026):** volume aprovado ("OK volume": limitador 0,87 + 6 passagens) e **Retention Director** (nenhum momento parado > 1,5 s chega ao render; T0002 e T0001 a zero). **Falta:** Emotion Director (44 expressões), Sound Director automático, piloto S05 v4. Detalhe em [`versoes/v1.2.md`](versoes/v1.2.md).
+## v1.2 — "Emoção, som e retenção automática" ✅ (24–26/11/2026)
+**Feito:** volume aprovado, **Retention Director**, **Emotion Director** (44 expressões: 18 do rig + 26 por parâmetros), **Sound Director** automático, **cenários com profundidade** (estudio_tv, sala_exame) e **piloto S05 v4** 100% PCE. Espera: "OK MOTOR S05", "OK cenário" e "OK expressões". Detalhe em [`versoes/v1.2.md`](versoes/v1.2.md).
 
 ---
 

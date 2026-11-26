@@ -50,6 +50,9 @@ class Scenery:
 
     def layer_svg(self, name: str, layer: str, night: float = 0.0) -> str:
         info = self.info(name)
+        if info.source == "depth":
+            from . import depth_scenes
+            return self._svg(depth_scenes.svg(name, layer))
         if info.source.startswith("legacy:"):
             from .scenery_library import legacy_scene_svg
             if layer == "back":

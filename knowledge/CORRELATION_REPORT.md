@@ -1,6 +1,6 @@
 # CORRELATION REPORT — que notas preveem o desempenho real?
 
-> Gerado pelo Growth Director · 2026-11-24 · Spearman, só com n ≥ 5 episódios com o mesmo dado na mesma plataforma. Nada é estimado nem inventado.
+> Gerado pelo Growth Director · 2026-11-26 · Spearman, só com n ≥ 5 episódios com o mesmo dado na mesma plataforma. Nada é estimado nem inventado.
 
 ## facebook
 
@@ -48,15 +48,15 @@
 
 | Métrica real | n com dado | hook | curiosity | payoff | retention | PRI | viral_potential | story_strength | production_quality |
 |---|---|---|---|---|---|---|---|---|---|
-| retenção real (% visto) | 0 | — | — | — | — | — | — | — | — |
-| duração média vista (s) | 0 | — | — | — | — | — | — | — | — |
-| likes por 1000 views | 0 | — | — | — | — | — | — | — | — |
-| comentários por 1000 views | 0 | — | — | — | — | — | — | — | — |
-| partilhas por 1000 views | 0 | — | — | — | — | — | — | — | — |
+| retenção real (% visto) | 2 | — | — | — | — | — | — | — | — |
+| duração média vista (s) | 2 | — | — | — | — | — | — | — | — |
+| likes por 1000 views | 2 | — | — | — | — | — | — | — | — |
+| comentários por 1000 views | 2 | — | — | — | — | — | — | — | — |
+| partilhas por 1000 views | 2 | — | — | — | — | — | — | — | — |
 | rewatch estimado (views ÷ espetadores) | 0 | — | — | — | — | — | — | — | — |
-| views | 1 | — | — | — | — | — | — | — | — |
+| views | 2 | — | — | — | — | — | — | — | — |
 
-⚠️ **Insuficiente:** no máximo 1 episódio(s) com dados em youtube (mínimo 5). Sem correlações calculadas.
+⚠️ **Insuficiente:** no máximo 2 episódio(s) com dados em youtube (mínimo 5). Sem correlações calculadas.
 
 ## Como ler (quando houver dados)
 - **ρ ≥ +0,5**: a nota acompanha bem o desempenho real → mantém ou sobe o peso.

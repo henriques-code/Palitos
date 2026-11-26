@@ -79,7 +79,7 @@ def parse(items: list[dict], resolve_time) -> list[Widget]:
         if d["type"] not in ("counter", "timer"):
             raise ValueError(f"widget {d.get('id')}: tipo {d['type']!r} (permitidos: counter, timer)")
         box = tuple(float(v) for v in d["box"])
-        if d["type"] == "timer":
+        if d["type"] == "timer" and "keys" not in d:
             keys = ((resolve_time(d["start"]), float(d["from"])), (resolve_time(d["end"]), float(d["to"])))
         else:
             keys = tuple((resolve_time(t), float(v)) for t, v in d["keys"])

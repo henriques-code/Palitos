@@ -37,6 +37,13 @@ LIBRARY: dict[str, SceneInfo] = {
                                "movel": (318, 944, 480, 216), "cartaz": (850, 745, 190, 235),
                                "prateleira": (842, 600, 200, 122)},
                               True, "Aprovado no S06 v2 (23/11). Sem sofá (o sofá depende da escala do episódio)."),
+    # Padrão "profundidade" (26/11/2026): sala em perspetiva + primeiro plano com parallax (adapters/depth_scenes.py)
+    "estudio_tv": SceneInfo("estudio_tv", "depth", 1560.0,
+                            {"ecra": (200, 444, 680, 412), "on_air": (250, 332, 300, 80), "studio_a": (600, 336, 260, 74)},
+                            False, "Novo padrão com profundidade; espera 'OK cenário estudio_tv'"),
+    "sala_exame": SceneInfo("sala_exame", "depth", 1560.0,
+                            {"quadro": (228, 540, 624, 342), "temporizador": (400, 354, 280, 150)},
+                            False, "Novo padrão com profundidade (piloto S05 v4); espera 'OK cenário sala_exame'"),
     "cozinha": SceneInfo("cozinha", "cenarios", 1500.0, {}, False, "adereços-chave por registar"),
     "sala": SceneInfo("sala", "cenarios", 1500.0, {}, False, "adereços-chave por registar"),
     "escritorio": SceneInfo("escritorio", "cenarios", 1500.0, {}, False, "adereços-chave por registar"),
@@ -44,7 +51,9 @@ LIBRARY: dict[str, SceneInfo] = {
     "supermercado": SceneInfo("supermercado", "cenarios", 1500.0, {}, False, "adereços-chave por registar"),
 }
 
-MONITOR_SCREEN_LEXI = (328, 560, 460, 330)          # SCR do S06: onde um widget aparece "dentro" do monitor
+MONITOR_SCREEN_LEXI = (328, 560, 460, 330)
+SCREEN_ESTUDIO_TV = (222, 466, 636, 300)            # ecrã de emissão (widgets dentro)
+TIMER_SALA_EXAME = (416, 370, 248, 118)             # painel do temporizador da sala de exame          # SCR do S06: onde um widget aparece "dentro" do monitor
 
 
 def get(name: str) -> SceneInfo:

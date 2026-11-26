@@ -1,6 +1,56 @@
-{"readings": [
- {"date": "2026-11-23", "platform": "youtube",   "views": 219, "avg_view_duration_s": null, "pct_viewed": null, "likes": null, "comments": null, "source": "handoff #8/#10 (análise 23/11)"},
- {"date": "2026-11-23", "platform": "instagram", "views": 504, "avg_view_duration_s": null, "pct_viewed": null, "likes": null, "comments": null, "source": "handoff #8/#10 (análise 23/11)"},
- {"date": "2026-11-23", "platform": "tiktok",    "views": 124, "avg_view_duration_s": null, "pct_viewed": null, "likes": null, "comments": null, "source": "handoff #8/#10 (análise 23/11)"},
- {"date": "2026-11-23", "platform": "facebook",  "views": null, "avg_view_duration_s": null, "pct_viewed": null, "likes": null, "comments": null, "source": "sem dado"}
-]}
+{
+ "readings": [
+  {
+   "date": "2026-11-23",
+   "platform": "youtube",
+   "views": 219,
+   "avg_view_duration_s": null,
+   "pct_viewed": null,
+   "likes": null,
+   "comments": null,
+   "source": "handoff #8/#10 (análise 23/11)"
+  },
+  {
+   "date": "2026-11-23",
+   "platform": "instagram",
+   "views": 504,
+   "avg_view_duration_s": null,
+   "pct_viewed": null,
+   "likes": null,
+   "comments": null,
+   "source": "handoff #8/#10 (análise 23/11)"
+  },
+  {
+   "date": "2026-11-23",
+   "platform": "tiktok",
+   "views": 124,
+   "avg_view_duration_s": null,
+   "pct_viewed": null,
+   "likes": null,
+   "comments": null,
+   "source": "handoff #8/#10 (análise 23/11)"
+  },
+  {
+   "date": "2026-11-23",
+   "platform": "facebook",
+   "views": null,
+   "avg_view_duration_s": null,
+   "pct_viewed": null,
+   "likes": null,
+   "comments": null,
+   "source": "sem dado"
+  },
+  {
+   "date": "2026-11-26",
+   "platform": "youtube",
+   "views": 227,
+   "unique_viewers": null,
+   "avg_view_duration_s": 20.0,
+   "pct_viewed": 72.39,
+   "likes": 0,
+   "comments": 1,
+   "shares": 0,
+   "source": "YouTube Analytics API (canal Palitoons) 18–26/11; contagens vitalícias via Data API"
+  }
+ ]
+}
