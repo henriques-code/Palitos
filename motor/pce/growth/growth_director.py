@@ -33,7 +33,7 @@ TESTS = {
     "dur_bucket": "Duas versões do mesmo episódio: 16 s vs 19 s (Trial Reel no Instagram, se disponível)",
     "device_present": "Próximos 2 episódios com contador/temporizador visível; medir a janela 2–5 s e a retenção real",
     "static_end": "Nunca mais cartão final parado; comparar a retenção dos últimos 3 s",
-    "cuts_bucket": "Manter 0 cortes secos (regra atual) e medir a retenção real",
+    "cuts_bucket": "Cortes entre planos permitidos (OK cortes, 29/11): medir se mais cortes = mais retenção real",
 }
 
 

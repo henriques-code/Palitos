@@ -1,6 +1,6 @@
 # CORRELATION REPORT — que notas preveem o desempenho real?
 
-> Gerado pelo Growth Director · 2026-11-26 · Spearman, só com n ≥ 5 episódios com o mesmo dado na mesma plataforma. Nada é estimado nem inventado.
+> Gerado pelo Growth Director · 2026-11-29 · Spearman, só com n ≥ 5 episódios com o mesmo dado na mesma plataforma. Nada é estimado nem inventado.
 
 ## facebook
 

@@ -252,10 +252,10 @@
     "measured": 18.38
    },
    {
-    "name": "sem cortes secos (doc 06)",
+    "name": "nada visualmente igual > 2 s",
     "weight": 30,
     "score": 1.0,
-    "measured": 0
+    "measured": 1.83
    },
    {
     "name": "sem cartão final parado",
@@ -297,6 +297,6 @@
    1.6,
    2.6
   ],
-  "evaluated_at": "2026-11-24T21:18:07+00:00"
+  "evaluated_at": "2026-11-29T09:59:22+00:00"
  }
 }

@@ -67,6 +67,9 @@
 32. **Viral Director Mode:** antes do guião, "Porque é que alguém iria ver até ao fim?"; conflito nos primeiros 2 s; 1.º fotograma com personagem + conflito + curiosidade; gancho, escalada, surpresa, twist, punchline; cada cena com emoção dominante indicada; Hook/Curiosity/Payoff/Rewatch/Viral calculados no fim.
 33. **Poses:** biblioteca universal (158 poses, P0/P1/P2); uma pose nunca pertence a uma só personagem.
 
+## Cortes (29/11/2026)
+34. **"OK cortes": os cortes secos entre planos passam a ser permitidos** (substitui a regra antiga do doc 06). A nota de qualidade deixa de os penalizar e passa a medir "nada visualmente igual > 2 s"; o ritmo de planos desejado passa a 4–10 mudanças por 10 s. Continua proibido: cortar personagens, cartão final parado.
+
 ## Futuro
 23. **Universe Director (planeado):** personagens, piadas, cenários e objetos recorrentes, para transformar a PalitoonsTV num universo reconhecível.
 

@@ -245,7 +245,7 @@
   ]
  },
  "quality": {
-  "value": 0.0,
+  "value": 30.0,
   "components": [
    {
     "name": "duração dentro da regra",
@@ -254,10 +254,10 @@
     "measured": 28.74
    },
    {
-    "name": "sem cortes secos (doc 06)",
+    "name": "nada visualmente igual > 2 s",
     "weight": 30,
-    "score": 0.0,
-    "measured": 12
+    "score": 1.0,
+    "measured": 1.0
    },
    {
     "name": "sem cartão final parado",
@@ -272,7 +272,7 @@
  "indicators": {
   "viral_potential": 54.6,
   "story_strength": 33.6,
-  "production_quality": 42.9,
+  "production_quality": 60.0,
   "_why": {
    "viral_potential": {
     "retention": 91.0,
@@ -289,7 +289,7 @@
     ]
    },
    "production_quality": {
-    "quality": 0.0,
+    "quality": 30.0,
     "proteção_cortes": null,
     "vida": 100.0,
     "nota": "episódio antigo: proteção contra cortes sem dado"
@@ -303,6 +303,6 @@
    1.6,
    2.6
   ],
-  "evaluated_at": "2026-11-24T21:18:07+00:00"
+  "evaluated_at": "2026-11-29T09:59:22+00:00"
  }
 }

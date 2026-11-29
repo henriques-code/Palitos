@@ -91,7 +91,7 @@ def retention(logical: dict, pixel: dict, story: dict) -> Score:
         ("tempo parado máximo", 30, at_most(pixel["longest_quiet_s"], rules.TARGET_STATIC_S, 2.5), pixel["longest_quiet_s"]),
         ("progressão/escalada", 20, at_least(story["escalation_steps"], 0, 3), story["escalation_steps"]),
         ("movimento contínuo", 15, at_least(pixel["subtle_coverage"], 0.4, 0.85), pixel["subtle_coverage"]),
-        ("mudanças de plano / 10 s", 15, band(pixel["shot_changes_per_10s"], 3.0, 6.0, 3.0), pixel["shot_changes_per_10s"]),
+        ("mudanças de plano / 10 s", 15, band(pixel["shot_changes_per_10s"], *rules.SHOT_CHANGES_PER_10S, 3.0), pixel["shot_changes_per_10s"]),
         ("intervalo sem fala", 10, at_most(logical["longest_no_speech_s"], 2.5, 5.0), logical["longest_no_speech_s"]),
         ("ritmo de fala", 10, band(logical["wps"], lo, hi, 0.8), logical["wps"]),
     ])
@@ -143,7 +143,10 @@ def quality(card: StoryCard, duration_s: float, pixel: dict) -> Score:
     """Só portão (nível 3). Para episódios antigos mede apenas o que é verificável sem o Framing Guard."""
     return _combine("quality", [
         ("duração dentro da regra", 40, 1.0 if not rules.check_duration(duration_s) else 0.0, round(duration_s, 2)),
-        ("sem cortes secos (doc 06)", 30, at_most(pixel["hard_cuts"], 0, 6), pixel["hard_cuts"]),
+        # "OK cortes" (29/11/2026): os cortes entre planos são permitidos; o que conta é nada ficar
+        # visualmente igual mais de 2 s (regra do Viral Director Mode).
+        ("nada visualmente igual > 2 s", 30, at_most(pixel["longest_quiet_s"], rules.MAX_VISUAL_STILL_S, rules.MAX_VISUAL_STILL_S + 1.0),
+         round(pixel["longest_quiet_s"], 2)),
         ("sem cartão final parado", 30, 0.0 if card.final_type == "static_end_card" else 1.0, card.final_type),
     ])
 

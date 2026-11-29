@@ -121,3 +121,8 @@ MIN_SCENES = 3                 # regra do João: cada vídeo tem no mínimo 3 ce
 MIN_SCENE_LAYERS = 4           # nenhum cenário com menos de 4 camadas
 IDEAL_SCENE_LAYERS = 6
 MAX_VISUAL_STILL_S = 2.0       # nenhum momento visualmente igual durante mais de 2 s
+
+# "OK cortes" (29/11/2026): cortes secos ENTRE PLANOS passam a ser permitidos (Viral Director Mode:
+# ângulo novo a cada 1–2 s). Substitui a regra antiga do doc 06 ("sem cortes secos").
+HARD_CUTS_ALLOWED = True
+SHOT_CHANGES_PER_10S = (4.0, 10.0)   # ritmo de planos desejado (antes 3–6)

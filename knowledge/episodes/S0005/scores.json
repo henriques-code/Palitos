@@ -85,7 +85,7 @@
   ]
  },
  "retention": {
-  "value": 92.5,
+  "value": 97.7,
   "components": [
    {
     "name": "tempo parado máximo",
@@ -108,7 +108,7 @@
    {
     "name": "mudanças de plano / 10 s",
     "weight": 15,
-    "score": 0.653,
+    "score": 1.0,
     "measured": 7.0397
    },
    {
@@ -252,10 +252,10 @@
     "measured": 18.5
    },
    {
-    "name": "sem cortes secos (doc 06)",
+    "name": "nada visualmente igual > 2 s",
     "weight": 30,
     "score": 1.0,
-    "measured": 0
+    "measured": 1.53
    },
    {
     "name": "sem cartão final parado",
@@ -265,15 +265,15 @@
    }
   ]
  },
- "PRI": 90.6,
+ "PRI": 91.6,
  "quality_gate_ok": true,
  "indicators": {
-  "viral_potential": 89.6,
+  "viral_potential": 91.2,
   "story_strength": 94.3,
   "production_quality": 92.4,
   "_why": {
    "viral_potential": {
-    "retention": 92.5,
+    "retention": 97.7,
     "rewatch": 74.3,
     "janelas_média": 93.0,
     "hook": 95.0,
@@ -297,6 +297,6 @@
    1.6,
    2.6
   ],
-  "evaluated_at": "2026-11-24T21:18:07+00:00"
+  "evaluated_at": "2026-11-29T09:59:22+00:00"
  }
 }
