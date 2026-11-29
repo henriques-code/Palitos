@@ -1,0 +1,4553 @@
+[
+ {
+  "id": "em_pe_neutro",
+  "nome": "Em pé neutro",
+  "categoria": "1 Base",
+  "descricao": "Peso nos dois pés, braços soltos",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "stand",
+  "expr": null,
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "neutral"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "lado",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "em_pe_relaxado",
+  "nome": "Em pé relaxado",
+  "categoria": "1 Base",
+  "descricao": "Ligeiramente inclinado, uma mão na anca",
+  "arms": [
+   "down",
+   "hip"
+  ],
+  "legs": "stand",
+  "expr": null,
+  "tilt": -3,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "happy",
+   "deadpan"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "em_pe_confiante",
+  "nome": "Em pé confiante",
+  "categoria": "1 Base",
+  "descricao": "Peito para fora, mãos na cintura",
+  "arms": [
+   "hips",
+   "hips"
+  ],
+  "legs": "stand",
+  "expr": "proud",
+  "tilt": -4,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "proud",
+   "smug",
+   "determined"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "em_pe_assustado",
+  "nome": "Em pé assustado",
+  "categoria": "1 Base",
+  "descricao": "Encolhido, mãos à frente",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "stand_k",
+  "expr": "scared",
+  "tilt": 4,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "scared",
+   "nervous"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "em_pe_cansado",
+  "nome": "Em pé cansado",
+  "categoria": "1 Base",
+  "descricao": "Ombros caídos, curvado para a frente",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "stand",
+  "expr": "sleepy",
+  "tilt": 7,
+  "rot": 0.0,
+  "dy": 12,
+  "emocoes": [
+   "sleepy",
+   "bored",
+   "defeated"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "em_pe_nervoso",
+  "nome": "Em pé nervoso",
+  "categoria": "1 Base",
+  "descricao": "Mãos agarradas, joelhos juntos",
+  "arms": [
+   "clench",
+   "clench"
+  ],
+  "legs": "stand_k",
+  "expr": "nervous",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "nervous",
+   "guilty"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "bracos_cruzados",
+  "nome": "Braços cruzados",
+  "categoria": "1 Base",
+  "descricao": "Clássico de desconfiança/impaciência",
+  "arms": [
+   "cross",
+   "cross"
+  ],
+  "legs": "stand",
+  "expr": "annoyed",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "annoyed",
+   "suspicious",
+   "unimpressed"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "maos_cintura",
+  "nome": "Mãos na cintura",
+  "categoria": "1 Base",
+  "descricao": "Postura de exigência",
+  "arms": [
+   "hips",
+   "hips"
+  ],
+  "legs": "stand",
+  "expr": "angry",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "angry",
+   "determined"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "apontar",
+  "nome": "Apontar",
+  "categoria": "1 Base",
+  "descricao": "Braço esticado a apontar",
+  "arms": [
+   "down",
+   "point"
+  ],
+  "legs": "stand",
+  "expr": null,
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "surprised",
+   "angry",
+   "laughing"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "encolher_ombros",
+  "nome": "Encolher os ombros",
+  "categoria": "1 Base",
+  "descricao": "Não sei / tanto faz",
+  "arms": [
+   "shrug",
+   "shrug"
+  ],
+  "legs": "stand",
+  "expr": "awkward_smile",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "awkward_smile",
+   "innocent"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "acenar",
+  "nome": "Acenar",
+  "categoria": "1 Base",
+  "descricao": "Olá / adeus",
+  "arms": [
+   "down",
+   "wave"
+  ],
+  "legs": "stand",
+  "expr": "happy",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "happy",
+   "excited"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "a_pensar",
+  "nome": "A pensar",
+  "categoria": "1 Base",
+  "descricao": "Mão no queixo",
+  "arms": [
+   "think",
+   "down"
+  ],
+  "legs": "stand",
+  "expr": "thinking",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "thinking",
+   "curious",
+   "scheming"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "bater_pe",
+  "nome": "Bater o pé (impaciente)",
+  "categoria": "1 Base",
+  "descricao": "Peso numa perna, braços cruzados",
+  "arms": [
+   "cross",
+   "cross"
+  ],
+  "legs": "kick",
+  "expr": "annoyed",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "annoyed",
+   "grumpy"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": "ciclo do pé a bater",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "esconder_algo",
+  "nome": "Esconder algo atrás das costas",
+  "categoria": "1 Base",
+  "descricao": "Mãos atrás, sorriso inocente",
+  "arms": [
+   "hip",
+   "hip"
+  ],
+  "legs": "stand",
+  "expr": "innocent",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "innocent",
+   "guilty"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": "braços atrás das costas",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "sentado_normal",
+  "nome": "Sentado normal",
+  "categoria": "2 Sentado",
+  "descricao": "Sentado de frente, mãos nos joelhos",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "sit_front",
+  "expr": null,
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "neutral"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "sentado",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "sentado_descontraido",
+  "nome": "Sentado descontraído",
+  "categoria": "2 Sentado",
+  "descricao": "Recostado, mão atrás da cabeça",
+  "arms": [
+   "hip",
+   "think"
+  ],
+  "legs": "sit_front",
+  "expr": "smug",
+  "tilt": -6,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "smug",
+   "happy"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "sentado",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "sentado_concentrado",
+  "nome": "Sentado concentrado",
+  "categoria": "2 Sentado",
+  "descricao": "Curvado para a frente, focado",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "sit_front",
+  "expr": "determined",
+  "tilt": 6,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined",
+   "thinking"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "sentado",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "sentado_computador",
+  "nome": "Sentado ao computador",
+  "categoria": "2 Sentado",
+  "descricao": "Mãos a escrever à frente",
+  "arms": [
+   "front",
+   "write"
+  ],
+  "legs": "sit_front",
+  "expr": null,
+  "tilt": 4,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined",
+   "bored"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "sentado",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "sentado_jogar",
+  "nome": "Sentado a jogar",
+  "categoria": "2 Sentado",
+  "descricao": "Comando à frente, polegares a mexer",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "sit_front",
+  "expr": "determined",
+  "tilt": 5,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined",
+   "furious",
+   "excited"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "sentado",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "sentado_estudar",
+  "nome": "Sentado a estudar",
+  "categoria": "2 Sentado",
+  "descricao": "Livro à frente, mão a escrever",
+  "arms": [
+   "hold",
+   "write"
+  ],
+  "legs": "sit_front",
+  "expr": "thinking",
+  "tilt": 5,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "thinking",
+   "bored",
+   "sleepy"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "sentado",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "sentado_frustrado",
+  "nome": "Sentado frustrado",
+  "categoria": "2 Sentado",
+  "descricao": "Mãos na cara",
+  "arms": [
+   "facepalm",
+   "facepalm"
+  ],
+  "legs": "sit_front",
+  "expr": "frustrated",
+  "tilt": 6,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "frustrated",
+   "sobbing"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "sentado",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "sentado_derrotado",
+  "nome": "Sentado derrotado",
+  "categoria": "2 Sentado",
+  "descricao": "Curvado, braços pendurados",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "sit_front",
+  "expr": "defeated",
+  "tilt": 10,
+  "rot": 0.0,
+  "dy": 10,
+  "emocoes": [
+   "defeated",
+   "sad"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "sentado",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "sentado_a_rir",
+  "nome": "Sentado a rir",
+  "categoria": "2 Sentado",
+  "descricao": "Inclinado para trás, mão na barriga",
+  "arms": [
+   "belly",
+   "belly"
+  ],
+  "legs": "sit_front",
+  "expr": "laughing",
+  "tilt": -8,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "laughing",
+   "giggle"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "sentado",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "sentado_chao_pernas_cruzadas",
+  "nome": "Sentado no chão (pernas cruzadas)",
+  "categoria": "2 Sentado",
+  "descricao": "No chão, à índio",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "crouch",
+  "expr": null,
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 60,
+  "emocoes": [
+   "happy",
+   "bored"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": "pernas cruzadas",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "sentado_cadeira_contrario",
+  "nome": "Sentado na cadeira ao contrário",
+  "categoria": "2 Sentado",
+  "descricao": "Braços no encosto, ar de 'deixa-me explicar'",
+  "arms": [
+   "cross",
+   "cross"
+  ],
+  "legs": "sit_front",
+  "expr": "scheming",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "scheming",
+   "smug"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P2",
+  "familia_rig2": null,
+  "aproximada": "cadeira à frente",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "sentado_a_dormir",
+  "nome": "Sentado a dormir",
+  "categoria": "2 Sentado",
+  "descricao": "Cabeça caída, zZz",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "sit_front",
+  "expr": "sleepy",
+  "tilt": 12,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "sleepy"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": "sentado",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "sentado_a_comer",
+  "nome": "Sentado a comer",
+  "categoria": "2 Sentado",
+  "descricao": "Comida à boca",
+  "arms": [
+   "down",
+   "nose"
+  ],
+  "legs": "sit_front",
+  "expr": "happy",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "happy",
+   "joyful"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": "sentado",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "sentado_sofa",
+  "nome": "Sentado no sofá (afundado)",
+  "categoria": "2 Sentado",
+  "descricao": "Afundado, braços abertos",
+  "arms": [
+   "hip",
+   "hip"
+  ],
+  "legs": "sit_front",
+  "expr": "bored",
+  "tilt": -5,
+  "rot": 0.0,
+  "dy": 25,
+  "emocoes": [
+   "bored",
+   "sleepy",
+   "smug"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": "sentado",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "sentado_selfie",
+  "nome": "Sentado a fazer selfie",
+  "categoria": "2 Sentado",
+  "descricao": "Telemóvel no ar",
+  "arms": [
+   "down",
+   "selfie"
+  ],
+  "legs": "sit_front",
+  "expr": "happy",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "happy",
+   "smug"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": "sentado",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "deitado_costas",
+  "nome": "Deitado de costas",
+  "categoria": "3 Deitado",
+  "descricao": "Corpo no chão, cara para cima",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "stand",
+  "expr": "neutral",
+  "tilt": 0.0,
+  "rot": -90,
+  "dy": 0,
+  "emocoes": [
+   "neutral",
+   "sleepy"
+  ],
+  "reutilizacao": "média",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "deitado_barriga_cima",
+  "nome": "Deitado de barriga para cima (braços abertos)",
+  "categoria": "3 Deitado",
+  "descricao": "Esticado, braços abertos",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "stand",
+  "expr": "joyful",
+  "tilt": 0.0,
+  "rot": -90,
+  "dy": 0.0,
+  "emocoes": [
+   "joyful",
+   "defeated"
+  ],
+  "reutilizacao": "média",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "deitado_lado_esq",
+  "nome": "Deitado de lado (esquerdo)",
+  "categoria": "3 Deitado",
+  "descricao": "Apoiado no cotovelo esquerdo",
+  "arms": [
+   "think",
+   "down"
+  ],
+  "legs": "stand",
+  "expr": "smug",
+  "tilt": 0.0,
+  "rot": -80,
+  "dy": 0.0,
+  "emocoes": [
+   "smug",
+   "bored"
+  ],
+  "reutilizacao": "média",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "deitado_lado_dir",
+  "nome": "Deitado de lado (direito)",
+  "categoria": "3 Deitado",
+  "descricao": "Apoiado no cotovelo direito",
+  "arms": [
+   "down",
+   "think"
+  ],
+  "legs": "stand",
+  "expr": "smug",
+  "tilt": 0.0,
+  "rot": 80,
+  "dy": 0.0,
+  "emocoes": [
+   "smug",
+   "bored"
+  ],
+  "reutilizacao": "média",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "deitado_a_dormir",
+  "nome": "Deitado a dormir",
+  "categoria": "3 Deitado",
+  "descricao": "Olhos fechados, respiração lenta",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "stand",
+  "expr": "sleepy",
+  "tilt": 0.0,
+  "rot": -90,
+  "dy": 0.0,
+  "emocoes": [
+   "sleepy"
+  ],
+  "reutilizacao": "média",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "deitado_inconsciente",
+  "nome": "Deitado inconsciente (KO)",
+  "categoria": "3 Deitado",
+  "descricao": "Braços tortos, olhos em X",
+  "arms": [
+   "both_up",
+   "down"
+  ],
+  "legs": "stand",
+  "expr": "defeated",
+  "tilt": 0.0,
+  "rot": -90,
+  "dy": 0.0,
+  "emocoes": [
+   "defeated"
+  ],
+  "reutilizacao": "média",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": "olhos em espiral (🎨 dizzy)",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "deitado_lesionado",
+  "nome": "Deitado lesionado",
+  "categoria": "3 Deitado",
+  "descricao": "Agarrado à perna",
+  "arms": [
+   "clench",
+   "front"
+  ],
+  "legs": "crouch",
+  "expr": "crying",
+  "tilt": 0.0,
+  "rot": -85,
+  "dy": 0.0,
+  "emocoes": [
+   "crying",
+   "sobbing"
+  ],
+  "reutilizacao": "baixa",
+  "prioridade": "P2",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "deitado_a_rir",
+  "nome": "Deitado a rir",
+  "categoria": "3 Deitado",
+  "descricao": "A rebolar de rir no chão",
+  "arms": [
+   "belly",
+   "belly"
+  ],
+  "legs": "stand",
+  "expr": "laughing",
+  "tilt": 0.0,
+  "rot": -90,
+  "dy": 0.0,
+  "emocoes": [
+   "laughing"
+  ],
+  "reutilizacao": "média",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "deitado_derretido",
+  "nome": "Derretido no chão",
+  "categoria": "3 Deitado",
+  "descricao": "Desistiu da vida, braços esticados",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "stand",
+  "expr": "defeated",
+  "tilt": 0.0,
+  "rot": 90,
+  "dy": 0.0,
+  "emocoes": [
+   "defeated",
+   "bored"
+  ],
+  "reutilizacao": "baixa",
+  "prioridade": "P2",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "deitado_telemovel",
+  "nome": "Deitado a ver o telemóvel",
+  "categoria": "3 Deitado",
+  "descricao": "Telemóvel por cima da cara",
+  "arms": [
+   "down",
+   "selfie"
+  ],
+  "legs": "stand",
+  "expr": "smug",
+  "tilt": 0.0,
+  "rot": -90,
+  "dy": 0.0,
+  "emocoes": [
+   "smug",
+   "bored"
+  ],
+  "reutilizacao": "média",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "deitado_planear",
+  "nome": "Deitado a olhar para o teto",
+  "categoria": "3 Deitado",
+  "descricao": "Mãos atrás da cabeça",
+  "arms": [
+   "think",
+   "think"
+  ],
+  "legs": "stand",
+  "expr": "thinking",
+  "tilt": 0.0,
+  "rot": -90,
+  "dy": 0.0,
+  "emocoes": [
+   "thinking",
+   "scheming"
+  ],
+  "reutilizacao": "baixa",
+  "prioridade": "P2",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "deitado_drama",
+  "nome": "Atirado ao chão (drama)",
+  "categoria": "3 Deitado",
+  "descricao": "Mão na testa, teatral",
+  "arms": [
+   "down",
+   "facepalm"
+  ],
+  "legs": "stand",
+  "expr": "sobbing",
+  "tilt": 0.0,
+  "rot": -90,
+  "dy": 0.0,
+  "emocoes": [
+   "sobbing",
+   "defeated"
+  ],
+  "reutilizacao": "média",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "de_joelhos",
+  "nome": "De joelhos",
+  "categoria": "4 Joelhos",
+  "descricao": "Ajoelhado direito",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "crouch",
+  "expr": null,
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 40,
+  "emocoes": [
+   "neutral",
+   "sad"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": "perna de joelho dedicada",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "a_implorar",
+  "nome": "A implorar",
+  "categoria": "4 Joelhos",
+  "descricao": "Mãos juntas para cima",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "crouch",
+  "expr": "crying",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 40,
+  "emocoes": [
+   "crying",
+   "sobbing"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": "mãos juntas",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "a_rezar",
+  "nome": "A rezar",
+  "categoria": "4 Joelhos",
+  "descricao": "Mãos juntas ao peito, olhos fechados",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "crouch",
+  "expr": "nervous",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 40,
+  "emocoes": [
+   "nervous",
+   "terrified"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": "mãos juntas",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "a_pedir_desculpa",
+  "nome": "A pedir desculpa",
+  "categoria": "4 Joelhos",
+  "descricao": "Vénia profunda",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "crouch",
+  "expr": "guilty",
+  "tilt": 18,
+  "rot": 0.0,
+  "dy": 40,
+  "emocoes": [
+   "guilty",
+   "embarrassed"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "joelhos_derrotado",
+  "nome": "Derrotado de joelhos",
+  "categoria": "4 Joelhos",
+  "descricao": "Braços caídos, cabeça baixa",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "crouch",
+  "expr": "defeated",
+  "tilt": 10,
+  "rot": 0.0,
+  "dy": 40,
+  "emocoes": [
+   "defeated",
+   "sobbing"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "joelhos_chocado",
+  "nome": "Chocado de joelhos",
+  "categoria": "4 Joelhos",
+  "descricao": "Mãos na cabeça, 'NÃÃÃO'",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "crouch",
+  "expr": "shocked",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 40,
+  "emocoes": [
+   "shocked",
+   "terrified"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "pedido_casamento",
+  "nome": "Pedido (de joelho)",
+  "categoria": "4 Joelhos",
+  "descricao": "Mão estendida com caixinha",
+  "arms": [
+   "down",
+   "point"
+  ],
+  "legs": "crouch",
+  "expr": "blushing",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 30,
+  "emocoes": [
+   "blushing",
+   "nervous"
+  ],
+  "reutilizacao": "baixa",
+  "prioridade": "P2",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "joelhos_vitoria",
+  "nome": "Vitória de joelhos",
+  "categoria": "4 Joelhos",
+  "descricao": "Punhos para o céu",
+  "arms": [
+   "fist_up",
+   "fist_up"
+  ],
+  "legs": "crouch",
+  "expr": "joyful",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 40,
+  "emocoes": [
+   "joyful",
+   "excited"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "a_procurar_chao",
+  "nome": "A procurar no chão",
+  "categoria": "4 Joelhos",
+  "descricao": "De gatas a procurar",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "crouch",
+  "expr": "curious",
+  "tilt": 25,
+  "rot": 0.0,
+  "dy": 60,
+  "emocoes": [
+   "curious",
+   "nervous"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "corrida_normal_a",
+  "nome": "Corrida normal (A)",
+  "categoria": "5 Corrida",
+  "descricao": "Ciclo: braço dir. à frente",
+  "arms": [
+   "run_b",
+   "run_f"
+  ],
+  "legs": "kick",
+  "expr": null,
+  "tilt": 6,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "correr",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "corrida_normal_b",
+  "nome": "Corrida normal (B)",
+  "categoria": "5 Corrida",
+  "descricao": "Ciclo: braço esq. à frente",
+  "arms": [
+   "run_f",
+   "run_b"
+  ],
+  "legs": "stand_k",
+  "expr": null,
+  "tilt": 6,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "correr",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "corrida_rapida_a",
+  "nome": "Corrida rápida (A)",
+  "categoria": "5 Corrida",
+  "descricao": "Mais inclinado",
+  "arms": [
+   "run_b",
+   "run_f"
+  ],
+  "legs": "kick",
+  "expr": null,
+  "tilt": 12,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined",
+   "panicked"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "correr",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "corrida_rapida_b",
+  "nome": "Corrida rápida (B)",
+  "categoria": "5 Corrida",
+  "descricao": "Mais inclinado",
+  "arms": [
+   "run_f",
+   "run_b"
+  ],
+  "legs": "stand_k",
+  "expr": null,
+  "tilt": 12,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined",
+   "panicked"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "correr",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "sprint_a",
+  "nome": "Sprint (A)",
+  "categoria": "5 Corrida",
+  "descricao": "Quase a voar, linhas de velocidade",
+  "arms": [
+   "run_b",
+   "run_f"
+  ],
+  "legs": "kick",
+  "expr": null,
+  "tilt": 18,
+  "rot": 0.0,
+  "dy": -10,
+  "emocoes": [
+   "determined"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": "correr",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "sprint_b",
+  "nome": "Sprint (B)",
+  "categoria": "5 Corrida",
+  "descricao": "Quase a voar",
+  "arms": [
+   "run_f",
+   "run_b"
+  ],
+  "legs": "jump",
+  "expr": null,
+  "tilt": 18,
+  "rot": 0.0,
+  "dy": -20,
+  "emocoes": [
+   "determined"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": "correr",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "corrida_panico_a",
+  "nome": "Corrida em pânico (A)",
+  "categoria": "5 Corrida",
+  "descricao": "Braços no ar, a gritar",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "kick",
+  "expr": "panicked",
+  "tilt": 4,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "panicked",
+   "terrified"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "correr",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "corrida_panico_b",
+  "nome": "Corrida em pânico (B)",
+  "categoria": "5 Corrida",
+  "descricao": "Braços no ar, a gritar",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "stand_k",
+  "expr": "panicked",
+  "tilt": 4,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "panicked",
+   "terrified"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "correr",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "corrida_feliz_a",
+  "nome": "Corrida feliz (A)",
+  "categoria": "5 Corrida",
+  "descricao": "Saltitante",
+  "arms": [
+   "wave",
+   "down"
+  ],
+  "legs": "kick",
+  "expr": "joyful",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": -15,
+  "emocoes": [
+   "joyful",
+   "excited"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": "correr",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "corrida_feliz_b",
+  "nome": "Corrida feliz (B)",
+  "categoria": "5 Corrida",
+  "descricao": "Saltitante",
+  "arms": [
+   "down",
+   "wave"
+  ],
+  "legs": "jump",
+  "expr": "joyful",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": -30,
+  "emocoes": [
+   "joyful",
+   "excited"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": "correr",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "corrida_dramatica",
+  "nome": "Corrida dramática (câmara lenta)",
+  "categoria": "5 Corrida",
+  "descricao": "Braço esticado, cabelo ao vento",
+  "arms": [
+   "point",
+   "run_b"
+  ],
+  "legs": "kick",
+  "expr": "determined",
+  "tilt": 8,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined",
+   "sobbing"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P2",
+  "familia_rig2": "correr",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "fugir_olhar_tras",
+  "nome": "Fugir a olhar para trás",
+  "categoria": "5 Corrida",
+  "descricao": "Corpo para a frente, cara para trás",
+  "arms": [
+   "run_b",
+   "run_f"
+  ],
+  "legs": "kick",
+  "expr": "terrified",
+  "tilt": 8,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "terrified",
+   "panicked"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": "cabeça virada (rig2 perfil)",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "travagem",
+  "nome": "Travagem a fundo",
+  "categoria": "5 Corrida",
+  "descricao": "Corpo para trás, pés à frente",
+  "arms": [
+   "both_up",
+   "front"
+  ],
+  "legs": "kick",
+  "expr": "shocked",
+  "tilt": -16,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "shocked",
+   "gasp"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "andar_normal",
+  "nome": "Andar normal",
+  "categoria": "5 Corrida",
+  "descricao": "Passo calmo",
+  "arms": [
+   "run_f",
+   "run_b"
+  ],
+  "legs": "stand_k",
+  "expr": null,
+  "tilt": 2,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "neutral",
+   "happy"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": "andar",
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🔧 rig2 (por ligar)",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "salto_pequeno_prep",
+  "nome": "Salto pequeno — preparação",
+  "categoria": "6 Saltos",
+  "descricao": "Agacha antes de saltar",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "crouch",
+  "expr": null,
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 20,
+  "emocoes": [
+   "excited"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "salto_pequeno_voo",
+  "nome": "Salto pequeno — voo",
+  "categoria": "6 Saltos",
+  "descricao": "Pés fora do chão",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "jump",
+  "expr": null,
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": -60,
+  "emocoes": [
+   "excited",
+   "happy"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "salto_pequeno_aterr",
+  "nome": "Salto pequeno — aterragem",
+  "categoria": "6 Saltos",
+  "descricao": "Absorve o impacto",
+  "arms": [
+   "hip",
+   "hip"
+  ],
+  "legs": "stand_k",
+  "expr": null,
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 10,
+  "emocoes": [
+   "happy"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "salto_felicidade_prep",
+  "nome": "Salto de felicidade — preparação",
+  "categoria": "6 Saltos",
+  "descricao": "Punhos cerrados, agachado",
+  "arms": [
+   "clench",
+   "clench"
+  ],
+  "legs": "crouch",
+  "expr": "excited",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 20,
+  "emocoes": [
+   "excited"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "salto_felicidade_voo",
+  "nome": "Salto de felicidade — voo",
+  "categoria": "6 Saltos",
+  "descricao": "Punhos no ar!",
+  "arms": [
+   "fist_up",
+   "fist_up"
+  ],
+  "legs": "jump",
+  "expr": "joyful",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": -120,
+  "emocoes": [
+   "joyful",
+   "excited"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "salto_felicidade_aterr",
+  "nome": "Salto de felicidade — aterragem",
+  "categoria": "6 Saltos",
+  "descricao": "Aterra a festejar",
+  "arms": [
+   "fist_up",
+   "down"
+  ],
+  "legs": "stand_k",
+  "expr": "joyful",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 10,
+  "emocoes": [
+   "joyful"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "salto_susto_prep",
+  "nome": "Salto de susto — preparação",
+  "categoria": "6 Saltos",
+  "descricao": "Contração instantânea (1–2 f)",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "stand_k",
+  "expr": "gasp",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "gasp"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "salto_susto_voo",
+  "nome": "Salto de susto — voo",
+  "categoria": "6 Saltos",
+  "descricao": "Tudo no ar, olhos arregalados",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "jump",
+  "expr": "terrified",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": -150,
+  "emocoes": [
+   "terrified",
+   "shocked"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "salto_susto_aterr",
+  "nome": "Salto de susto — aterragem",
+  "categoria": "6 Saltos",
+  "descricao": "Aterra encolhido, a tremer",
+  "arms": [
+   "clench",
+   "clench"
+  ],
+  "legs": "crouch",
+  "expr": "scared",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 20,
+  "emocoes": [
+   "scared"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "salto_desportivo_prep",
+  "nome": "Salto desportivo — preparação",
+  "categoria": "6 Saltos",
+  "descricao": "Braços atrás, joelhos fletidos",
+  "arms": [
+   "run_b",
+   "run_b"
+  ],
+  "legs": "crouch",
+  "expr": "determined",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 20,
+  "emocoes": [
+   "determined"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "salto_desportivo_voo",
+  "nome": "Salto desportivo — voo",
+  "categoria": "6 Saltos",
+  "descricao": "Corpo esticado",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "jump",
+  "expr": "determined",
+  "tilt": 8,
+  "rot": 0.0,
+  "dy": -140,
+  "emocoes": [
+   "determined"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "salto_desportivo_aterr",
+  "nome": "Salto desportivo — aterragem",
+  "categoria": "6 Saltos",
+  "descricao": "Aterra equilibrado",
+  "arms": [
+   "hips",
+   "hips"
+  ],
+  "legs": "stand_k",
+  "expr": "proud",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 10,
+  "emocoes": [
+   "proud"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "salto_heroico_prep",
+  "nome": "Salto heroico — preparação",
+  "categoria": "6 Saltos",
+  "descricao": "Olhar para cima, punho cerrado",
+  "arms": [
+   "down",
+   "clench"
+  ],
+  "legs": "crouch",
+  "expr": "determined",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 25,
+  "emocoes": [
+   "determined"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "salto_heroico_voo",
+  "nome": "Salto heroico — voo",
+  "categoria": "6 Saltos",
+  "descricao": "Punho para o céu (super-herói)",
+  "arms": [
+   "down",
+   "fist_up"
+  ],
+  "legs": "jump",
+  "expr": "determined",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": -180,
+  "emocoes": [
+   "determined",
+   "proud"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "salto_heroico_aterr",
+  "nome": "Salto heroico — aterragem (super-herói)",
+  "categoria": "6 Saltos",
+  "descricao": "Joelho e punho no chão",
+  "arms": [
+   "down",
+   "front"
+  ],
+  "legs": "crouch",
+  "expr": "determined",
+  "tilt": 10,
+  "rot": 0.0,
+  "dy": 50,
+  "emocoes": [
+   "determined"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": "punho no chão",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "escorregar",
+  "nome": "Escorregar",
+  "categoria": "7 Quedas",
+  "descricao": "Pés à frente, braços a voar",
+  "arms": [
+   "both_up",
+   "front"
+  ],
+  "legs": "kick",
+  "expr": "shocked",
+  "tilt": -25,
+  "rot": 0.0,
+  "dy": -30,
+  "emocoes": [
+   "shocked",
+   "panicked"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "cair_tras",
+  "nome": "Cair para trás",
+  "categoria": "7 Quedas",
+  "descricao": "Corpo a 45° para trás",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "kick",
+  "expr": "shocked",
+  "tilt": -45,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "shocked",
+   "terrified"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "cair_frente",
+  "nome": "Cair para a frente",
+  "categoria": "7 Quedas",
+  "descricao": "Corpo a 45° para a frente",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "kick",
+  "expr": "panicked",
+  "tilt": 45,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "panicked"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "cair_sentado",
+  "nome": "Cair sentado",
+  "categoria": "7 Quedas",
+  "descricao": "Tum! Rabo no chão",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "sit_front",
+  "expr": "gasp",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 60,
+  "emocoes": [
+   "gasp",
+   "defeated"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "cair_joelhos",
+  "nome": "Cair de joelhos",
+  "categoria": "7 Quedas",
+  "descricao": "Desaba de joelhos",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "crouch",
+  "expr": "defeated",
+  "tilt": 6,
+  "rot": 0.0,
+  "dy": 40,
+  "emocoes": [
+   "defeated",
+   "sobbing"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "tropecar",
+  "nome": "Tropeçar",
+  "categoria": "7 Quedas",
+  "descricao": "Uma perna presa, corpo a ir",
+  "arms": [
+   "front",
+   "both_up"
+  ],
+  "legs": "kick",
+  "expr": "panicked",
+  "tilt": 25,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "panicked"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "queda_livre",
+  "nome": "Queda livre (no ar)",
+  "categoria": "7 Quedas",
+  "descricao": "Braços e pernas a esbracejar",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "jump",
+  "expr": "terrified",
+  "tilt": 15,
+  "rot": 0.0,
+  "dy": -200,
+  "emocoes": [
+   "terrified"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "cara_no_chao",
+  "nome": "Cara no chão",
+  "categoria": "7 Quedas",
+  "descricao": "Estatelado de barriga para baixo",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "stand",
+  "expr": "defeated",
+  "tilt": 0.0,
+  "rot": 90,
+  "dy": 0.0,
+  "emocoes": [
+   "defeated"
+  ],
+  "reutilizacao": "média",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "cambalear",
+  "nome": "Cambalear (tonto)",
+  "categoria": "7 Quedas",
+  "descricao": "Inclinação a oscilar",
+  "arms": [
+   "shrug",
+   "front"
+  ],
+  "legs": "stand_k",
+  "expr": "bored",
+  "tilt": 12,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "bored",
+   "sick"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P2",
+  "familia_rig2": null,
+  "aproximada": "olhos em espiral (🎨 dizzy)",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "desmaiar",
+  "nome": "Desmaiar",
+  "categoria": "7 Quedas",
+  "descricao": "Cai rígido para trás",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "stand",
+  "expr": "shocked",
+  "tilt": -70,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "shocked"
+  ],
+  "reutilizacao": "média",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "cair_cadeira",
+  "nome": "Cair da cadeira",
+  "categoria": "7 Quedas",
+  "descricao": "Cadeira inclinada, braços a agarrar o ar",
+  "arms": [
+   "both_up",
+   "front"
+  ],
+  "legs": "sit_front",
+  "expr": "shocked",
+  "tilt": -35,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "shocked",
+   "gasp"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "a_rir",
+  "nome": "A rir",
+  "categoria": "8 Comédia",
+  "descricao": "Riso aberto",
+  "arms": [
+   "belly",
+   "down"
+  ],
+  "legs": "stand",
+  "expr": "laughing",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "laughing"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "a_rir_descontrolado",
+  "nome": "A rir descontroladamente",
+  "categoria": "8 Comédia",
+  "descricao": "Dobrado, mão na barriga",
+  "arms": [
+   "belly",
+   "belly"
+  ],
+  "legs": "stand",
+  "expr": "laughing",
+  "tilt": 14,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "laughing"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "rebolar_a_rir",
+  "nome": "A rebolar no chão a rir",
+  "categoria": "8 Comédia",
+  "descricao": "Deitado a rir (rodar ±10° em ciclo)",
+  "arms": [
+   "belly",
+   "belly"
+  ],
+  "legs": "stand",
+  "expr": "laughing",
+  "tilt": 0.0,
+  "rot": -90,
+  "dy": 0.0,
+  "emocoes": [
+   "laughing"
+  ],
+  "reutilizacao": "média",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "apontar_e_rir",
+  "nome": "A apontar e a rir",
+  "categoria": "8 Comédia",
+  "descricao": "Aponta para o outro e ri",
+  "arms": [
+   "belly",
+   "point"
+  ],
+  "legs": "stand",
+  "expr": "laughing",
+  "tilt": -4,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "laughing",
+   "smug"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "a_gozar",
+  "nome": "A gozar",
+  "categoria": "8 Comédia",
+  "descricao": "Mãos na anca, sorriso trocista",
+  "arms": [
+   "hips",
+   "hips"
+  ],
+  "legs": "stand",
+  "expr": "smug",
+  "tilt": -5,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "smug",
+   "scheming"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "facepalm",
+  "nome": "Facepalm",
+  "categoria": "8 Comédia",
+  "descricao": "Mão na cara, desilusão",
+  "arms": [
+   "down",
+   "facepalm"
+  ],
+  "legs": "stand",
+  "expr": "frustrated",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "frustrated",
+   "unimpressed"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "facepalm_duplo",
+  "nome": "Facepalm duplo",
+  "categoria": "8 Comédia",
+  "descricao": "As duas mãos na cara",
+  "arms": [
+   "facepalm",
+   "facepalm"
+  ],
+  "legs": "stand",
+  "expr": "frustrated",
+  "tilt": 6,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "frustrated",
+   "sobbing"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "olhar_camera",
+  "nome": "Olhar para a câmara (4.ª parede)",
+  "categoria": "8 Comédia",
+  "descricao": "Pára e olha o espetador",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "stand",
+  "expr": "unimpressed",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "unimpressed",
+   "deadpan"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "risinho",
+  "nome": "Risinho abafado",
+  "categoria": "8 Comédia",
+  "descricao": "Mão à boca",
+  "arms": [
+   "down",
+   "nose"
+  ],
+  "legs": "stand",
+  "expr": "giggle",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "giggle"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "dedo_no_nariz",
+  "nome": "Dedo no nariz",
+  "categoria": "8 Comédia",
+  "descricao": "Distraído, sem vergonha",
+  "arms": [
+   "down",
+   "nose"
+  ],
+  "legs": "stand",
+  "expr": "bored",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "bored",
+   "innocent"
+  ],
+  "reutilizacao": "baixa",
+  "prioridade": "P2",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "danca_vitoria",
+  "nome": "Dancinha da vitória",
+  "categoria": "8 Comédia",
+  "descricao": "Braços alternados (ciclo)",
+  "arms": [
+   "fist_up",
+   "down"
+  ],
+  "legs": "stand_k",
+  "expr": "joyful",
+  "tilt": -6,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "joyful",
+   "smug"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "tapar_ouvidos",
+  "nome": "Tapar os ouvidos",
+  "categoria": "8 Comédia",
+  "descricao": "Mãos nas orelhas, careta",
+  "arms": [
+   "facepalm",
+   "facepalm"
+  ],
+  "legs": "stand",
+  "expr": "cringe",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "cringe",
+   "annoyed"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": "mãos nas orelhas",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "tapar_nariz",
+  "nome": "Tapar o nariz (cheiro!)",
+  "categoria": "8 Comédia",
+  "descricao": "Mão no nariz, careta verde",
+  "arms": [
+   "down",
+   "nose"
+  ],
+  "legs": "stand",
+  "expr": "disgusted",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "disgusted",
+   "cringe"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "assobiar_inocente",
+  "nome": "Assobiar (inocente)",
+  "categoria": "8 Comédia",
+  "descricao": "Olhar para o lado, mãos atrás",
+  "arms": [
+   "hip",
+   "hip"
+  ],
+  "legs": "stand",
+  "expr": "innocent",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "innocent",
+   "guilty"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "bater_palmas",
+  "nome": "Bater palmas",
+  "categoria": "8 Comédia",
+  "descricao": "Mãos juntas à frente (ciclo)",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "stand",
+  "expr": "joyful",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "joyful",
+   "excited"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "encolher_tartaruga",
+  "nome": "Encolher como tartaruga",
+  "categoria": "8 Comédia",
+  "descricao": "Cabeça entre os ombros",
+  "arms": [
+   "clench",
+   "clench"
+  ],
+  "legs": "stand_k",
+  "expr": "cringe",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 20,
+  "emocoes": [
+   "cringe",
+   "embarrassed"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P2",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "choque_extremo",
+  "nome": "Choque extremo",
+  "categoria": "9 Emoções fortes",
+  "descricao": "Recua, mãos na cabeça",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "stand_k",
+  "expr": "shocked",
+  "tilt": -8,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "shocked"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "surpresa_extrema",
+  "nome": "Surpresa extrema",
+  "categoria": "9 Emoções fortes",
+  "descricao": "Salto no lugar, braços abertos",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "jump",
+  "expr": "gasp",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": -40,
+  "emocoes": [
+   "gasp",
+   "surprised"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "terror",
+  "nome": "Terror",
+  "categoria": "9 Emoções fortes",
+  "descricao": "Encolhido a tremer",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "crouch",
+  "expr": "terrified",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 20,
+  "emocoes": [
+   "terrified"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "panico",
+  "nome": "Pânico",
+  "categoria": "9 Emoções fortes",
+  "descricao": "Braços no ar, a correr no lugar",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "kick",
+  "expr": "panicked",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "panicked"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "orgulho",
+  "nome": "Orgulho",
+  "categoria": "9 Emoções fortes",
+  "descricao": "Peito cheio, queixo para cima",
+  "arms": [
+   "hips",
+   "hips"
+  ],
+  "legs": "stand",
+  "expr": "proud",
+  "tilt": -6,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "proud"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "vergonha",
+  "nome": "Vergonha",
+  "categoria": "9 Emoções fortes",
+  "descricao": "Esconde a cara",
+  "arms": [
+   "facepalm",
+   "facepalm"
+  ],
+  "legs": "stand",
+  "expr": "embarrassed",
+  "tilt": 5,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "embarrassed",
+   "blushing"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "confusao",
+  "nome": "Confusão",
+  "categoria": "9 Emoções fortes",
+  "descricao": "Coça a cabeça",
+  "arms": [
+   "down",
+   "think"
+  ],
+  "legs": "stand",
+  "expr": "curious",
+  "tilt": 4,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "curious",
+   "thinking"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": "mão a coçar + '?' (🎨 confused)",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "raiva_explosiva",
+  "nome": "Raiva explosiva",
+  "categoria": "9 Emoções fortes",
+  "descricao": "Punhos no ar, a tremer",
+  "arms": [
+   "fist_up",
+   "fist_up"
+  ],
+  "legs": "stand_k",
+  "expr": "furious",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "furious"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "tristeza_profunda",
+  "nome": "Tristeza profunda",
+  "categoria": "9 Emoções fortes",
+  "descricao": "Curvado, a chorar",
+  "arms": [
+   "facepalm",
+   "down"
+  ],
+  "legs": "stand",
+  "expr": "sobbing",
+  "tilt": 8,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "sobbing",
+   "crying"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "alivio",
+  "nome": "Alívio",
+  "categoria": "9 Emoções fortes",
+  "descricao": "Ombros a descer, suspiro",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "stand",
+  "expr": "happy",
+  "tilt": -4,
+  "rot": 0.0,
+  "dy": 6,
+  "emocoes": [
+   "happy",
+   "innocent"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "ciume",
+  "nome": "Ciúme",
+  "categoria": "9 Emoções fortes",
+  "descricao": "Braços cruzados, olhar de lado",
+  "arms": [
+   "cross",
+   "cross"
+  ],
+  "legs": "stand",
+  "expr": "side_eye",
+  "tilt": 3,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "side_eye",
+   "grumpy"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "desespero",
+  "nome": "Desespero",
+  "categoria": "9 Emoções fortes",
+  "descricao": "De joelhos, braços ao céu",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "crouch",
+  "expr": "sobbing",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 40,
+  "emocoes": [
+   "sobbing",
+   "panicked"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "amor",
+  "nome": "Apaixonado",
+  "categoria": "9 Emoções fortes",
+  "descricao": "Mãos juntas ao peito",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "stand",
+  "expr": "love",
+  "tilt": -4,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "love",
+   "blushing"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "nojo",
+  "nome": "Nojo",
+  "categoria": "9 Emoções fortes",
+  "descricao": "Recua com as mãos à frente",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "stand_k",
+  "expr": "disgusted",
+  "tilt": -10,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "disgusted"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "tédio",
+  "nome": "Tédio total",
+  "categoria": "9 Emoções fortes",
+  "descricao": "Corpo mole, braços pendurados",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "stand",
+  "expr": "bored",
+  "tilt": 8,
+  "rot": 0.0,
+  "dy": 10,
+  "emocoes": [
+   "bored",
+   "sleepy"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "realizacao",
+  "nome": "Realização ('ESPERA…')",
+  "categoria": "9 Emoções fortes",
+  "descricao": "Dedo no ar, olhos a abrir",
+  "arms": [
+   "down",
+   "fist_up"
+  ],
+  "legs": "stand",
+  "expr": "gasp",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "gasp",
+   "curious"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": "dedo no ar + '!' (🎨 realization)",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "hero_pose",
+  "nome": "Hero Pose",
+  "categoria": "10 Cinemáticas",
+  "descricao": "Pernas afastadas, punho à cintura, olhar ao longe",
+  "arms": [
+   "hips",
+   "fist_up"
+  ],
+  "legs": "stand",
+  "expr": "determined",
+  "tilt": -3,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined",
+   "proud"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "vilao_pose",
+  "nome": "Vilão Pose",
+  "categoria": "10 Cinemáticas",
+  "descricao": "Ombros para a frente, mãos à frente (a esfregar)",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "stand",
+  "expr": "scheming",
+  "tilt": 6,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "scheming",
+   "smug"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "vitoria",
+  "nome": "Vitória",
+  "categoria": "10 Cinemáticas",
+  "descricao": "Os dois punhos no ar",
+  "arms": [
+   "fist_up",
+   "fist_up"
+  ],
+  "legs": "jump",
+  "expr": "joyful",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": -30,
+  "emocoes": [
+   "joyful",
+   "proud"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "derrota",
+  "nome": "Derrota",
+  "categoria": "10 Cinemáticas",
+  "descricao": "Ajoelhado, cabeça baixa",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "crouch",
+  "expr": "defeated",
+  "tilt": 10,
+  "rot": 0.0,
+  "dy": 40,
+  "emocoes": [
+   "defeated"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "confronto",
+  "nome": "Confronto",
+  "categoria": "10 Cinemáticas",
+  "descricao": "Aponta, inclinado para a frente",
+  "arms": [
+   "down",
+   "point"
+  ],
+  "legs": "stand",
+  "expr": "angry",
+  "tilt": 8,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "angry",
+   "determined"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "entrada_dramatica",
+  "nome": "Entrada dramática",
+  "categoria": "10 Cinemáticas",
+  "descricao": "Braços abertos, contra-luz",
+  "arms": [
+   "both_up",
+   "both_up"
+  ],
+  "legs": "stand",
+  "expr": "proud",
+  "tilt": -4,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "proud",
+   "smug"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "revelacao",
+  "nome": "Revelação",
+  "categoria": "10 Cinemáticas",
+  "descricao": "Mostra algo com as duas mãos",
+  "arms": [
+   "front",
+   "point"
+  ],
+  "legs": "stand",
+  "expr": "excited",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "excited",
+   "smug"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "twist",
+  "nome": "Twist (congelado)",
+  "categoria": "10 Cinemáticas",
+  "descricao": "Pára a meio do gesto, olhos enormes",
+  "arms": [
+   "front",
+   "both_up"
+  ],
+  "legs": "stand",
+  "expr": "shocked",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "shocked",
+   "gasp"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "costas_viradas",
+  "nome": "De costas (a ir embora)",
+  "categoria": "10 Cinemáticas",
+  "descricao": "Vista de costas, ombros caídos",
+  "arms": [
+   "down",
+   "down"
+  ],
+  "legs": "stand",
+  "expr": null,
+  "tilt": 4,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "sad",
+   "defeated"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": "vista de costas do rig2",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "olhar_horizonte",
+  "nome": "Olhar o horizonte",
+  "categoria": "10 Cinemáticas",
+  "descricao": "Mão em pala sobre os olhos",
+  "arms": [
+   "down",
+   "think"
+  ],
+  "legs": "stand",
+  "expr": "curious",
+  "tilt": -3,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "curious",
+   "determined"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "brinde",
+  "nome": "Brinde",
+  "categoria": "10 Cinemáticas",
+  "descricao": "Copo no ar",
+  "arms": [
+   "down",
+   "fist_up"
+  ],
+  "legs": "stand",
+  "expr": "joyful",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "joyful"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P2",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "plano_secreto",
+  "nome": "Plano secreto",
+  "categoria": "10 Cinemáticas",
+  "descricao": "Debruçado, a sussurrar",
+  "arms": [
+   "front",
+   "nose"
+  ],
+  "legs": "stand",
+  "expr": "scheming",
+  "tilt": 12,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "scheming"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "final_feliz",
+  "nome": "Final feliz (abraço de grupo)",
+  "categoria": "10 Cinemáticas",
+  "descricao": "Braços abertos para o lado",
+  "arms": [
+   "wave",
+   "wave"
+  ],
+  "legs": "stand",
+  "expr": "joyful",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "joyful",
+   "happy"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": "abraço real (2 personagens)",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "freeze_frame",
+  "nome": "Freeze frame",
+  "categoria": "10 Cinemáticas",
+  "descricao": "Congela no ar a meio do salto",
+  "arms": [
+   "both_up",
+   "point"
+  ],
+  "legs": "jump",
+  "expr": "joyful",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": -90,
+  "emocoes": [
+   "joyful",
+   "shocked"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "segurar_telemovel",
+  "nome": "Segurar telemóvel",
+  "categoria": "11 Interação",
+  "descricao": "A olhar para o ecrã",
+  "arms": [
+   "down",
+   "selfie"
+  ],
+  "legs": "stand",
+  "expr": "smug",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "smug",
+   "bored",
+   "excited"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "selfie",
+  "nome": "Selfie",
+  "categoria": "11 Interação",
+  "descricao": "Braço esticado no ar, sorriso",
+  "arms": [
+   "down",
+   "selfie"
+  ],
+  "legs": "stand",
+  "expr": "happy",
+  "tilt": -4,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "happy",
+   "smug"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "ao_telefone",
+  "nome": "Ao telefone",
+  "categoria": "11 Interação",
+  "descricao": "Telemóvel ao ouvido",
+  "arms": [
+   "down",
+   "nose"
+  ],
+  "legs": "stand",
+  "expr": "suspicious",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "suspicious",
+   "annoyed"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": "braço 'phone' do rig2",
+  "vistas": {
+   "frente": "≈",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "segurar_computador",
+  "nome": "Segurar computador",
+  "categoria": "11 Interação",
+  "descricao": "Portátil nos braços",
+  "arms": [
+   "hold",
+   "hold"
+  ],
+  "legs": "stand",
+  "expr": null,
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined",
+   "thinking"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "ler",
+  "nome": "Ler",
+  "categoria": "11 Interação",
+  "descricao": "Livro aberto à frente",
+  "arms": [
+   "hold",
+   "hold"
+  ],
+  "legs": "stand",
+  "expr": "thinking",
+  "tilt": 4,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "thinking",
+   "bored",
+   "curious"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "escrever",
+  "nome": "Escrever",
+  "categoria": "11 Interação",
+  "descricao": "Caneta a escrever",
+  "arms": [
+   "hold",
+   "write"
+  ],
+  "legs": "stand",
+  "expr": "determined",
+  "tilt": 4,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined",
+   "thinking"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "comer",
+  "nome": "Comer",
+  "categoria": "11 Interação",
+  "descricao": "Comida à boca",
+  "arms": [
+   "down",
+   "nose"
+  ],
+  "legs": "stand",
+  "expr": "happy",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "happy",
+   "joyful"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "beber",
+  "nome": "Beber",
+  "categoria": "11 Interação",
+  "descricao": "Copo à boca, cabeça para trás",
+  "arms": [
+   "down",
+   "nose"
+  ],
+  "legs": "stand",
+  "expr": "neutral",
+  "tilt": -6,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "neutral",
+   "happy"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "abrir_porta",
+  "nome": "Abrir porta",
+  "categoria": "11 Interação",
+  "descricao": "Braço esticado para a maçaneta",
+  "arms": [
+   "down",
+   "point"
+  ],
+  "legs": "stand",
+  "expr": null,
+  "tilt": 4,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "curious",
+   "neutral"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "empurrar",
+  "nome": "Empurrar",
+  "categoria": "11 Interação",
+  "descricao": "Inclinado, mãos à frente",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "kick",
+  "expr": "determined",
+  "tilt": 20,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined",
+   "frustrated"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "puxar",
+  "nome": "Puxar",
+  "categoria": "11 Interação",
+  "descricao": "Inclinado para trás, mãos à frente",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "kick",
+  "expr": "determined",
+  "tilt": -20,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "carregar_caixa",
+  "nome": "Carregar caixa",
+  "categoria": "11 Interação",
+  "descricao": "Caixa à frente, joelhos fletidos",
+  "arms": [
+   "hold",
+   "hold"
+  ],
+  "legs": "stand_k",
+  "expr": "determined",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined",
+   "frustrated"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "atirar",
+  "nome": "Atirar",
+  "categoria": "11 Interação",
+  "descricao": "Braço atrás, pronto a lançar",
+  "arms": [
+   "down",
+   "fist_up"
+  ],
+  "legs": "stand",
+  "expr": "determined",
+  "tilt": -8,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined",
+   "angry"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "apanhar",
+  "nome": "Apanhar",
+  "categoria": "11 Interação",
+  "descricao": "Mãos em concha à frente",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "stand_k",
+  "expr": "surprised",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "surprised",
+   "excited"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🎨"
+  }
+ },
+ {
+  "id": "jogar_comando",
+  "nome": "Jogar (comando)",
+  "categoria": "11 Interação",
+  "descricao": "Comando à frente, em pé",
+  "arms": [
+   "front",
+   "front"
+  ],
+  "legs": "stand",
+  "expr": "determined",
+  "tilt": 4,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined",
+   "furious"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "tirar_foto",
+  "nome": "Tirar foto",
+  "categoria": "11 Interação",
+  "descricao": "Telemóvel à frente na horizontal",
+  "arms": [
+   "selfie",
+   "selfie"
+  ],
+  "legs": "stand",
+  "expr": "excited",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "excited",
+   "smug"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "comer_pipocas",
+  "nome": "Comer pipocas",
+  "categoria": "11 Interação",
+  "descricao": "Balde num braço, mão à boca",
+  "arms": [
+   "hold",
+   "nose"
+  ],
+  "legs": "stand",
+  "expr": "curious",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "curious",
+   "happy"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "cozinhar",
+  "nome": "Cozinhar (mexer o tacho)",
+  "categoria": "11 Interação",
+  "descricao": "Mão a mexer, outra na anca",
+  "arms": [
+   "hip",
+   "front"
+  ],
+  "legs": "stand",
+  "expr": "determined",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "determined",
+   "happy"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "varrer",
+  "nome": "Varrer",
+  "categoria": "11 Interação",
+  "descricao": "Vassoura em diagonal",
+  "arms": [
+   "front",
+   "hold"
+  ],
+  "legs": "stand",
+  "expr": "bored",
+  "tilt": 6,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "bored"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P2",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "microfone",
+  "nome": "Segurar microfone",
+  "categoria": "11 Interação",
+  "descricao": "Microfone à boca (apresentadora)",
+  "arms": [
+   "down",
+   "nose"
+  ],
+  "legs": "stand",
+  "expr": "excited",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "excited",
+   "happy"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P0",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "bengala",
+  "nome": "Apoiado na bengala",
+  "categoria": "11 Interação",
+  "descricao": "Avô: bengala na mão (serve a todos)",
+  "arms": [
+   "down",
+   "cane"
+  ],
+  "legs": "stand",
+  "expr": null,
+  "tilt": 4,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "grumpy",
+   "neutral"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ },
+ {
+  "id": "mostrar_ecra",
+  "nome": "Mostrar o ecrã ao outro",
+  "categoria": "11 Interação",
+  "descricao": "Telemóvel virado para fora",
+  "arms": [
+   "down",
+   "point"
+  ],
+  "legs": "stand",
+  "expr": "smug",
+  "tilt": 0.0,
+  "rot": 0.0,
+  "dy": 0.0,
+  "emocoes": [
+   "smug",
+   "excited"
+  ],
+  "reutilizacao": "alta",
+  "prioridade": "P1",
+  "familia_rig2": null,
+  "aproximada": null,
+  "vistas": {
+   "frente": "✅",
+   "perfil": "🎨",
+   "tres_quartos": "🎨",
+   "costas": "🔧 rig2 (por ligar)"
+  }
+ }
+]

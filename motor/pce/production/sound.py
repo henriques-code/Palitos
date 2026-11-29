@@ -32,8 +32,8 @@ from ..adapters import audio_adapter as au
 GUARD_S = 0.12
 DELAY_MAX_F = 4
 DUCK_DB = -6.0
-PRIORITY = {"beat": 9, "widget": 7, "emotion": 6, "cta": 5, "hop": 4, "retention": 2}
-GAIN_DB = {"beat": 0.0, "widget": -6.0, "emotion": -8.0, "cta": -8.0, "hop": -10.0, "retention": -14.0}
+PRIORITY = {"beat": 9, "widget": 7, "emotion": 6, "cta": 5, "hop": 4, "cut": 3, "retention": 2}
+GAIN_DB = {"beat": 0.0, "widget": -6.0, "emotion": -8.0, "cta": -8.0, "hop": -10.0, "cut": -9.0, "retention": -14.0}
 DEFAULTS = {"hop": "cartoon/boing.wav", "retention": "cartoon/pop.wav", "cta": "cartoon/notificacao.wav",
             "counter": "cartoon/apito_sobe.wav", "timer_end": "cartoon/microondas_bip.wav"}
 LICENSES = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "sons", "sons_licencas.csv"))
@@ -102,6 +102,12 @@ def collect(src) -> list[Cue]:
                 prev = src._beat(src._seg(max(0.0, t_end - 0.05)))
                 cues.append(Cue(t_end, DEFAULTS["timer_end"], "widget", f"temporizador {w.id} chega a 0",
                                 burst=bool(prev and prev.comic_burst)))
+    prev_scene = None
+    for b in spec.beats:                          # v2.0-R: whoosh na mudança de cenário
+        if b.scene and prev_scene and b.scene != prev_scene:
+            cues.append(Cue(src._seg_by_id[b.id]["t0"] - 0.12, "cartoon/whoosh_rapido.wav", "cut",
+                            f"mudança de cenário → {b.scene}"))
+        prev_scene = b.scene or prev_scene
     for x in getattr(src, "retention", []):
         if x.kind == "reaction":
             cues.append(Cue(x.t0 + 0.02, DEFAULTS["retention"], "retention", x.reason))

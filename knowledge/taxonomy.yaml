@@ -1,7 +1,7 @@
 # Taxonomias da base de conhecimento (arq. 34.2). Acrescentar tipos novos aqui.
 hook_type: [demand_impossible, stakes_rule, conflict_object, question, cold_open_action]
 curiosity_device: [counter, timer, meter, none]
-twist_type: [reveal_recontextualize, false_victory, reversal_third_party, callback_escalation, literal_ai, none]
+twist_type: [reveal_recontextualize, false_victory, reversal_third_party, callback_escalation, literal_ai, ironic_reversal, none]
 final_type: [loop_reset, in_world_cta, freeze_reaction, question_cta, static_end_card]
 beat_role: [hook, setup, escalation, turn, twist, payoff, reaction, cta]
 status: [draft, produced, published, cancelled]

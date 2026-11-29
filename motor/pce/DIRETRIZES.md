@@ -57,6 +57,16 @@
 ## Dados reais
 25. **Primeira leitura real (YouTube, 26/11/2026):** S06 92% visto, S03 72%. O S03 tem MAIS movimento e retém MENOS. Até haver n ≥ 5, movimento é hipótese fraca; história e duração ≤ 19 s explicam melhor estes dois casos.
 
+## Remotion e Viral Director Mode (29/11/2026)
+26. **Tudo passa para o Remotion (PCE v2.0-R).** O Python é o cérebro e a voz (histórias, vozes, lip sync, emoções, vida, som, notas); o Remotion é o corpo (câmara, luz, cenários, legendas, render). As personagens continuam a vir do rig aprovado (regra 22).
+27. **Biblioteca fixa de câmaras:** CAM_HERO, CAM_CLOSE, CAM_EXTREME, CAM_TOP, CAM_SIDE, CAM_OVER_SHOULDER, CAM_PUSH, CAM_PULL, CAM_ORBIT, CAM_DUTCH — câmara 2.5D sobre um set 3D real. Cada plano justifica-se no YAML.
+28. **Iluminação:** LIGHT_COMEDY por omissão (key 75%, rim 35%, sombra 20%, fundo 90%; brilhante, colorido, alegre; personagem bem iluminado, fundo ligeiramente mais escuro, rim subtil, sombra de contacto, cores saturadas) + LIGHT_CINEMA, LIGHT_SPOTLIGHT, LIGHT_TENSION, LIGHT_NIGHT, LIGHT_SUNSET, LIGHT_HORROR.
+29. **Cenários:** nunca menos de 4 camadas, ideal 6 (o set do PCE tem 7): profundidade, movimento ambiente, sombra de contacto, primeiro plano, fundo e atmosfera. Os locais vêm do **ecossistema de Stickville (100 locais)** e repetem-se para criar universo.
+30. **Cada vídeo tem no mínimo 3 cenários** (o exportador recusa menos).
+31. **Nenhum momento visualmente igual durante mais de 2 s** (Rhythm Director antes do render + medição de píxeis depois).
+32. **Viral Director Mode:** antes do guião, "Porque é que alguém iria ver até ao fim?"; conflito nos primeiros 2 s; 1.º fotograma com personagem + conflito + curiosidade; gancho, escalada, surpresa, twist, punchline; cada cena com emoção dominante indicada; Hook/Curiosity/Payoff/Rewatch/Viral calculados no fim.
+33. **Poses:** biblioteca universal (158 poses, P0/P1/P2); uma pose nunca pertence a uma só personagem.
+
 ## Futuro
 23. **Universe Director (planeado):** personagens, piadas, cenários e objetos recorrentes, para transformar a PalitoonsTV num universo reconhecível.
 

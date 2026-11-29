@@ -1,0 +1,167 @@
+# E008 — "Gus can't be quiet ANYWHERE" — 1.º episódio Remotion (PCE v2.0-R), Viral Director Mode.
+# ⚠️ NÃO PUBLICAR neste chat.
+# Porque é que alguém vê até ao fim? Regra de três: biblioteca → cinema → falha sempre. 3.º sítio:
+# o ÚNICO onde fazer barulho é o objetivo (campeonato de bufas)… e aí não sai nada. Inversão total.
+id: E008
+title: "Gus can't be quiet ANYWHERE"
+seed: 8
+format: remotion                     # personagens pelo rig aprovado (Python); câmara/luz/cenários no Remotion
+scale: 0.95
+
+scenes:
+  biblioteca:
+    light: LIGHT_COMEDY
+    cast: {gus: {x: 400}, stickbot: {x: 760}}
+  cinema:
+    light: LIGHT_CINEMA
+    cast: {olive: {x: 330}, gus: {x: 720}}
+  campeonato:
+    light: LIGHT_SPOTLIGHT
+    cast: {lexi: {x: 240}, gus: {x: 545}, stickbot: {x: 850}}
+
+beats:
+  # ───────────── CENÁRIO 1 · BIBLIOTECA ─────────────  emoção: tensão → medo → humor → choque
+  - id: b1
+    scene: biblioteca
+    line: {who: stickbot, text: "Library rule: total silence."}
+    caption: "Library rule: total SILENCE."
+    expr: {gus: nervous, stickbot: deadpan}
+    arms: {stickbot: [down, point]}
+    cam: CAM_PUSH              # gancho: entra na cara do Gus a suar no fotograma 0
+    focus: gus
+    emotion: tensão
+    sfx: "barriga/fs811612_stomach_rumble_1.wav@0.05~0.7"
+  - id: b2
+    scene: biblioteca
+    pause: 0.9
+    caption: "*grrrumble*"
+    expr: {gus: terrified}
+    cam: CAM_EXTREME           # o olho tem de ver o pânico: a ameaça está DENTRO do Gus
+    focus: gus
+    emotion: medo
+    sfx: "barriga/fs618147_tummy_rumble_wav.wav@0.02~0.85"
+  - id: b3
+    scene: biblioteca
+    pause: 0.85
+    caption: "*TOOT*"
+    expr: {gus: innocent, stickbot: double_take}
+    cam: CAM_DUTCH             # o mundo "entorta" no momento do desastre
+    focus: gus
+    emotion: humor
+    comic_burst: true
+    fx: [shockwave, books_fly]
+    sfx: ["bufas/fs446000_fart_3.wav@0.0~0.6"]
+  - id: b4
+    scene: biblioteca
+    line: {who: stickbot, text: "Out."}
+    caption: "OUT."
+    expr: {stickbot: furious, gus: guilty}
+    arms: {stickbot: [down, point]}
+    cam: CAM_OVER_SHOULDER     # do ponto de vista do bibliotecário: o Gus fica pequeno e culpado
+    focus: gus
+    from: stickbot
+    emotion: choque
+  # ───────────── CENÁRIO 2 · CINEMA ─────────────  emoção: tensão → tensão → humor
+  - id: b5
+    scene: cinema
+    line: {who: olive, text: "Silent scene. Don't you dare."}
+    caption: "Silent scene. Don't you DARE."
+    expr: {olive: side_eye, gus: nervous}
+    legs: {olive: sit_front, gus: sit_front}
+    cam: CAM_PULL              # nova ameaça: abre do aviso da Olive para a sala cheia
+    focus: olive
+    emotion: tensão
+  - id: b6
+    scene: cinema
+    pause: 1.0
+    caption: "*dramatic silence*"
+    expr: {gus: frustrated, olive: suspicious}
+    cam: CAM_TOP               # vista de cima: a sala inteira em silêncio = o que está em jogo
+    focus: gus
+    emotion: tensão
+  - id: b7
+    scene: cinema
+    pause: 0.9
+    caption: "*TOOOOOT*"
+    expr: {gus: innocent, olive: shocked}
+    cam: CAM_ORBIT             # explosão de pipocas a rodar à volta deles
+    focus: gus
+    emotion: humor
+    comic_burst: true
+    fx: [shockwave, popcorn_burst]
+    sfx: ["bufas/fs398284_whoopee_cushion.wav@0.0~0.75"]
+  # ───────────── CENÁRIO 3 · CAMPEONATO ─────────────  emoção: satisfação → tensão → choque → humor
+  - id: b8
+    scene: campeonato
+    line: {who: lexi, text: "The loudest fart champion... Gus!"}
+    caption: "The LOUDEST fart champion... GUS!"
+    expr: {lexi: excited, gus: proud, stickbot: neutral}
+    cam: CAM_HERO              # nova oportunidade: finalmente o lugar certo
+    focus: gus
+    emotion: satisfação
+    fx: [confetti]
+    sfx: "cartoon/apito_sobe.wav@0.1"
+  - id: b9
+    scene: campeonato
+    pause: 1.2
+    caption: "3... 2... 1..."
+    expr: {gus: determined, lexi: curious}
+    cam: CAM_PUSH
+    focus: gus
+    emotion: tensão
+  - id: b10
+    scene: campeonato
+    pause: 0.7
+    caption: "*pff*"
+    expr: {gus: shocked, lexi: gasp}
+    cam: CAM_EXTREME
+    focus: gus
+    emotion: choque
+    fx: [tiny_puff]
+    sfx: "cartoon/escorregar.wav@0.05"
+  - id: b11
+    scene: campeonato
+    line: {who: stickbot, text: "Volume: zero."}
+    caption: "Volume: ZERO."
+    expr: {stickbot: deadpan, gus: defeated, lexi: shocked}
+    cam: CAM_CLOSE
+    focus: stickbot
+    emotion: choque
+    sfx: "cartoon/buzina.wav@0.9"
+  - id: b12
+    scene: campeonato
+    line: {who: gus, text: "Seriously?"}
+    caption: "...SERIOUSLY?"
+    expr: {gus: unimpressed}
+    look: {gus: camera}
+    cam: CAM_CLOSE
+    focus: gus
+    emotion: humor
+
+cta: {text: "WHERE SHOULD GUS GO NEXT? COMMENT!", seconds: 1.4}
+
+# medidor de volume no palco (dispositivo de progresso do 3.º acto)
+meter: {scene: campeonato, keys: [[b8, 0], [b9, 0], [b9.end, 92], [b10, 92], [b10+0.15, 1], [b11, 0]]}
+
+story:
+  id: E008
+  title: "Gus can't be quiet ANYWHERE"
+  status: draft
+  hook: {type: stakes_rule, text: "Library rule: total SILENCE.", face_frame0: true, caption_frame0: true, intensity: 0.8}
+  conflict: "O Gus não consegue estar calado em lado nenhum — até ao único sítio onde devia fazer barulho"
+  curiosity:
+    device: meter
+    device_span: [b8, b11]
+    loops:
+      - {q: "Onde é que o Gus vai explodir a seguir?", open: b1, close: b11, main: true}
+      - {q: "Ele aguenta no cinema?", open: b5, close: b7}
+      - {q: "Ganha o campeonato?", open: b8, close: b11}
+  escalation: ["biblioteca", "cinema", "palco com público", "medidor de volume"]
+  twist: {type: ironic_reversal, text: "No único sítio onde devia fazer barulho, não sai nada", at: b10, recontextualizes: true}
+  punchline: {text: "Volume: ZERO.", at: b11}
+  payoff: {valence_flip: true, reaction_intensity: 0.9, sfx: true, camera_accent: true}
+  final: {type: question_cta, cta_start: null}
+  gags: 6
+  hidden_details: 3
+  beats: {b1: hook, b2: escalation, b3: escalation, b4: turn, b5: setup, b6: escalation, b7: escalation,
+          b8: turn, b9: escalation, b10: twist, b11: payoff, b12: reaction, cta: cta}

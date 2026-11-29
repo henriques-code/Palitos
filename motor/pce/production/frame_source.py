@@ -97,24 +97,33 @@ class YamlFrameSource:
     def _build_agenda(self) -> dict:
         """Agenda por personagem. As emoções da biblioteca (Emotion Director) resolvem para a expressão
         do rig e, se o beat não der braços a essa personagem, trazem os seus próprios braços."""
+        from ..library import poses as pose_lib
         ag = {c: [(-99.0, "neutral", None, "stand")] for c in self.spec.cast}
         self._emo_changes = {c: [] for c in self.spec.cast}
+        self._pose_changes = {c: [] for c in self.spec.cast}
         for b in self.spec.beats:
             t0 = self._seg_by_id[b.id]["t0"]
             for c in self.spec.cast:
                 _, e, a, l = ag[c][-1]
-                name = b.expr.get(c)
+                pz = pose_lib.get(b.pose[c]) if c in b.pose and b.pose[c] != "none" else None
+                if c in b.pose:
+                    self._pose_changes[c].append((t0, pz))
+                name = b.expr.get(c) or (pz.expr if pz else None)
                 e2 = self.emo.rig_key(name) if name else e
                 if name and not self.emo.valid(name):
                     raise ValueError(f"beat {b.id}: expressão/emoção desconhecida para {c}: {name}")
                 em = self.emo.get(name) if name else None
-                a2 = b.arms.get(c, em.arms if (em and em.arms and e2 != e) else a)
-                l2 = b.legs.get(c, l)
+                a2 = b.arms.get(c, pz.arms if pz else (em.arms if (em and em.arms and e2 != e) else a))
+                l2 = b.legs.get(c, pz.legs if pz else l)
                 if e2 != e and name:
                     self._emo_changes[c].append((t0, name))
                 if (e2, a2, l2) != (e, a, l):
                     ag[c].append((t0, e2, a2, l2))
         return ag
+
+    def _pose_at(self, c: str, t: float):
+        ch = [x for x in getattr(self, "_pose_changes", {}).get(c, []) if x[0] <= t]
+        return ch[-1][1] if ch else None
 
     def _emotion_at(self, c: str, t: float):
         """(emoção, segundos desde a troca) da última troca de expressão desta personagem."""
@@ -252,14 +261,16 @@ class YamlFrameSource:
                 gz = -9.0 if since < 0.2 else 9.0          # olha para o lado 6 f, volta de repente 4 f
             life = self.life.frame(c, f, em.base if (em and e.startswith("emo_")) else e.split("@ov")[0], gz, speaking)
             bob = -(3 * (1.0 if isinstance(m, str) and m not in ("X", "A") else 0.0))
-            top = self.top - take
+            pz = self._pose_at(c, t)
+            top = self.top - take + (pz.dy if pz else 0.0)
             if beat and c in beat.hop:
                 p = min(1.0, (t - seg["t0"]) / 0.6)
                 top -= 90 * math.sin(math.pi * p)
                 legs = "jump" if 0.1 < p < 0.9 else legs
             sq = (life.squash[0] * esq[0], life.squash[1] * esq[1])
+            ptilt = (pz.tilt + pz.rot) if pz else 0.0
             st = CharState(c, e, arms, legs, float(cfg["x"]) + life.dx, top, self.spec.scale, m, life.blink, bob,
-                           0.0, sq, uid=f"{c}{i}", tilt=life.tilt + lean, gaze=life.gaze)
+                           0.0, sq, uid=f"{c}{i}", tilt=life.tilt + lean + ptilt, gaze=life.gaze)
             states.append(st)
             boxes.append(self.rig.bbox(st))
         boxes += [(w.box[0], w.box[1], w.box[0] + w.box[2], w.box[1] + w.box[3]) for w in self.widgets]

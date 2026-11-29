@@ -44,6 +44,11 @@ Vida obrigatória, Framing Guard (personagens, contadores, temporizadores, objet
 
 ---
 
+## v2.0-R — "Tudo no Remotion" ✅ (29/11/2026)
+Decisão do João: o motor passa para o Remotion. Set 3D, 10 câmaras, 7 luzes, cenários de 7 camadas, ≥ 3 cenários por vídeo, nada igual > 2 s, Viral Director Mode, 100 cenários de Stickville, 158 poses. 1.º episódio: E008. Detalhe em [`versoes/v2.0-R.md`](versoes/v2.0-R.md).
+
+---
+
 ## (plano original da v1.1, mantido para referência)
 
 

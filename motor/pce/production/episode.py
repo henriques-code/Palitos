@@ -47,6 +47,12 @@ class Beat:
     hop: list = field(default_factory=list)   # personagens que dão um salto neste beat
     look: dict = field(default_factory=dict)  # olhar: {"gus": "olive"} ou {"gus": "camera"}
     comic_burst: bool = False                  # permite SFX a menos de 2 s neste beat (doc 06 §8)
+    scene: Optional[str] = None                # v2.0-R: cenário do beat (episódios com vários cenários)
+    cam: Optional[str] = None                  # v2.0-R: câmara da biblioteca (CAM_HERO, CAM_TOP, …)
+    cam_from: Optional[str] = None             # over-the-shoulder: de quem é o ombro
+    emotion: Optional[str] = None              # emoção dominante da cena (Viral Director Mode)
+    fx: list = field(default_factory=list)     # v2.0-R: efeitos visuais do Remotion (shockwave, confetti, …)
+    pose: dict = field(default_factory=dict)   # v2.0-R: biblioteca universal de poses {char: pose_id}
 
 
 @dataclass
@@ -66,12 +72,22 @@ class EpisodeSpec:
     path: str = ""
     widgets: list = field(default_factory=list)    # contadores/temporizadores (production/widgets.py)
     protect: dict = field(default_factory=dict)    # objetos importantes: {"telemovel": [x, y, w, h]}
+    scenes: dict = field(default_factory=dict)     # v2.0-R: {id: {light, cast: {char: {x}}}}
+    meter: Optional[dict] = None                   # v2.0-R: medidor de volume (dispositivo de progresso)
+    format: str = "pce"                            # "pce" (render Python) | "remotion"
 
 
 def load_spec(path: str) -> EpisodeSpec:
     with open(path, encoding="utf-8") as f:
         d = yaml.safe_load(f)
-    cast = d["cast"]
+    scenes = dict(d.get("scenes", {}))
+    if scenes:                                   # v2.0-R: elenco = união dos elencos dos cenários
+        cast = {}
+        for sc in scenes.values():
+            for c, cfg in sc["cast"].items():
+                cast.setdefault(c, dict(cfg))
+    else:
+        cast = d["cast"]
     bad = rules.check_cast(cast)
     if bad:
         raise ValueError("; ".join(v.detail for v in bad))
@@ -82,25 +98,30 @@ def load_spec(path: str) -> EpisodeSpec:
                   expr=dict(b.get("expr", {})), arms={k: tuple(v) for k, v in b.get("arms", {}).items()},
                   legs=dict(b.get("legs", {})), camera=b.get("camera", "full"), focus=b.get("focus"),
                   sfx=b.get("sfx"), sfx_gain=float(b.get("sfx_gain", 0.6)), caption=b.get("caption"),
-                  hop=list(b.get("hop", [])), look=dict(b.get("look", {})), comic_burst=bool(b.get("comic_burst", False)))
+                  hop=list(b.get("hop", [])), look=dict(b.get("look", {})), comic_burst=bool(b.get("comic_burst", False)),
+                  scene=b.get("scene"), cam=b.get("cam"), cam_from=b.get("from"), emotion=b.get("emotion"),
+                  fx=list(b.get("fx", [])), pose=dict(b.get("pose", {})))
+        if scenes and bt.scene not in scenes:
+            raise ValueError(f"beat {bt.id}: cenário {bt.scene!r} não está em scenes:")
         if (bt.text is None) == (bt.pause is None):
             raise ValueError(f"beat {bt.id}: tem de ter 'line' OU 'pause'")
         if bt.who and bt.who not in cast:
             raise ValueError(f"beat {bt.id}: {bt.who} não está no elenco do episódio")
-        if bt.camera not in CAMERAS:
+        if bt.camera not in CAMERAS and not scenes:
             raise ValueError(f"beat {bt.id}: câmara {bt.camera!r} (permitidas: {', '.join(CAMERAS)})")
-        for c in [*bt.expr, *bt.arms, *bt.legs, *bt.hop]:
+        for c in [*bt.expr, *bt.arms, *bt.legs, *bt.hop, *bt.pose]:
             if c not in cast:
                 raise ValueError(f"beat {bt.id}: {c} não está no elenco")
         beats.append(bt)
     cta = d.get("cta") or {}
-    sc = d.get("scene", {})
+    sc = d.get("scene", {"environment": "escola"})
     return EpisodeSpec(id=str(d["id"]), title=str(d.get("title", "")), seed=int(d.get("seed", 1)),
                        environment=sc["environment"], night=float(sc.get("night", 0.0)),
                        scale=float(d.get("scale", 0.95)), cast=cast, beats=beats,
                        cta_text=cta.get("text"), cta_seconds=float(cta.get("seconds", 1.4)),
                        story=d.get("story"), path=os.path.abspath(path),
-                       widgets=list(d.get("widgets", [])), protect=dict(d.get("protect", {})))
+                       widgets=list(d.get("widgets", [])), protect=dict(d.get("protect", {})),
+                       scenes=scenes, meter=d.get("meter"), format=str(d.get("format", "pce")))
 
 
 def build_audio(spec: EpisodeSpec, out_dir: str, voices: Optional[au.Voices] = None) -> dict:

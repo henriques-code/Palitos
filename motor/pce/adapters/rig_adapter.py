@@ -109,6 +109,22 @@ class RigSVG:
             raise ValueError(f"pernas desconhecidas: {st.legs}")
 
     # ------------------------------------------------------------------ desenho
+    def inner(self, st: CharState) -> str:
+        """Desenho da personagem sem a transformação de posição/vida (para exportar para o Remotion)."""
+        rig = self.rig
+        self.validate(st)
+        C = rig.CHARS[st.char]
+        arms = st.arms or tuple(C["idle"])
+        m = st.mouth
+        if C.get("robot") and isinstance(m, str):
+            m = VNUM.get(m, 0.0)
+        b, hands, jy = rig.body(st.char, 0, 322, arms, st.legs)
+        hx, hy = 0, C["hyo"]
+        behind = C["acc"](hx, hy, st.expr, False) if C["acc"] else ""
+        f = rig.face(st.char, self.expr_with_gaze(st.expr, st.gaze), hx, hy, m, st.uid, back=False, blink=st.blink)
+        pr = rig.props(st.char, hands, arms, 322, 0)
+        return f'<g transform="translate(0,{jy})">{behind}{b}{pr}{f}</g>'
+
     def draw(self, st: CharState) -> str:
         rig = self.rig
         self.validate(st)

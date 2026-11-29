@@ -186,6 +186,52 @@ def cmd_produce(a) -> int:
     return 0
 
 
+def cmd_export(a) -> int:
+    """v2.0-R: exporta um episódio YAML para o Remotion (personagens, timeline, câmaras, som)."""
+    from .production.remotion_export import export
+    from .production.episode import load_spec
+    spec = load_spec(a.episode)
+    pub = os.path.abspath(a.public or os.path.join(os.path.dirname(__file__), "..", "..", "remotion", "public", "episodes", spec.id))
+    work = os.path.abspath(a.work or os.path.join("out", spec.id))
+    rep = export(a.episode, pub, work, force_audio=a.force_audio)
+    print(json.dumps(rep, ensure_ascii=False, indent=1))
+    print(f"\n▶ render: cd remotion && npx remotion render Episode out/{spec.id}.mp4 --props='{{\"id\":\"{spec.id}\"}}'")
+    return 0
+
+
+def cmd_score_video(a) -> int:
+    """v2.0-R: mede um MP4 do Remotion (píxeis + lógica) e calcula as notas e os 3 indicadores."""
+    import subprocess
+    import numpy as np
+    from .production.episode import load_spec
+    from .metrics import logical, pixel
+    from .growth.learn import learn_produced
+    from .metrics.indicators import headline
+    spec = load_spec(a.episode)
+    work = os.path.abspath(a.work or os.path.join("out", spec.id))
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", a.mp4, "-vf", "scale=270:480,format=gray", "-f", "rawvideo", "-"],
+                         capture_output=True, check=True).stdout
+    gray = np.frombuffer(raw, np.uint8).reshape(-1, 480, 270).astype(np.float32) / 255.0
+    with open(os.path.join(work, "timeline.json"), encoding="utf-8") as f:
+        tl = json.load(f)
+    lg = logical.analyze_segments(tl["timeline"], tl["DUR"])
+    px_rep, motion = pixel.analyze(gray, spec.fps)
+    with open(os.path.join(work, "metrics.json"), "w", encoding="utf-8") as f:
+        json.dump({"episode": spec.id, "logical": lg.to_json(), "pixel": px_rep.to_json()}, f, ensure_ascii=False, indent=1)
+    with open(os.path.join(work, "motion.json"), "w") as f:
+        json.dump([round(float(x), 5) for x in motion], f)
+    learn = learn_produced(spec, work)
+    still = px_rep.longest_quiet_s
+    rep = {"episode": spec.id, "frames": int(gray.shape[0]), "longest_still_s": round(still, 2),
+           "rule_still_2s": still <= rules.MAX_VISUAL_STILL_S, "pixel": px_rep.to_json(), "learning": learn}
+    with open(os.path.join(work, "score_video.json"), "w", encoding="utf-8") as f:
+        json.dump(rep, f, ensure_ascii=False, indent=1, default=float)
+    print(json.dumps(rep, ensure_ascii=False, indent=1, default=float) if a.verbose else
+          f"maior momento visualmente igual: {still:.2f} s ({'OK' if rep['rule_still_2s'] else 'FALHA'} regra ≤ 2 s)")
+    print("\n▶ " + spec.id + ": " + headline(learn["indicators"]))
+    return 0
+
+
 def cmd_platform(a) -> int:
     from .growth.correlation import add_reading
     rec = add_reading(a.id, a.platform, a.date, a.source, views=a.views, unique_viewers=a.unique_viewers,
@@ -236,6 +282,13 @@ def main(argv=None) -> int:
     pr.add_argument("episode"); pr.add_argument("--out"); pr.add_argument("--workers", type=int)
     pr.add_argument("--force-audio", action="store_true")
     pr.add_argument("--ignore-veto", action="store_true", help="só para testes técnicos")
+    ex = sub.add_parser("export", help="v2.0-R: exporta um episódio YAML para o Remotion")
+    ex.add_argument("episode"); ex.add_argument("--public"); ex.add_argument("--work")
+    ex.add_argument("--force-audio", action="store_true")
+    ex.set_defaults(fn=cmd_export)
+    sv = sub.add_parser("score-video", help="v2.0-R: notas e métricas de um MP4 renderizado no Remotion")
+    sv.add_argument("episode"); sv.add_argument("mp4"); sv.add_argument("--work"); sv.add_argument("--verbose", action="store_true")
+    sv.set_defaults(fn=cmd_score_video)
     pr.add_argument("--no-sound-director", action="store_true", help="usa só os SFX do guião (mistura antiga)")
     pr.add_argument("--no-retention", action="store_true", help="desliga o Retention Director (comparações A/B)")
     pr.add_argument("--verbose", action="store_true", help="mostra o relatório interno completo")

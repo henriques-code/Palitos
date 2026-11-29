@@ -1,0 +1,2401 @@
+[
+ {
+  "id": "biblioteca",
+  "nome": "Biblioteca Municipal",
+  "bairro": "Centro",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "stickbot",
+  "estado": "construído (Remotion)",
+  "camadas": {
+   "L1_fundo": "janela em arco, SILENCE, relógio",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "estantes, mesa de leitura, globo",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "carrinho de livros, planta",
+   "L7_atmosfera": "raio de sol + pó, candeeiros a balançar"
+  },
+  "movimento_ambiente": [
+   "raio de sol + pó",
+   "candeeiros a balançar"
+  ],
+  "recorrente": "letreiro SILENCE",
+  "ganchos": "regras de silêncio, segredos em livros"
+ },
+ {
+  "id": "praca_central",
+  "nome": "Praça de Stickville",
+  "bairro": "Centro",
+  "tipo": "exterior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "todos",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "câmara municipal, relógio da torre",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "fonte, bancos, quiosque",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "pombos, candeeiro",
+   "L7_atmosfera": "água da fonte, pombos a voar, nuvens"
+  },
+  "movimento_ambiente": [
+   "água da fonte",
+   "pombos a voar",
+   "nuvens"
+  ],
+  "recorrente": "estátua do fundador (palito de fósforo)",
+  "ganchos": "encontros, discursos, desafios públicos"
+ },
+ {
+  "id": "camara_municipal",
+  "nome": "Câmara Municipal (gabinete do presidente)",
+  "bairro": "Centro",
+  "tipo": "interior",
+  "luz": "LIGHT_TENSION",
+  "donos": "grandpa",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "bandeiras, retrato do presidente",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "secretária enorme, cofre",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "candeeiro de pé, globo",
+   "L7_atmosfera": "ventoinha do teto, papéis a voar"
+  },
+  "movimento_ambiente": [
+   "ventoinha do teto",
+   "papéis a voar"
+  ],
+  "recorrente": "carimbo gigante",
+  "ganchos": "leis absurdas, burocracia"
+ },
+ {
+  "id": "correios",
+  "nome": "Correios",
+  "bairro": "Centro",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "grandpa",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "cacifos numerados",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "balcão, fila",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "caixas de encomendas",
+   "L7_atmosfera": "senha a mudar, tapete rolante"
+  },
+  "movimento_ambiente": [
+   "senha a mudar",
+   "tapete rolante"
+  ],
+  "recorrente": "encomenda que nunca chega",
+  "ganchos": "esperas eternas, encomendas trocadas"
+ },
+ {
+  "id": "banco",
+  "nome": "Banco de Stickville",
+  "bairro": "Centro",
+  "tipo": "interior",
+  "luz": "LIGHT_TENSION",
+  "donos": "lexi",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "cofre redondo, relógio",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "balcões com vidro",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "cordão de fila, planta",
+   "L7_atmosfera": "luz fria a piscar, câmaras de segurança a rodar"
+  },
+  "movimento_ambiente": [
+   "luz fria a piscar",
+   "câmaras de segurança a rodar"
+  ],
+  "recorrente": "multibanco que come cartões",
+  "ganchos": "assaltos falhados, PINs esquecidos"
+ },
+ {
+  "id": "esquadra",
+  "nome": "Esquadra da Polícia",
+  "bairro": "Centro",
+  "tipo": "interior",
+  "luz": "LIGHT_TENSION",
+  "donos": "stickbot",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "quadro de suspeitos com fio vermelho",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "secretárias, cela",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "máquina de café, donuts",
+   "L7_atmosfera": "luz fluorescente a falhar"
+  },
+  "movimento_ambiente": [
+   "luz fluorescente a falhar"
+  ],
+  "recorrente": "quadro com fotos dos amigos",
+  "ganchos": "interrogatórios cómicos, mal-entendidos"
+ },
+ {
+  "id": "tribunal",
+  "nome": "Tribunal",
+  "bairro": "Centro",
+  "tipo": "interior",
+  "luz": "LIGHT_TENSION",
+  "donos": "grandpa",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "brasão, cadeira do juiz",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "bancos do júri, banco das testemunhas",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "martelo, balaustrada",
+   "L7_atmosfera": "pó no raio de luz, martelo a bater"
+  },
+  "movimento_ambiente": [
+   "pó no raio de luz",
+   "martelo a bater"
+  ],
+  "recorrente": "martelo dourado",
+  "ganchos": "julgamentos absurdos (o Gus é o réu)"
+ },
+ {
+  "id": "museu",
+  "nome": "Museu de Stickville",
+  "bairro": "Centro",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "olive",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "esqueleto de dinossauro palito",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "vitrines, quadros",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "cordão de segurança, segurança a dormir",
+   "L7_atmosfera": "alarme laser, holofotes"
+  },
+  "movimento_ambiente": [
+   "alarme laser",
+   "holofotes"
+  ],
+  "recorrente": "quadro com bigode desenhado",
+  "ganchos": "coisas partidas, alarmes"
+ },
+ {
+  "id": "biblioteca_arquivo",
+  "nome": "Arquivo secreto da biblioteca",
+  "bairro": "Centro",
+  "tipo": "interior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "stickbot",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "estantes até ao infinito",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "escada rolante de estantes",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "lanterna, livro antigo",
+   "L7_atmosfera": "pó denso, lanterna a varrer"
+  },
+  "movimento_ambiente": [
+   "pó denso",
+   "lanterna a varrer"
+  ],
+  "recorrente": "livro proibido",
+  "ganchos": "mistérios, sustos"
+ },
+ {
+  "id": "estatua_fundador",
+  "nome": "Monumento do Fundador",
+  "bairro": "Centro",
+  "tipo": "exterior",
+  "luz": "LIGHT_SUNSET",
+  "donos": "matchy",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "estátua gigante de um fósforo",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "relva, placa",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "flores",
+   "L7_atmosfera": "pássaros, folhas a cair"
+  },
+  "movimento_ambiente": [
+   "pássaros",
+   "folhas a cair"
+  ],
+  "recorrente": "a estátua muda de pose em cada episódio",
+  "ganchos": "orgulho cívico, vandalismo acidental"
+ },
+ {
+  "id": "sala_exame",
+  "nome": "Sala de exame",
+  "bairro": "Escola",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "gus, olive",
+  "estado": "construído (PCE Python, por portar)",
+  "camadas": {
+   "L1_fundo": "quadro FINAL EXAM, temporizador",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "filas de carteiras",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "carteira com teste F, mochila",
+   "L7_atmosfera": "luzes fluorescentes, papéis"
+  },
+  "movimento_ambiente": [
+   "luzes fluorescentes",
+   "papéis"
+  ],
+  "recorrente": "teste com F vermelho",
+  "ganchos": "silêncio, batota, pressão"
+ },
+ {
+  "id": "sala_aula",
+  "nome": "Sala de aula",
+  "bairro": "Escola",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "olive",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "quadro, mapa-mundo",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "carteiras, secretária do professor",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "maçã, globo",
+   "L7_atmosfera": "giz no ar, ventoinha"
+  },
+  "movimento_ambiente": [
+   "giz no ar",
+   "ventoinha"
+  ],
+  "recorrente": "mapa com Stickville a vermelho",
+  "ganchos": "apresentações, perguntas impossíveis"
+ },
+ {
+  "id": "cantina",
+  "nome": "Cantina",
+  "bairro": "Escola",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "gus",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "menu do dia, janela da cozinha",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "mesas compridas, tabuleiros",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "bandeja, pudim a tremer",
+   "L7_atmosfera": "vapor dos tachos, pudim a tremer"
+  },
+  "movimento_ambiente": [
+   "vapor dos tachos",
+   "pudim a tremer"
+  ],
+  "recorrente": "pudim verde misterioso",
+  "ganchos": "comida estranha, batalhas de comida"
+ },
+ {
+  "id": "corredor_cacifos",
+  "nome": "Corredor dos cacifos",
+  "bairro": "Escola",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "lagzilla",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "cacifos em fuga, troféus",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "bebedouro, quadro de avisos",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "cacifo aberto com tralha",
+   "L7_atmosfera": "papéis a voar, porta a bater"
+  },
+  "movimento_ambiente": [
+   "papéis a voar",
+   "porta a bater"
+  ],
+  "recorrente": "cacifo 404 (nunca abre)",
+  "ganchos": "segredos, recados, correria"
+ },
+ {
+  "id": "ginasio",
+  "nome": "Ginásio",
+  "bairro": "Escola",
+  "tipo": "interior",
+  "luz": "LIGHT_SPOTLIGHT",
+  "donos": "matchy",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "bancadas, cesto de basquete",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "corda, cavalo de saltos",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "bolas no chão",
+   "L7_atmosfera": "bola a saltar, luz de holofote"
+  },
+  "movimento_ambiente": [
+   "bola a saltar",
+   "luz de holofote"
+  ],
+  "recorrente": "corda que ninguém sobe",
+  "ganchos": "desporto, humilhação épica"
+ },
+ {
+  "id": "laboratorio",
+  "nome": "Laboratório de ciências",
+  "bairro": "Escola",
+  "tipo": "interior",
+  "luz": "LIGHT_TENSION",
+  "donos": "stickbot",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "tabela periódica, quadro",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "bancadas, frascos",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "erlenmeyer a borbulhar",
+   "L7_atmosfera": "bolhas, fumo colorido"
+  },
+  "movimento_ambiente": [
+   "bolhas",
+   "fumo colorido"
+  ],
+  "recorrente": "frasco que explode sempre",
+  "ganchos": "experiências falhadas, explosões"
+ },
+ {
+  "id": "sala_professores",
+  "nome": "Sala dos professores",
+  "bairro": "Escola",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "grandpa",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "máquina de café, cartaz SILENCE",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "sofá, mesa",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "pilha de testes",
+   "L7_atmosfera": "vapor do café"
+  },
+  "movimento_ambiente": [
+   "vapor do café"
+  ],
+  "recorrente": "caneca 'Melhor Professor'",
+  "ganchos": "o que os professores dizem dos alunos"
+ },
+ {
+  "id": "recreio",
+  "nome": "Recreio",
+  "bairro": "Escola",
+  "tipo": "exterior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "todos",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "muro com graffiti, árvore",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "escorrega, baloiços",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "mochilas no chão",
+   "L7_atmosfera": "folhas, baloiço a mexer"
+  },
+  "movimento_ambiente": [
+   "folhas",
+   "baloiço a mexer"
+  ],
+  "recorrente": "árvore com nomes gravados",
+  "ganchos": "desafios, apostas"
+ },
+ {
+  "id": "autocarro_escolar",
+  "nome": "Autocarro escolar",
+  "bairro": "Escola",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "gus, lagzilla",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "janelas com paisagem a passar",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "bancos em fila",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "mochila, sanduíche",
+   "L7_atmosfera": "paisagem a deslizar, solavancos"
+  },
+  "movimento_ambiente": [
+   "paisagem a deslizar",
+   "solavancos"
+  ],
+  "recorrente": "banco de trás (lugar do Gus)",
+  "ganchos": "viagens, enjoos, segredos"
+ },
+ {
+  "id": "gabinete_diretor",
+  "nome": "Gabinete do diretor",
+  "bairro": "Escola",
+  "tipo": "interior",
+  "luz": "LIGHT_TENSION",
+  "donos": "grandpa",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "diplomas, relógio",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "secretária, cadeira giratória",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "cadeira do castigo",
+   "L7_atmosfera": "ventoinha, relógio"
+  },
+  "movimento_ambiente": [
+   "ventoinha",
+   "relógio"
+  ],
+  "recorrente": "cadeira do castigo",
+  "ganchos": "castigos, desculpas criativas"
+ },
+ {
+  "id": "casa_matchy_sala",
+  "nome": "Casa do Matchy — sala",
+  "bairro": "Bairro",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "matchy",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "parede com 12 extintores",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "sofá ignífugo, TV",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "extintor, comando",
+   "L7_atmosfera": "fumo leve, faísca"
+  },
+  "movimento_ambiente": [
+   "fumo leve",
+   "faísca"
+  ],
+  "recorrente": "extintores por todo o lado",
+  "ganchos": "o Matchy irrita-se e tudo arde"
+ },
+ {
+  "id": "casa_matchy_cozinha",
+  "nome": "Casa do Matchy — cozinha",
+  "bairro": "Bairro",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "matchy",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "detetor de fumo, azulejos",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "fogão, frigorífico",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "panela, extintor",
+   "L7_atmosfera": "fumo, detetor a piscar"
+  },
+  "movimento_ambiente": [
+   "fumo",
+   "detetor a piscar"
+  ],
+  "recorrente": "detetor de fumo que apita sempre",
+  "ganchos": "cozinhar sem pegar fogo"
+ },
+ {
+  "id": "casa_olive",
+  "nome": "Casa da Olive — sala",
+  "bairro": "Bairro",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "olive",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "estante organizada, quadro minimalista",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "sofá verde, plantas",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "chávena de chá, livro",
+   "L7_atmosfera": "vapor do chá, gato a passar"
+  },
+  "movimento_ambiente": [
+   "vapor do chá",
+   "gato a passar"
+  ],
+  "recorrente": "planta chamada 'Carlos'",
+  "ganchos": "a única pessoa sensata"
+ },
+ {
+  "id": "casa_avo",
+  "nome": "Casa do Avô — sala",
+  "bairro": "Bairro",
+  "tipo": "interior",
+  "luz": "LIGHT_SUNSET",
+  "donos": "grandpa",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "papel de parede às flores, retratos",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "cadeirão, TV antiga com antena",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "bengala, rádio",
+   "L7_atmosfera": "pó, cuco do relógio"
+  },
+  "movimento_ambiente": [
+   "pó",
+   "cuco do relógio"
+  ],
+  "recorrente": "TV com antena que ele ajusta sempre",
+  "ganchos": "conselhos antigos, tecnologia"
+ },
+ {
+  "id": "casa_gus_wc",
+  "nome": "Casa do Gus — casa de banho",
+  "bairro": "Bairro",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "gus",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "azulejos, ambientador",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "sanita, banheira",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "ambientador, revista",
+   "L7_atmosfera": "nuvem verde, ambientador a disparar"
+  },
+  "movimento_ambiente": [
+   "nuvem verde",
+   "ambientador a disparar"
+  ],
+  "recorrente": "ambientador gasto",
+  "ganchos": "o pior sítio para estar trancado"
+ },
+ {
+  "id": "casa_gus_quarto",
+  "nome": "Casa do Gus — quarto",
+  "bairro": "Bairro",
+  "tipo": "interior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "gus",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "janela com lua, posters",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "cama, almofada de pum",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "meias, feijão",
+   "L7_atmosfera": "lua, cortinado a mexer"
+  },
+  "movimento_ambiente": [
+   "lua",
+   "cortinado a mexer"
+  ],
+  "recorrente": "almofada de pum",
+  "ganchos": "noites barulhentas"
+ },
+ {
+  "id": "quarto_lagzilla",
+  "nome": "Quarto gamer do Lagzilla",
+  "bairro": "Bairro",
+  "tipo": "interior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "lagzilla",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "3 monitores RGB, posters de jogos",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "cadeira gamer, secretária",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "latas de energético, comando",
+   "L7_atmosfera": "luzes RGB a ciclar, ventoinhas"
+  },
+  "movimento_ambiente": [
+   "luzes RGB a ciclar",
+   "ventoinhas"
+  ],
+  "recorrente": "barra de 'LAG 999 ms'",
+  "ganchos": "rage quit, vida real como jogo"
+ },
+ {
+  "id": "estudio_lexi",
+  "nome": "Estúdio da Lexi",
+  "bairro": "Bairro",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "lexi",
+  "estado": "construído (PCE Python, por portar)",
+  "camadas": {
+   "L1_fundo": "monitor de likes, cartaz #CONTENT",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "porta, móvel, prateleira com troféus",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "anel de luz, tripé",
+   "L7_atmosfera": "anel de luz, contador a subir"
+  },
+  "movimento_ambiente": [
+   "anel de luz",
+   "contador a subir"
+  ],
+  "recorrente": "contador de likes",
+  "ganchos": "tudo vira conteúdo"
+ },
+ {
+  "id": "lab_stickbot",
+  "nome": "Laboratório do StickBot (garagem)",
+  "bairro": "Bairro",
+  "tipo": "interior",
+  "luz": "LIGHT_TENSION",
+  "donos": "stickbot",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "quadro com equações, ecrãs",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "bancada, braço robótico",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "ferramentas, cabos",
+   "L7_atmosfera": "faíscas, LEDs a piscar"
+  },
+  "movimento_ambiente": [
+   "faíscas",
+   "LEDs a piscar"
+  ],
+  "recorrente": "carregador do StickBot",
+  "ganchos": "invenções que levam tudo à letra"
+ },
+ {
+  "id": "jardim_vizinhos",
+  "nome": "Jardins dos vizinhos",
+  "bairro": "Bairro",
+  "tipo": "exterior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "todos",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "casas, sebe",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "relva, mangueira, grelhador",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "anão de jardim",
+   "L7_atmosfera": "aspersor, borboletas"
+  },
+  "movimento_ambiente": [
+   "aspersor",
+   "borboletas"
+  ],
+  "recorrente": "anão de jardim que muda de sítio",
+  "ganchos": "rivalidades de vizinhos"
+ },
+ {
+  "id": "rua_bairro",
+  "nome": "Rua do bairro",
+  "bairro": "Bairro",
+  "tipo": "exterior",
+  "luz": "LIGHT_SUNSET",
+  "donos": "todos",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "casas coloridas, postes",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "carros estacionados, caixa do correio",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "caixote do lixo",
+   "L7_atmosfera": "folhas, gato, candeeiros a acender"
+  },
+  "movimento_ambiente": [
+   "folhas",
+   "gato",
+   "candeeiros a acender"
+  ],
+  "recorrente": "gato laranja que observa tudo",
+  "ganchos": "perseguições, entregas"
+ },
+ {
+  "id": "garagem_avo",
+  "nome": "Garagem do Avô",
+  "bairro": "Bairro",
+  "tipo": "interior",
+  "luz": "LIGHT_TENSION",
+  "donos": "grandpa",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "ferramentas na parede",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "carro antigo tapado",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "caixas, bicicleta",
+   "L7_atmosfera": "pó, lâmpada a balançar"
+  },
+  "movimento_ambiente": [
+   "pó",
+   "lâmpada a balançar"
+  ],
+  "recorrente": "carro antigo que nunca pega",
+  "ganchos": "relíquias, invenções do avô"
+ },
+ {
+  "id": "cinema",
+  "nome": "Cinema Stickplex",
+  "bairro": "Avenida",
+  "tipo": "interior",
+  "luz": "LIGHT_CINEMA",
+  "donos": "todos",
+  "estado": "construído (Remotion)",
+  "camadas": {
+   "L1_fundo": "parede escura, projetor, EXIT",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "filas de cadeiras com público",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "pipocas, bebida",
+   "L7_atmosfera": "feixe do projetor, luz do filme"
+  },
+  "movimento_ambiente": [
+   "feixe do projetor",
+   "luz do filme"
+  ],
+  "recorrente": "lugar 13 (sempre partido)",
+  "ganchos": "silêncio, spoilers, sustos"
+ },
+ {
+  "id": "supermercado",
+  "nome": "Supermercado",
+  "bairro": "Avenida",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "matchy",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "prateleiras em fuga, placas de corredor",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "caixa self-checkout, carrinhos",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "pirâmide de latas",
+   "L7_atmosfera": "luz fluorescente, carrinho a rolar"
+  },
+  "movimento_ambiente": [
+   "luz fluorescente",
+   "carrinho a rolar"
+  ],
+  "recorrente": "self-checkout rebelde",
+  "ganchos": "filas, máquinas, promoções"
+ },
+ {
+  "id": "cafe",
+  "nome": "Café da esquina",
+  "bairro": "Avenida",
+  "tipo": "interior",
+  "luz": "LIGHT_SUNSET",
+  "donos": "olive",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "menu de giz, máquina de café",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "balcão, mesas",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "chávena, croissant",
+   "L7_atmosfera": "vapor, ventoinha"
+  },
+  "movimento_ambiente": [
+   "vapor",
+   "ventoinha"
+  ],
+  "recorrente": "barista que erra sempre o nome",
+  "ganchos": "encontros, conversas"
+ },
+ {
+  "id": "restaurante_chique",
+  "nome": "Restaurante chique",
+  "bairro": "Avenida",
+  "tipo": "interior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "lexi",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "candelabro, janelas altas",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "mesas com toalha, piano",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "garrafa de vinho, vela",
+   "L7_atmosfera": "velas a tremeluzir, piano"
+  },
+  "movimento_ambiente": [
+   "velas a tremeluzir",
+   "piano"
+  ],
+  "recorrente": "empregado de mesa snob",
+  "ganchos": "encontros desastrosos, contas"
+ },
+ {
+  "id": "pizzaria",
+  "nome": "Pizzaria",
+  "bairro": "Avenida",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "lagzilla",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "forno a lenha, menu",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "balcão, mesas",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "caixa de pizza, ananás",
+   "L7_atmosfera": "chamas do forno, queijo a esticar"
+  },
+  "movimento_ambiente": [
+   "chamas do forno",
+   "queijo a esticar"
+  ],
+  "recorrente": "ananás proibido",
+  "ganchos": "debates de pizza (episódio do ananás)"
+ },
+ {
+  "id": "loja_telemoveis",
+  "nome": "Loja de telemóveis",
+  "bairro": "Avenida",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "lexi",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "parede de ecrãs",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "balcão, expositores",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "telemóvel de demonstração",
+   "L7_atmosfera": "ecrãs a ciclar"
+  },
+  "movimento_ambiente": [
+   "ecrãs a ciclar"
+  ],
+  "recorrente": "o mesmo modelo 'novo' todos os anos",
+  "ganchos": "tecnologia, upgrades"
+ },
+ {
+  "id": "ginasio_fitness",
+  "nome": "Ginásio fitness",
+  "bairro": "Avenida",
+  "tipo": "interior",
+  "luz": "LIGHT_SPOTLIGHT",
+  "donos": "matchy",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "espelhos, logo",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "passadeiras, pesos",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "garrafa de água, toalha",
+   "L7_atmosfera": "passadeira a correr, suor"
+  },
+  "movimento_ambiente": [
+   "passadeira a correr",
+   "suor"
+  ],
+  "recorrente": "máquina avariada",
+  "ganchos": "resoluções de ano novo"
+ },
+ {
+  "id": "barbearia",
+  "nome": "Barbearia",
+  "bairro": "Avenida",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "grandpa",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "espelhos, poste listrado",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "cadeiras de barbeiro",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "tesoura, pente",
+   "L7_atmosfera": "poste a rodar, cabelo a cair"
+  },
+  "movimento_ambiente": [
+   "poste a rodar",
+   "cabelo a cair"
+  ],
+  "recorrente": "cadeira que sobe sozinha",
+  "ganchos": "cortes desastrosos"
+ },
+ {
+  "id": "centro_comercial",
+  "nome": "Centro comercial",
+  "bairro": "Avenida",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "lexi",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "escadas rolantes, montras",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "fonte, bancos",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "sacos de compras",
+   "L7_atmosfera": "escadas rolantes, fonte"
+  },
+  "movimento_ambiente": [
+   "escadas rolantes",
+   "fonte"
+  ],
+  "recorrente": "estátua de palito com selfie",
+  "ganchos": "perder-se, saldos"
+ },
+ {
+  "id": "loja_jogos",
+  "nome": "Loja de jogos",
+  "bairro": "Avenida",
+  "tipo": "interior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "lagzilla",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "prateleiras de jogos, néon",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "consolas de demonstração",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "fila de pré-venda",
+   "L7_atmosfera": "néon a piscar, ecrãs"
+  },
+  "movimento_ambiente": [
+   "néon a piscar",
+   "ecrãs"
+  ],
+  "recorrente": "edição de colecionador esgotada",
+  "ganchos": "lançamentos, filas"
+ },
+ {
+  "id": "lavandaria",
+  "nome": "Lavandaria",
+  "bairro": "Avenida",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "olive",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "máquinas em fila",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "cadeiras, mesa de dobrar",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "cesto de roupa",
+   "L7_atmosfera": "tambores a girar, espuma"
+  },
+  "movimento_ambiente": [
+   "tambores a girar",
+   "espuma"
+  ],
+  "recorrente": "meia solitária",
+  "ganchos": "esperas, roupa trocada"
+ },
+ {
+  "id": "farmacia",
+  "nome": "Farmácia",
+  "bairro": "Avenida",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "gus",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "cruz verde, prateleiras",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "balcão, senha",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "cartaz anti-gases",
+   "L7_atmosfera": "cruz a piscar"
+  },
+  "movimento_ambiente": [
+   "cruz a piscar"
+  ],
+  "recorrente": "cartaz anti-gases (sempre o Gus)",
+  "ganchos": "vergonhas, sintomas"
+ },
+ {
+  "id": "campeonato",
+  "nome": "Arena Stickville — palco",
+  "bairro": "Arena",
+  "tipo": "interior",
+  "luz": "LIGHT_SPOTLIGHT",
+  "donos": "lexi",
+  "estado": "construído (Remotion)",
+  "camadas": {
+   "L1_fundo": "faixa do campeonato, medidor",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "colunas de som, mesa do júri",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "público com telemóveis",
+   "L7_atmosfera": "focos a varrer, fumo"
+  },
+  "movimento_ambiente": [
+   "focos a varrer",
+   "fumo"
+  ],
+  "recorrente": "medidor de volume",
+  "ganchos": "competições absurdas"
+ },
+ {
+  "id": "estadio",
+  "nome": "Estádio de Stickville",
+  "bairro": "Arena",
+  "tipo": "exterior",
+  "luz": "LIGHT_SPOTLIGHT",
+  "donos": "matchy",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "bancadas cheias, ecrã gigante",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "campo, balizas",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "bola, garrafa",
+   "L7_atmosfera": "bandeiras, ola do público"
+  },
+  "movimento_ambiente": [
+   "bandeiras",
+   "ola do público"
+  ],
+  "recorrente": "mascote do estádio",
+  "ganchos": "golos falhados, kiss cam"
+ },
+ {
+  "id": "bowling",
+  "nome": "Bowling",
+  "bairro": "Arena",
+  "tipo": "interior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "lagzilla",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "pistas em fuga, néon",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "bancos, sapatos",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "bola, pinos",
+   "L7_atmosfera": "bola a rolar, pinos a cair"
+  },
+  "movimento_ambiente": [
+   "bola a rolar",
+   "pinos a cair"
+  ],
+  "recorrente": "pino que nunca cai",
+  "ganchos": "rivalidades"
+ },
+ {
+  "id": "karaoke",
+  "nome": "Bar de karaoke",
+  "bairro": "Arena",
+  "tipo": "interior",
+  "luz": "LIGHT_SPOTLIGHT",
+  "donos": "lexi",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "ecrã de letras, palco pequeno",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "mesas, microfone",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "copos",
+   "L7_atmosfera": "bola de espelhos, letras a passar"
+  },
+  "movimento_ambiente": [
+   "bola de espelhos",
+   "letras a passar"
+  ],
+  "recorrente": "microfone com feedback",
+  "ganchos": "atuações horríveis"
+ },
+ {
+  "id": "parque_diversoes",
+  "nome": "Parque de diversões",
+  "bairro": "Arena",
+  "tipo": "exterior",
+  "luz": "LIGHT_SUNSET",
+  "donos": "todos",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "roda gigante, montanha-russa",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "carrossel, barraca de tiro",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "algodão doce",
+   "L7_atmosfera": "roda a girar, luzes"
+  },
+  "movimento_ambiente": [
+   "roda a girar",
+   "luzes"
+  ],
+  "recorrente": "peluche impossível de ganhar",
+  "ganchos": "medos, enjoos"
+ },
+ {
+  "id": "casa_assombrada",
+  "nome": "Casa assombrada do parque",
+  "bairro": "Arena",
+  "tipo": "interior",
+  "luz": "LIGHT_HORROR",
+  "donos": "gus",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "corredor de espelhos",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "esqueletos, teias",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "abóbora, vela",
+   "L7_atmosfera": "névoa, morcegos, luz a falhar"
+  },
+  "movimento_ambiente": [
+   "névoa",
+   "morcegos",
+   "luz a falhar"
+  ],
+  "recorrente": "fantasma de cartão",
+  "ganchos": "sustos (bufas de susto)"
+ },
+ {
+  "id": "piscina",
+  "nome": "Piscina municipal",
+  "bairro": "Arena",
+  "tipo": "exterior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "matchy",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "prancha, bancadas",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "piscina, boias",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "toalha, chinelos",
+   "L7_atmosfera": "reflexos da água, ondas"
+  },
+  "movimento_ambiente": [
+   "reflexos da água",
+   "ondas"
+  ],
+  "recorrente": "o Matchy não se pode molhar",
+  "ganchos": "medo da água, mergulhos"
+ },
+ {
+  "id": "cinema_drive_in",
+  "nome": "Cinema drive-in",
+  "bairro": "Arena",
+  "tipo": "exterior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "lexi",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "ecrã gigante, estrelas",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "carros",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "pipocas no tablier",
+   "L7_atmosfera": "feixe, estrelas"
+  },
+  "movimento_ambiente": [
+   "feixe",
+   "estrelas"
+  ],
+  "recorrente": "carro do avô",
+  "ganchos": "encontros"
+ },
+ {
+  "id": "salao_jogos",
+  "nome": "Salão de jogos arcade",
+  "bairro": "Arena",
+  "tipo": "interior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "lagzilla",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "máquinas arcade em fila, néon",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "mesa de air hockey",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "fichas, máquina de garras",
+   "L7_atmosfera": "ecrãs a piscar, garra"
+  },
+  "movimento_ambiente": [
+   "ecrãs a piscar",
+   "garra"
+  ],
+  "recorrente": "máquina de garras viciada",
+  "ganchos": "recordes, batota"
+ },
+ {
+  "id": "mini_golfe",
+  "nome": "Mini-golfe",
+  "bairro": "Arena",
+  "tipo": "exterior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "grandpa",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "moinho, castelo",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "buracos, obstáculos",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "taco, bola",
+   "L7_atmosfera": "moinho a rodar"
+  },
+  "movimento_ambiente": [
+   "moinho a rodar"
+  ],
+  "recorrente": "buraco 18 impossível",
+  "ganchos": "paciência zero"
+ },
+ {
+  "id": "estudio_tv",
+  "nome": "Estúdio de TV — Studio A",
+  "bairro": "Tech Park",
+  "tipo": "interior",
+  "luz": "LIGHT_SPOTLIGHT",
+  "donos": "lexi, stickbot",
+  "estado": "construído (PCE Python, por portar)",
+  "camadas": {
+   "L1_fundo": "ON AIR, STUDIO A, ecrã de emissão",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "mesa de produção, monitores",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "câmara REC, microfone de vara",
+   "L7_atmosfera": "focos, cones de luz, cabos"
+  },
+  "movimento_ambiente": [
+   "focos",
+   "cones de luz",
+   "cabos"
+  ],
+  "recorrente": "luz ON AIR",
+  "ganchos": "diretos que correm mal"
+ },
+ {
+  "id": "escritorio_startup",
+  "nome": "Escritório da startup",
+  "bairro": "Tech Park",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "lexi",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "janelas de vidro, logo",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "secretárias, puff, mesa de pingue-pongue",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "portátil, café",
+   "L7_atmosfera": "ecrãs, cadeira a rodar"
+  },
+  "movimento_ambiente": [
+   "ecrãs",
+   "cadeira a rodar"
+  ],
+  "recorrente": "post-it 'DISRUPT'",
+  "ganchos": "reuniões inúteis"
+ },
+ {
+  "id": "data_center",
+  "nome": "Centro de dados",
+  "bairro": "Tech Park",
+  "tipo": "interior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "stickbot",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "corredores de servidores",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "racks com LEDs",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "cabos, ventoinha",
+   "L7_atmosfera": "LEDs a piscar, ar frio"
+  },
+  "movimento_ambiente": [
+   "LEDs a piscar",
+   "ar frio"
+  ],
+  "recorrente": "servidor 'NÃO DESLIGAR'",
+  "ganchos": "a internet cai"
+ },
+ {
+  "id": "sala_reunioes",
+  "nome": "Sala de reuniões",
+  "bairro": "Tech Park",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "lexi",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "ecrã de apresentação",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "mesa comprida, cadeiras",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "copos de água, comando",
+   "L7_atmosfera": "slides a passar"
+  },
+  "movimento_ambiente": [
+   "slides a passar"
+  ],
+  "recorrente": "gráfico sempre a subir",
+  "ganchos": "apresentações desastrosas"
+ },
+ {
+  "id": "estudio_podcast",
+  "nome": "Estúdio de podcast",
+  "bairro": "Tech Park",
+  "tipo": "interior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "lexi, lagzilla",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "espuma acústica, néon ON AIR",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "mesa, microfones",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "auscultadores",
+   "L7_atmosfera": "néon, ondas sonoras"
+  },
+  "movimento_ambiente": [
+   "néon",
+   "ondas sonoras"
+  ],
+  "recorrente": "podcast com 3 ouvintes",
+  "ganchos": "opiniões quentes"
+ },
+ {
+  "id": "loja_robotica",
+  "nome": "Loja de robótica",
+  "bairro": "Tech Park",
+  "tipo": "interior",
+  "luz": "LIGHT_TENSION",
+  "donos": "stickbot",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "robôs em vitrines",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "balcão, peças",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "braço robótico",
+   "L7_atmosfera": "LEDs, robôs a acenar"
+  },
+  "movimento_ambiente": [
+   "LEDs",
+   "robôs a acenar"
+  ],
+  "recorrente": "o 'primo' do StickBot",
+  "ganchos": "família robô"
+ },
+ {
+  "id": "centro_esports",
+  "nome": "Arena de eSports",
+  "bairro": "Tech Park",
+  "tipo": "interior",
+  "luz": "LIGHT_SPOTLIGHT",
+  "donos": "lagzilla",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "ecrã gigante, placard",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "postos de jogo em palco",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "público, troféu",
+   "L7_atmosfera": "luzes RGB, confettis"
+  },
+  "movimento_ambiente": [
+   "luzes RGB",
+   "confettis"
+  ],
+  "recorrente": "troféu do Lagzilla (2.º lugar)",
+  "ganchos": "finais, lag no momento decisivo"
+ },
+ {
+  "id": "fabrica_robos",
+  "nome": "Fábrica de robôs",
+  "bairro": "Tech Park",
+  "tipo": "interior",
+  "luz": "LIGHT_TENSION",
+  "donos": "stickbot",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "linha de montagem em fuga",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "braços industriais",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "caixas, peças",
+   "L7_atmosfera": "tapete rolante, faíscas"
+  },
+  "movimento_ambiente": [
+   "tapete rolante",
+   "faíscas"
+  ],
+  "recorrente": "StickBot defeituoso n.º 2",
+  "ganchos": "clones, avarias"
+ },
+ {
+  "id": "cowork",
+  "nome": "Espaço cowork",
+  "bairro": "Tech Park",
+  "tipo": "interior",
+  "luz": "LIGHT_SUNSET",
+  "donos": "olive",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "parede de tijolo, plantas",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "mesas partilhadas",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "portátil, chávena",
+   "L7_atmosfera": "luz pela janela, vapor"
+  },
+  "movimento_ambiente": [
+   "luz pela janela",
+   "vapor"
+  ],
+  "recorrente": "planta sempre a morrer",
+  "ganchos": "vizinhos de mesa irritantes"
+ },
+ {
+  "id": "cabine_vr",
+  "nome": "Cabine de realidade virtual",
+  "bairro": "Tech Park",
+  "tipo": "interior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "lagzilla",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "grelha de néon",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "plataforma VR",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "óculos VR",
+   "L7_atmosfera": "grelha a pulsar"
+  },
+  "movimento_ambiente": [
+   "grelha a pulsar"
+  ],
+  "recorrente": "o Lagzilla não sai do jogo",
+  "ganchos": "confundir jogo e vida real"
+ },
+ {
+  "id": "consultorio",
+  "nome": "Consultório médico",
+  "bairro": "Serviços",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "gus",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "esqueleto, tabela de visão",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "marquesa, secretária",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "estetoscópio",
+   "L7_atmosfera": "relógio, papel da marquesa"
+  },
+  "movimento_ambiente": [
+   "relógio",
+   "papel da marquesa"
+  ],
+  "recorrente": "esqueleto que muda de pose",
+  "ganchos": "diagnósticos ridículos"
+ },
+ {
+  "id": "sala_espera",
+  "nome": "Sala de espera",
+  "bairro": "Serviços",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "grandpa",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "ecrã de senhas, relógio",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "cadeiras em fila",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "revistas velhas",
+   "L7_atmosfera": "senha a mudar, relógio"
+  },
+  "movimento_ambiente": [
+   "senha a mudar",
+   "relógio"
+  ],
+  "recorrente": "revista de 1998",
+  "ganchos": "esperas eternas"
+ },
+ {
+  "id": "dentista",
+  "nome": "Dentista",
+  "bairro": "Serviços",
+  "tipo": "interior",
+  "luz": "LIGHT_TENSION",
+  "donos": "matchy",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "raio-X, quadro de dentes",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "cadeira do dentista",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "broca, babete",
+   "L7_atmosfera": "candeeiro, broca a zumbir"
+  },
+  "movimento_ambiente": [
+   "candeeiro",
+   "broca a zumbir"
+  ],
+  "recorrente": "broca",
+  "ganchos": "medos"
+ },
+ {
+  "id": "hospital_corredor",
+  "nome": "Corredor do hospital",
+  "bairro": "Serviços",
+  "tipo": "interior",
+  "luz": "LIGHT_TENSION",
+  "donos": "todos",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "corredor em fuga, sinais",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "macas, cadeira de rodas",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "máquina de venda",
+   "L7_atmosfera": "luz a falhar, maca a passar"
+  },
+  "movimento_ambiente": [
+   "luz a falhar",
+   "maca a passar"
+  ],
+  "recorrente": "maca sem travões",
+  "ganchos": "correrias, urgências"
+ },
+ {
+  "id": "veterinario",
+  "nome": "Veterinário",
+  "bairro": "Serviços",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "olive",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "cartazes de animais",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "marquesa, gaiolas",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "trela, osso",
+   "L7_atmosfera": "rabo a abanar, gato a fugir"
+  },
+  "movimento_ambiente": [
+   "rabo a abanar",
+   "gato a fugir"
+  ],
+  "recorrente": "gato laranja do bairro",
+  "ganchos": "animais do bairro"
+ },
+ {
+  "id": "bombeiros",
+  "nome": "Quartel dos bombeiros",
+  "bairro": "Serviços",
+  "tipo": "interior",
+  "luz": "LIGHT_SPOTLIGHT",
+  "donos": "matchy",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "camião vermelho, varão",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "capacetes, mangueiras",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "extintor",
+   "L7_atmosfera": "luz rotativa, sirene"
+  },
+  "movimento_ambiente": [
+   "luz rotativa",
+   "sirene"
+  ],
+  "recorrente": "foto do Matchy 'Procurado'",
+  "ganchos": "o Matchy é o inimigo n.º 1"
+ },
+ {
+  "id": "oficina",
+  "nome": "Oficina de carros",
+  "bairro": "Serviços",
+  "tipo": "interior",
+  "luz": "LIGHT_TENSION",
+  "donos": "grandpa",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "ferramentas, pneus",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "carro no elevador",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "lata de óleo",
+   "L7_atmosfera": "faíscas, elevador a subir"
+  },
+  "movimento_ambiente": [
+   "faíscas",
+   "elevador a subir"
+  ],
+  "recorrente": "carro do avô (outra vez)",
+  "ganchos": "reparações caras"
+ },
+ {
+  "id": "cabeleireiro",
+  "nome": "Salão de beleza",
+  "bairro": "Serviços",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "lexi",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "espelhos com lâmpadas",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "cadeiras, secadores",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "produtos",
+   "L7_atmosfera": "secador a soprar, espuma"
+  },
+  "movimento_ambiente": [
+   "secador a soprar",
+   "espuma"
+  ],
+  "recorrente": "penteado impossível",
+  "ganchos": "transformações"
+ },
+ {
+  "id": "parque",
+  "nome": "Parque da cidade",
+  "bairro": "Natureza",
+  "tipo": "exterior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "olive",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "árvores em camadas, lago",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "bancos, coreto",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "arbustos, flores",
+   "L7_atmosfera": "folhas, patos, nuvens"
+  },
+  "movimento_ambiente": [
+   "folhas",
+   "patos",
+   "nuvens"
+  ],
+  "recorrente": "pato rabugento",
+  "ganchos": "piqueniques, corridas"
+ },
+ {
+  "id": "praia",
+  "nome": "Praia de Stickville",
+  "bairro": "Natureza",
+  "tipo": "exterior",
+  "luz": "LIGHT_SUNSET",
+  "donos": "lexi",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "mar, horizonte, sol",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "guarda-sóis, nadador-salvador",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "balde, castelo de areia",
+   "L7_atmosfera": "ondas, gaivotas"
+  },
+  "movimento_ambiente": [
+   "ondas",
+   "gaivotas"
+  ],
+  "recorrente": "castelo de areia que cai sempre",
+  "ganchos": "verão, queimaduras"
+ },
+ {
+  "id": "lago",
+  "nome": "Lago dos patos",
+  "bairro": "Natureza",
+  "tipo": "exterior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "grandpa",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "montanhas, nuvens",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "barco a remos, cais",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "canas, juncos",
+   "L7_atmosfera": "água a ondular, patos"
+  },
+  "movimento_ambiente": [
+   "água a ondular",
+   "patos"
+  ],
+  "recorrente": "o pato rabugento",
+  "ganchos": "pescarias, quedas na água"
+ },
+ {
+  "id": "floresta",
+  "nome": "Floresta",
+  "bairro": "Natureza",
+  "tipo": "exterior",
+  "luz": "LIGHT_TENSION",
+  "donos": "todos",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "árvores em várias profundidades",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "trilho, tronco caído",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "cogumelos, arbustos",
+   "L7_atmosfera": "raios de luz, folhas, pássaros"
+  },
+  "movimento_ambiente": [
+   "raios de luz",
+   "folhas",
+   "pássaros"
+  ],
+  "recorrente": "sinal 'NÃO ENTRAR'",
+  "ganchos": "perder-se, campismo"
+ },
+ {
+  "id": "parque_campismo",
+  "nome": "Parque de campismo",
+  "bairro": "Natureza",
+  "tipo": "exterior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "todos",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "céu estrelado, montanhas",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "tendas, fogueira",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "marshmallows",
+   "L7_atmosfera": "fogueira a crepitar, vagalumes"
+  },
+  "movimento_ambiente": [
+   "fogueira a crepitar",
+   "vagalumes"
+  ],
+  "recorrente": "o Matchy não pode estar perto da fogueira",
+  "ganchos": "histórias de terror"
+ },
+ {
+  "id": "montanha",
+  "nome": "Topo da montanha",
+  "bairro": "Natureza",
+  "tipo": "exterior",
+  "luz": "LIGHT_SUNSET",
+  "donos": "matchy",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "vale e cidade lá em baixo",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "rochas, bandeira",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "mochila",
+   "L7_atmosfera": "vento, nuvens a passar"
+  },
+  "movimento_ambiente": [
+   "vento",
+   "nuvens a passar"
+  ],
+  "recorrente": "bandeira de Stickville",
+  "ganchos": "conquistas épicas"
+ },
+ {
+  "id": "quinta",
+  "nome": "Quinta do tio",
+  "bairro": "Natureza",
+  "tipo": "exterior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "grandpa",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "celeiro, moinho",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "trator, galinheiro",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "feno, balde",
+   "L7_atmosfera": "galinhas, moinho"
+  },
+  "movimento_ambiente": [
+   "galinhas",
+   "moinho"
+  ],
+  "recorrente": "galo que acorda tarde",
+  "ganchos": "vida rural vs. cidade"
+ },
+ {
+  "id": "jardim_botanico",
+  "nome": "Estufa botânica",
+  "bairro": "Natureza",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "olive",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "vidro em arco, plantas gigantes",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "planta carnívora",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "regador, vasos",
+   "L7_atmosfera": "vapor, gotas"
+  },
+  "movimento_ambiente": [
+   "vapor",
+   "gotas"
+  ],
+  "recorrente": "planta carnívora com fome",
+  "ganchos": "sustos verdes"
+ },
+ {
+  "id": "cascata",
+  "nome": "Cascata",
+  "bairro": "Natureza",
+  "tipo": "exterior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "lexi",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "cascata, arco-íris",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "rochas, ponte",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "plantas",
+   "L7_atmosfera": "água a cair, névoa"
+  },
+  "movimento_ambiente": [
+   "água a cair",
+   "névoa"
+  ],
+  "recorrente": "arco-íris para selfies",
+  "ganchos": "selfies perigosas"
+ },
+ {
+  "id": "ilha_deserta",
+  "nome": "Ilha deserta",
+  "bairro": "Natureza",
+  "tipo": "exterior",
+  "luz": "LIGHT_SUNSET",
+  "donos": "todos",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "mar sem fim",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "palmeira, cabana",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "SOS na areia",
+   "L7_atmosfera": "ondas, coqueiros"
+  },
+  "movimento_ambiente": [
+   "ondas",
+   "coqueiros"
+  ],
+  "recorrente": "bola de vólei com cara",
+  "ganchos": "náufragos"
+ },
+ {
+  "id": "estacao_comboio",
+  "nome": "Estação de comboio",
+  "bairro": "Transportes",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "grandpa",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "painel de partidas, relógio",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "plataforma, bancos",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "mala, pombo",
+   "L7_atmosfera": "comboio a passar, painel a rodar"
+  },
+  "movimento_ambiente": [
+   "comboio a passar",
+   "painel a rodar"
+  ],
+  "recorrente": "comboio sempre atrasado",
+  "ganchos": "partidas, perder o comboio"
+ },
+ {
+  "id": "comboio",
+  "nome": "Dentro do comboio",
+  "bairro": "Transportes",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "todos",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "janelas com paisagem",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "bancos frente a frente",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "mala, bilhete",
+   "L7_atmosfera": "paisagem a deslizar, abanões"
+  },
+  "movimento_ambiente": [
+   "paisagem a deslizar",
+   "abanões"
+  ],
+  "recorrente": "revisor desconfiado",
+  "ganchos": "viagens, segredos"
+ },
+ {
+  "id": "aeroporto",
+  "nome": "Aeroporto — controlo de segurança",
+  "bairro": "Transportes",
+  "tipo": "interior",
+  "luz": "LIGHT_TENSION",
+  "donos": "stickbot",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "painel de voos, janela com avião",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "detetor de metais, tapete",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "tabuleiros",
+   "L7_atmosfera": "luz do detetor, tapete a rolar"
+  },
+  "movimento_ambiente": [
+   "luz do detetor",
+   "tapete a rolar"
+  ],
+  "recorrente": "detetor que apita com o StickBot",
+  "ganchos": "segurança, malas"
+ },
+ {
+  "id": "aviao",
+  "nome": "Dentro do avião",
+  "bairro": "Transportes",
+  "tipo": "interior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "gus",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "janelas ovais, nuvens",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "bancos, corredor",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "carrinho de bebidas",
+   "L7_atmosfera": "nuvens a passar, turbulência"
+  },
+  "movimento_ambiente": [
+   "nuvens a passar",
+   "turbulência"
+  ],
+  "recorrente": "o Gus no lugar do meio",
+  "ganchos": "vizinhos de lugar, turbulência"
+ },
+ {
+  "id": "autocarro",
+  "nome": "Autocarro da cidade",
+  "bairro": "Transportes",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "olive",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "janelas, rua a passar",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "bancos, varões",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "sacos",
+   "L7_atmosfera": "rua a deslizar, travagens"
+  },
+  "movimento_ambiente": [
+   "rua a deslizar",
+   "travagens"
+  ],
+  "recorrente": "condutor apressado",
+  "ganchos": "lugares, paragens perdidas"
+ },
+ {
+  "id": "elevador",
+  "nome": "Elevador",
+  "bairro": "Transportes",
+  "tipo": "interior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "matchy",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "painel de andares, espelho",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "corrimão",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "planta de plástico",
+   "L7_atmosfera": "números a mudar, música de elevador"
+  },
+  "movimento_ambiente": [
+   "números a mudar",
+   "música de elevador"
+  ],
+  "recorrente": "música de elevador",
+  "ganchos": "silêncios constrangedores (episódio do riso)"
+ },
+ {
+  "id": "parque_estacionamento",
+  "nome": "Parque de estacionamento",
+  "bairro": "Transportes",
+  "tipo": "interior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "lexi",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "pilares numerados, rampas",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "carros",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "barreira, cone",
+   "L7_atmosfera": "luzes a falhar, eco"
+  },
+  "movimento_ambiente": [
+   "luzes a falhar",
+   "eco"
+  ],
+  "recorrente": "lugar sempre ocupado",
+  "ganchos": "perder o carro"
+ },
+ {
+  "id": "bomba_gasolina",
+  "nome": "Bomba de gasolina",
+  "bairro": "Transportes",
+  "tipo": "exterior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "matchy",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "loja de conveniência",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "bombas, carro",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "balde, rodo",
+   "L7_atmosfera": "néon, mosquitos"
+  },
+  "movimento_ambiente": [
+   "néon",
+   "mosquitos"
+  ],
+  "recorrente": "PROIBIDO FÓSFOROS (para o Matchy)",
+  "ganchos": "perigo constante"
+ },
+ {
+  "id": "telhado_noite",
+  "nome": "Telhado à noite",
+  "bairro": "Especiais",
+  "tipo": "exterior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "olive",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "skyline com janelas acesas, lua",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "antenas, chaminé",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "caixa de ar condicionado",
+   "L7_atmosfera": "estrelas, janelas a acender"
+  },
+  "movimento_ambiente": [
+   "estrelas",
+   "janelas a acender"
+  ],
+  "recorrente": "antena do Avô",
+  "ganchos": "conversas sérias, finais"
+ },
+ {
+  "id": "discoteca",
+  "nome": "Discoteca",
+  "bairro": "Especiais",
+  "tipo": "interior",
+  "luz": "LIGHT_SPOTLIGHT",
+  "donos": "lexi",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "DJ, ecrã LED",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "pista, bola de espelhos",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "copos, segurança",
+   "L7_atmosfera": "lasers, luzes a pulsar"
+  },
+  "movimento_ambiente": [
+   "lasers",
+   "luzes a pulsar"
+  ],
+  "recorrente": "DJ que é o StickBot",
+  "ganchos": "dança, vergonha"
+ },
+ {
+  "id": "casamento",
+  "nome": "Salão de casamento",
+  "bairro": "Especiais",
+  "tipo": "interior",
+  "luz": "LIGHT_SUNSET",
+  "donos": "todos",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "arco de flores, janelas",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "mesas redondas, bolo",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "flores, copos",
+   "L7_atmosfera": "pétalas a cair, velas"
+  },
+  "movimento_ambiente": [
+   "pétalas a cair",
+   "velas"
+  ],
+  "recorrente": "bolo de 7 andares",
+  "ganchos": "discursos, desastres"
+ },
+ {
+  "id": "funeral_planta",
+  "nome": "Funeral do Carlos (a planta)",
+  "bairro": "Especiais",
+  "tipo": "exterior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "olive",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "cemitério de vasos",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "vaso com flores",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "guarda-chuva",
+   "L7_atmosfera": "chuva, folhas"
+  },
+  "movimento_ambiente": [
+   "chuva",
+   "folhas"
+  ],
+  "recorrente": "Carlos (a planta)",
+  "ganchos": "drama absurdo"
+ },
+ {
+  "id": "espaco",
+  "nome": "Estação espacial",
+  "bairro": "Especiais",
+  "tipo": "interior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "stickbot",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "janela para a Terra",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "painéis, cápsula",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "objetos a flutuar",
+   "L7_atmosfera": "estrelas, objetos sem gravidade"
+  },
+  "movimento_ambiente": [
+   "estrelas",
+   "objetos sem gravidade"
+  ],
+  "recorrente": "o StickBot no espaço",
+  "ganchos": "episódios especiais"
+ },
+ {
+  "id": "sonho",
+  "nome": "Mundo dos sonhos",
+  "bairro": "Especiais",
+  "tipo": "exterior",
+  "luz": "LIGHT_SUNSET",
+  "donos": "gus",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "nuvens de algodão, ilhas a flutuar",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "escadas no ar",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "ovelhas",
+   "L7_atmosfera": "nuvens a deslizar, brilhos"
+  },
+  "movimento_ambiente": [
+   "nuvens a deslizar",
+   "brilhos"
+  ],
+  "recorrente": "ovelhas que contam",
+  "ganchos": "pesadelos, sonhos"
+ },
+ {
+  "id": "videojogo",
+  "nome": "Dentro do videojogo",
+  "bairro": "Especiais",
+  "tipo": "exterior",
+  "luz": "LIGHT_COMEDY",
+  "donos": "lagzilla",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "céu pixelizado",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "plataformas, moedas",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "blocos '?'",
+   "L7_atmosfera": "moedas a rodar, inimigos"
+  },
+  "movimento_ambiente": [
+   "moedas a rodar",
+   "inimigos"
+  ],
+  "recorrente": "barra de vida",
+  "ganchos": "a vida como um jogo"
+ },
+ {
+  "id": "natal_praca",
+  "nome": "Praça no Natal",
+  "bairro": "Especiais",
+  "tipo": "exterior",
+  "luz": "LIGHT_NIGHT",
+  "donos": "todos",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "árvore gigante, luzes",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "mercado de Natal",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "presentes",
+   "L7_atmosfera": "neve a cair, luzes a piscar"
+  },
+  "movimento_ambiente": [
+   "neve a cair",
+   "luzes a piscar"
+  ],
+  "recorrente": "árvore que o Matchy incendeia todos os anos",
+  "ganchos": "especial de Natal"
+ },
+ {
+  "id": "halloween_rua",
+  "nome": "Rua no Halloween",
+  "bairro": "Especiais",
+  "tipo": "exterior",
+  "luz": "LIGHT_HORROR",
+  "donos": "gus",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "casas decoradas, lua cheia",
+   "L2_paredes_lados": "edifícios/árvores laterais em fuga",
+   "L3_meio": "abóboras, porta",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "saco de doces",
+   "L7_atmosfera": "névoa, morcegos"
+  },
+  "movimento_ambiente": [
+   "névoa",
+   "morcegos"
+  ],
+  "recorrente": "abóbora com a cara do Gus",
+  "ganchos": "especial de Halloween"
+ },
+ {
+  "id": "tribunal_internet",
+  "nome": "Tribunal da Internet",
+  "bairro": "Especiais",
+  "tipo": "interior",
+  "luz": "LIGHT_SPOTLIGHT",
+  "donos": "lexi",
+  "estado": "planeado",
+  "camadas": {
+   "L1_fundo": "comentários gigantes a passar",
+   "L2_paredes_lados": "paredes laterais em perspetiva",
+   "L3_meio": "púlpito de likes",
+   "L4_chao_sombras": "chão em planta (visto de cima) + sombras de contacto",
+   "L5_personagens": "plano das personagens (z = 0)",
+   "L6_primeiro_plano": "emojis",
+   "L7_atmosfera": "comentários a cair, likes"
+  },
+  "movimento_ambiente": [
+   "comentários a cair",
+   "likes"
+  ],
+  "recorrente": "juiz que é um 'like'",
+  "ganchos": "cancelamentos, polémicas"
+ }
+]
