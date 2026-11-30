@@ -1,6 +1,6 @@
 # active-memory handoff: Palitoons — Episódio 6 (regras novas)
 
-**Handoff #e6** · 2026-11-30 · Lineage: handoff-palitoons.md (24/11, chat 5) e handoff #10 (24/11, chat 6): regras de produção e publicação; handoff-palitoons-e5.md (29/11, chat 1): S08 "Grandpa is NOT an NPC" v6, agora arquivado; #e6 (30/11, chat "Organização de chats do projeto"): regras novas de cenários (mínimo 3, profundidade), nomes repostos, numeração Episódio 1–5 confirmada no YouTube, guião do Episódio 6 e escolha do Trio A de cenários
+**Handoff #e6 (v2)** · 2026-11-30 · Lineage: handoff-palitoons.md (24/11, chat 5) e handoff #10 (24/11, chat 6): regras de produção e publicação; handoff-palitoons-e5.md (29/11, chat 1): S08 "Grandpa is NOT an NPC" v6, agora arquivado; #e6 (30/11, chat "Organização de chats do projeto"): regras novas de cenários (mínimo 3, profundidade), nomes repostos, numeração Episódio 1–5 confirmada no YouTube, guião do Episódio 6 e escolha do Trio A de cenários
 
 ## 0. Instructions for Claude (read first)
 
@@ -32,9 +32,9 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 - **Avoid:** nomes em português para motor/indicadores (retirados); voltar a falar do BrandMark nos Episódios 1–5 ou se o CTA preto passa a padrão.
 
 ## 4. Hard rules (word for word)
-1. Regras completas no doc do projeto `claude/REGRAS_PALITOS.md` (vale sobre as instruções gerais em caso de conflito).
+1. **As regras completas estão no ANEXO A no fim deste ficheiro** (cópia integral de `claude/REGRAS_PALITOS.md`, 30/11/2026). São obrigatórias e valem sobre as instruções gerais em caso de conflito.
 2. "os videos não podem ter menos de 3 cenários diferentes" (30/11/2026).
-3. "Todos os cenários a partir de agora vão ser assim como na imagem com dimensão e profundidade Vira regra , seja Hospital , oficina o Evereste , quarto , supermercado, uma quinta , por do Sol" — padrão do Estúdio de TV (secção 5-A das regras): 4 camadas mínimo, ideal 6; perspetiva; foreground com parallax; letreiros legíveis; LIGHT_COMEDY com sombra de contacto; ≥1 elemento a mexer; estilo cartoon de traço grosso.
+3. Imagem-modelo oficial: `PALITOS\docs\referencias\modelo_cenario_estudio_tv.png` ("inclui esta imagem nas regras como Ex: de modelo"). "Todos os cenários a partir de agora vão ser assim como na imagem com dimensão e profundidade Vira regra , seja Hospital , oficina o Evereste , quarto , supermercado, uma quinta , por do Sol" — padrão do Estúdio de TV (secção 5-A das regras): 4 camadas mínimo, ideal 6; perspetiva; foreground com parallax; letreiros legíveis; LIGHT_COMEDY com sombra de contacto; ≥1 elemento a mexer; estilo cartoon de traço grosso.
 4. Numeração: "vamos a passar a chamar episodio 1 episódio 2,3.4,...." — Episódio 1, 2, 3… por ordem de publicação; "esquecer" os códigos S0x.
 5. Nomes do motor e indicadores originais: PCE v1.0/v1.1/v1.2/v2.0-R, VP/SS/PQ, Story/Retention/Emotion/Sound/Life Director, Framing Guard, CAM_*, LIGHT_COMEDY ("quero que seja tudo reposto novamente aos originais").
 6. Nada é publicado sem o OK do João no chat, por vídeo e por plataforma. Gastar dinheiro e ações irreversíveis também precisam de OK.
@@ -43,7 +43,7 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 9. Cenário novo só entra na biblioteca com "OK cenário".
 10. Um som por ação, sem sobreposições; música só em ~metade dos episódios.
 11. Nunca alterar ficheiros de sistema do Windows; nada no OneDrive; fora de PALITOS só consultar.
-12. No fim de cada bloco de trabalho, atualizar o Notion ("PALITOS — Gestão do universo").
+12. "regra , atualizar notion , GitHub gogoole drive e comités" — no fim de cada bloco: Notion + commit/push GitHub (terminal do Windows, `core.autocrlf=input`) + Google Drive (pasta PALITOS) + docs do projeto.
 
 ## 5. Corrections log
 | # | Claude did | The user wanted |
@@ -107,7 +107,10 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 | Guião Episódio 6 | rascunho | este ficheiro | refazer com o Trio A; falta "OK guião Episódio 6" |
 | Cenários cozinha, fundo do mar | não começados | catálogo Stickville | construir no padrão 5-A, "OK cenário" cada um |
 | Cenário biblioteca | construído | remotion/src/pce/scenes/biblioteca.tsx | verificar se cumpre o padrão 5-A |
-| Notion e pasta E005 no PC | ainda com nomes PT | Notion / `shorts\E005_Grandpa_NOT_NPC` | João não respondeu ao "OK nomes PC e Notion" |
+| Notion | atualizado 30/11 | "Gestão do universo" | bloco "Atualização 30/11/2026" no topo |
+| GitHub | sincronizado | `pce-arquitetura` commit ef45a04 (+ imagem-modelo) | push pelo terminal do Windows |
+| Imagem-modelo de cenários | guardada | `docs\referencias\modelo_cenario_estudio_tv.png` (PC, GitHub, Drive) | referência obrigatória da secção 5-A |
+| Pasta `shorts\E005_Grandpa_NOT_NPC` | arquivada | PC | ideia não publicada; não renomear sem pedido |
 | Skill palitoons-virais-do-dia | desatualizada | skill | ainda propõe 1 cenário e nomes PT |
 
 **Ideia do Episódio 6 (base aprovada para avançar com Trio A, a reescrever):**
@@ -119,20 +122,100 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 
 ## 11. Next steps
 1. **Next action:** reescrever o guião completo do Episódio 6 com o Trio A (título, ganchos A/B, guião por segundos, storyboard, câmaras, expressões, poses, cenários com 6 camadas, FX, SFX, descrição, hashtags, capa, análise de retenção) e pedir "OK guião Episódio 6".
-2. Pedir "OK commit": gravar e fazer push do repo motor-pce (segurança; sem push desde 24/11).
-3. Construir o cenário cozinha → imagem para "OK cenário"; depois fundo do mar; rever a biblioteca no padrão 5-A.
-4. Animar, render no PC, QC (−12 LUFS, 15–22 s, nada parado > 2 s), mostrar o vídeo final.
-5. Publicação só com OK por plataforma; atualizar Notion.
-6. Atualizar a skill palitoons-virais-do-dia às regras novas.
+2. Construir o cenário cozinha, mostrar ao lado da imagem-modelo para "OK cenário"; depois fundo do mar; rever a biblioteca no padrão 5-A.
+3. Animar, render no PC, QC (−12 LUFS, 15–22 s, nada parado > 2 s), mostrar o vídeo final.
+4. Publicação só com OK por plataforma; atualizar Notion.
+5. Atualizar a skill palitoons-virais-do-dia às regras novas.
 
 ## 12. Open questions ⚠️
-- "OK nomes PC e Notion": renomear a pasta E005 e limpar os nomes PT no Notion? (sem resposta)
-- "OK commit" ao repo motor-pce? (sem resposta)
 - Pôr do sol: criar como luz `LIGHT_SUNSET` reutilizável? (proposta sem resposta)
 
 ## 13. Re-attach checklist
-- [ ] Imagem de referência do Estúdio de TV (Lexi Likes, ON AIR / STUDIO A, 10,000,000 VIEWS): padrão visual de todos os cenários. Não está guardada no projeto.
+- [ ] `modelo_cenario_estudio_tv.png`: imagem-modelo de todos os cenários (também em `PALITOS\docs\referencias\`).
 - [ ] `handoff-palitoons-episodio-6.md`: este ficheiro (também em `PALITOS\docs\`).
 
 ---
-<sub>Audit: 13/13 sections · 12 rules · 4 corrections · ~45 data points · secrets removed: none found · generated by active-memory</sub>
+<sub>Audit: 13/13 sections + Anexo A (regras completas) · 12 rules · 4 corrections · ~45 data points · secrets removed: none found · generated by active-memory</sub>
+
+---
+
+## ANEXO A — REGRAS PALITOS (cópia integral, 30/11/2026)
+
+### REGRAS PALITOS ("OK regras", 29/11/2026; atualizado a 30/11/2026)
+
+Em caso de conflito com as instruções gerais do projeto, vale esta lista. **Nomes:** episódios = **Episódio 1, 2, 3…** por ordem de publicação (5 publicados até 30/11/2026; o próximo é o Episódio 6, o primeiro feito só com estas regras). Motor, indicadores e departamentos usam os nomes originais (PCE v1.x/v2.0-R, VP/SS/PQ, Story Director…). Lista completa em DICIONARIO_PALITOS.md.
+
+#### 1. Separação e acessos
+- Palitos é um projeto único, separado de Casa Criativa, Aquanautix e Escravos do Sistema. Quatro sítios: Notion (PALITOS — Gestão do universo), Drive (Base de conhecimento), GitHub (henriques-code/Palitos, privado) e PC (C:\Users\Joaop\PALITOS).
+- Fora de PALITOS: só consultar e copiar, nunca alterar nem apagar. Dentro: pode apagar-se duplicados e o desatualizado.
+- **Regra de sincronização (30/11/2026): no fim de cada bloco de trabalho, atualizar os quatro sítios:**
+  1. **Notion** — registar o que foi feito, decisões e próximo passo.
+  2. **GitHub** — commit de todas as alterações com mensagem clara e push para `henriques-code/Palitos`. Nunca terminar um bloco com alterações por gravar. (Push feito pelo terminal do Windows; no `git add` usar `core.autocrlf=input` para não apanhar ficheiros só por causa das quebras de linha.)
+  3. **Google Drive** — os ficheiros novos ficam na pasta `PALITOS` do PC, que sincroniza com o Drive; confirmar que entraram.
+  4. **Docs do projeto Claude** (REGRAS, DICIONARIO, INDICE) quando mudam regras ou nomes.
+  Segredos (chaves, tokens, `client_secret.json`, `youtube.token.json`, `.freeso`) nunca vão para o GitHub nem para o Notion.
+
+#### 2. Os 9 mandamentos da viralidade
+1. **Frame 0 já em ação:** cara, conflito e texto grande no ecrã. Zero apresentação. O que decide tudo é o espectador não deslizar nos primeiros 1–2 s.
+2. **Loop obrigatório:** o último plano liga ao primeiro, ou a piada final obriga a rever o início.
+3. **Franquias, não episódios soltos:** 3 formatos fixos que se repetem. O formato que ganhar recebe 3 episódios novos na mesma semana.
+4. **Uma estrela:** o Matchy é a cara do canal (cerca de 70% dos episódios); os outros entram como par dele. O elenco de 7 mantém-se.
+5. **Variedade de mundo (30/11/2026):** no mínimo 3 cenários diferentes por episódio, todos com profundidade (secção 5-A). A variedade vem dos cenários, das câmaras e dos cortes. Nada visualmente igual mais de 2 s.
+6. **Aprovações por franquia:** o João aprova o modelo de cada franquia uma vez; em cada episódio aprova só o guião e o vídeo final. O animatic é automático (só vai ao João se a nota for baixa).
+7. **Regra das 48 h:** ver "Visto vs. Deslizado" e a % vista. Abaixo da média do canal: corrigir ou matar o formato. Acima: duplicar.
+8. **Comentários de propósito:** cada final deixa uma pergunta ou escolha. "Parte 2 amanhã" só quando a parte 2 existe.
+9. **Meta de processo:** deslizes abaixo da média, mais de 80% visto, 1 franquia vencedora por mês. O milhão vem dos formatos vencedores.
+
+#### 3. Canal e publicação
+- Palitoons (@PalitoonsTV), inglês, público 13–34. Nenhum vídeo fraco sai.
+- 1 episódio por dia sem falhar, com reserva de 7. Horário (Lisboa): YouTube 21:00, Instagram 22:00 (Trial Reels com 2 ganchos A/B), TikTok 23:00, Facebook com o Instagram. Agendamento aos domingos às 15:00.
+- Nada é publicado sem o OK do João no chat, por vídeo e por plataforma. Gastar dinheiro e ações irreversíveis também precisam de OK.
+- Numeração: Episódio 1, 2, 3… pela ordem de publicação (tabela no Dicionário).
+
+#### 4. Elenco e vozes
+- 7 personagens intocáveis: Matchy, Olive, Grandpa Stick, Gassy Gus, StickBot, Lagzilla, Lexi Likes. Personalidades da Bíblia v1. Vozes Kokoro aprovadas. Personagens novas só com ficha e "OK personagem <nome>". Mesmo modelo sempre (rig + rig_plus).
+
+#### 5. Cada episódio
+- 15–22 s, melhor piada no fim, CTA, título simples, −12 LUFS, legendas grandes queimadas no vídeo.
+- **Marca do canal em todos os vídeos (29/11/2026):** logótipo PALITOONS (o mesmo da capa: pílula branca com contorno, palito e nome em Archivo Black) pequeno no canto superior esquerdo, acima da legenda (y < 110), durante o vídeo todo. Já está no PCE (BrandMark em Overlays.tsx). Os episódios 1–5 não a têm (decidido: não voltar a levantar).
+- Caixa do CTA preta com letra amarela, sem tapar mãos nem corpo das personagens, acima de y ≈ 1560.
+- Personagens completas (25–30% da altura), nunca cortadas; várias poses, movimento contínuo, reações exageradas. Cortes secos entre planos permitidos.
+- **Mínimo de 3 cenários diferentes por episódio** (30/11/2026), todos no padrão da secção 5-A.
+- Cenários da biblioteca com "OK cenário" na primeira utilização; depois reutilizam-se sempre.
+- Som: um som por ação, sem sobreposições, biblioteca com licenças; música baixa e só em cerca de metade dos episódios.
+
+#### 5-A. Padrão de cenários com profundidade (30/11/2026)
+
+##### Imagem-modelo oficial (exemplo de referência)
+**Ficheiro:** `PALITOS\docs\referencias\modelo_cenario_estudio_tv.png` (também no GitHub em `motor-pce/docs/referencias/` e no Google Drive pela pasta PALITOS). 768×1376, vertical.
+É o **exemplo de modelo** para todos os cenários: Estúdio de TV da Lexi Likes, com a Olive (prancheta e café), a Lexi (microfone LIVE e ring light) e o StickBot (na mesa de mistura).
+
+**O que a imagem tem e todos os cenários têm de ter (por camada):**
+| Camada | No modelo (estúdio de TV) | Equivalente noutro local |
+|---|---|---|
+| L1 Fundo | parede do fundo com ecrã gigante "LEXI LIKES • LIVE BROADCAST / 10,000,000 VIEWS!" e timeline de edição | horizonte, céu, montanhas, parede do fundo |
+| L2 Lados/perspetiva | paredes laterais com monitores de gráficos (esq.) e quadro SHOOT/EDIT/SCHEDULE com post-its, prateleira com troféus e cartaz da Lexi (dir.) | paredes, prateleiras, árvores, prédios a recuar |
+| L3 Teto/topo | estrutura de truss com projetor aceso, cabos pendurados, letreiros néon "ON AIR" e "STUDIO A" | teto, candeeiros, nuvens, céu com elementos |
+| L4 Chão | azulejo em perspetiva com linhas de fuga, cabos pelo chão, sombra de contacto debaixo de cada personagem | tábuas, relva, neve, passeio, areia |
+| L5 Personagens e adereços médios | 3 personagens inteiras + mesa de mistura, cadeira, computador | a ação do episódio |
+| L6 Foreground | câmara REC em tripé, microfone boom, guião na mesa, caneca, cabos — grandes, junto à câmara | carrinho de compras, bancada, ramos, rochas |
+| L7 Atmosfera e movimento | papéis a voar, linhas de movimento, brilho do néon e do projetor, ecrãs a mexer | vapor, pó, neve, luz a piscar, bolhas |
+
+##### Regras
+**Todos os cenários, sem exceção, seguem este modelo:** um mundo com dimensão e profundidade, não um fundo plano. Vale para qualquer local: hospital, oficina, Evereste, quarto, supermercado, quinta, pôr do sol, cozinha, biblioteca, fundo do mar, estúdio, escola, rua, etc.
+- **Camadas:** mínimo 4, ideal 6–7 (como na tabela).
+- **Perspetiva:** linhas de fuga claras; paredes ou terreno que recuam; chão com padrão em perspetiva; teto ou céu com elementos.
+- **Foreground:** objetos grandes junto à câmara, parcialmente fora de foco, para dar parallax.
+- **Detalhe de contar história:** letreiros, ecrãs e cartazes legíveis que reforçam o tema e a piada (no modelo: ON AIR, STUDIO A, 10,000,000 VIEWS, 10M GOAL, SCRIPT).
+- **Densidade:** cenário cheio de pormenores de "easter egg" (troféus, post-its, canecas, cabos) — recompensa quem revê.
+- **LIGHT_COMEDY:** key light nas personagens, fundo ligeiramente mais escuro, rim light subtil, sombra de contacto, cores saturadas; luzes de cena visíveis (néon, projetor, ecrãs).
+- **Movimento ambiente:** pelo menos 1 elemento do cenário mexe-se.
+- **Estilo:** traço grosso preto e limpo, cores vivas, cartoon como no modelo; as personagens destacam-se sempre do fundo.
+- **Ecossistema:** cada local é criado uma vez, guardado na biblioteca (Stickville) com variantes e reutilizado em muitos episódios.
+- **Os 3 cenários de cada episódio:** lugares claramente diferentes entre si (interior/exterior, cor dominante diferente).
+- **Aprovação:** antes do "OK cenário", mostrar o cenário novo lado a lado com a imagem-modelo.
+
+#### 6. Motor (PCE — Palitoons Cinematic Engine)
+- Existe para a retenção. Retenção vence visual; história forte > animação bonita; publicação consistente > perfeccionismo.
+- Duas frentes (aprender e produzir); nada atrasa a produção. Render no Remotion. 3D/Blender arquivado.
+- O João vê só 3 indicadores: Viral Potential (VP), Story Strength (SS) e Production Quality (PQ).
