@@ -4,10 +4,10 @@ import React from "react";
 import { AbsoluteFill, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { boxesOf, cameraFor, CLOSE_SHOTS, guard, W, H } from "./camera";
 import { CharactersPlane, Shadows, ShoulderForeground } from "./Characters";
-import { FX3D, Shockwave } from "./Fx";
+import { Flyer, FX3D, Shockwave } from "./Fx";
 import { LIGHTS, setFilter } from "./lighting";
 import { useEpisode } from "./load";
-import { Caption, captionBottom, Cta, NAME_COLOR, NameTag } from "./Overlays";
+import { BrandMark, Caption, captionBottom, Cta, KoFlash, NAME_COLOR, NameTag, QuestHud } from "./Overlays";
 import { SCENES } from "./scenes";
 import { flatten, PERSPECTIVE, Stage } from "./Set3D";
 import type { Episode, Shot } from "./types";
@@ -64,12 +64,18 @@ export const EpisodeComp: React.FC<EpisodeProps> = ({ id, debug, dbg = "" }) => 
                        meter: meterValue(ep, shot.scene, t), focusX: focus ? (focus.x0 + focus.x1) / 2 : 540 };
   const fxEls = fxAnchor ? fxBeats.flatMap((b) => b.fx.filter((n) => FX3D[n] && t - b.t0 < 2.5).map((n) =>
     FX3D[n]({ t: t - b.t0, x: (fxAnchor.x0 + fxAnchor.x1) / 2, y: fxAnchor.head[1] + 120, seed: `${b.id}${n}` }))) : [];
+  const flyEls = (ep.flights ?? []).filter((fl) => t >= fl.t0 && t < fl.t0 + fl.dur).map((fl, i) => {
+    const r0 = ep.frames[Math.min(Math.round(fl.t0 * fps), ep.frames.length - 1)] ?? [];
+    const b0 = boxesOf(r0, ep.scale, ep.footY).find((b) => b.c === fl.from) ?? boxes[0];
+    return <Flyer key={`fly${i}`} t={t - fl.t0} x={(b0.x0 + b0.x1) / 2 + 20} y={b0.head[1] + 230} vx={fl.vx} vy={fl.vy} g={fl.g} spin={fl.spin} />;
+  });
   const items = [
     // nos planos fechados o primeiro plano (z > 150) sai: nunca tapa a personagem em foco
     ...(dbg.includes("noscene") ? [] : flatten(S(sceneProps)).filter((el) => !closeShot || !((el.props as { z?: number }).z! > 150))),
     ...(dbg.includes("noshadow") ? [] : flatten(Shadows({ ep, row: row.filter((f) => !hidden.has(f.c)), light }))),
     <CharactersPlane ep={ep} row={row.filter((f) => !hidden.has(f.c))} light={light} flick={flick} counterRx={cam.rx > 0 ? cam.rx * 0.85 : 0} sortZ={0} />,
     ...fxEls.flatMap((e) => flatten(e)),
+    ...flyEls,
   ];
   const capBottom = beat.caption ? captionBottom(beat.caption) : 110;
   return (
@@ -87,9 +93,20 @@ export const EpisodeComp: React.FC<EpisodeProps> = ({ id, debug, dbg = "" }) => 
       })}
       {/* interface */}
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
+        <BrandMark />
+        {(() => { const kb = ep.beats.find((b) => b.fx.includes("tv_ko")); return kb ? <KoFlash lt={t - kb.t0} /> : null; })()}
         {beat.caption && <Caption text={beat.caption} lt={t - beat.t0} />}
         {beat.who && <NameTag name={beat.who.toUpperCase()} color={NAME_COLOR[beat.who] ?? "#888"} lt={t - beat.t0} x={70} y={capBottom + 14} />}
-        {beat.cta && <Cta text={beat.cta} lt={t - beat.t0} />}
+        {beat.cta && <Cta y={215} text={beat.cta} lt={t - beat.t0} dark={ep.beats.some((b) => b.fx.includes("quest_hud"))} />}
+        {(() => {
+          // HUD de missão (Episódio 5): "QUEST" a partir do beat com fx quest_hud; "NEW QUEST" no loop final
+          const qb = ep.beats.find((b) => b.fx.includes("quest_hud"));
+          if (!qb || beat.cta) return null;
+          const last = ep.beats.filter((b) => !b.cta)[ep.beats.filter((b) => !b.cta).length - 1];
+          if (beat.scene === "casa_avo_b" && beat.id === last.id) return <QuestHud text="NEW QUEST: Move Lagzilla 0/1" lt={t - beat.t0} y={capBottom + 14} hint="[E] Press E" hintLt={t - beat.t0} />;
+          if (beat.scene === "casa_avo" && t >= qb.t0) return <QuestHud text="QUEST: Move Grandpa 0/1" lt={Math.min(t - qb.t0, 5)} y={capBottom + 14} />;
+          return null;
+        })()}
         {debug && <text x={30} y={1880} fontSize={34} fill="#fff" fontFamily="DejaVu Sans">{`${shot.cam} · ${shot.scene} · ${light.name} · z${cam.zoom.toFixed(2)}`}</text>}
       </svg>
       <Audio src={staticFile(`episodes/${id}/${ep.audio}`)} />

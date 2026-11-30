@@ -39,4 +39,5 @@ export type Episode = {
   meter: { scene: string; keys: [number, number][] } | null;
   defs: string; sprites: Record<string, string>; frames: CharFrame[][];
   audio: string;
+  flights?: { kind: string; from: string; t0: number; vx: number; vy: number; g: number; spin: number; dur: number }[];
 };

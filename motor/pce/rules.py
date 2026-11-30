@@ -117,7 +117,8 @@ check_pri_weights()
 
 
 # --- v2.0-R (29/11/2026, Remotion) -------------------------------------------------
-MIN_SCENES = 3                 # regra do João: cada vídeo tem no mínimo 3 cenários
+MIN_SCENES = 1                 # OK regras 29/11/2026: 1–2 cenários por episódio; a variedade vem de câmaras e cortes
+MAX_SCENES = 2
 MIN_SCENE_LAYERS = 4           # nenhum cenário com menos de 4 camadas
 IDEAL_SCENE_LAYERS = 6
 MAX_VISUAL_STILL_S = 2.0       # nenhum momento visualmente igual durante mais de 2 s

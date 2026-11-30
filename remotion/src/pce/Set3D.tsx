@@ -73,6 +73,18 @@ export const Floor: React.FC<FaceProps> = ({ filter, children }) => (
     <FaceSvg w={RW} h={RD}>{children}</FaceSvg>
   </div>
 );
+// Chão de sangria: um chão liso muito mais largo, pintado ANTES de tudo (por baixo das paredes e do chão).
+// Só se vê onde não há mais nada (cantos que aparecem nos planos inclinados, Dutch) — evita os cantos pretos.
+export const FloorBleed: React.FC<{ color: string }> = ({ color }) => {
+  const EXT = 2600, D = RD + 900;
+  return (
+    <div style={{ ...face, width: RW + 2 * EXT, height: D, transform: `${useCamT()} translate3d(${ROOM.X0 - EXT}px, ${ROOM.FLOOR + 2}px, ${-ROOM.DEPTH}px) rotateX(90deg)` }}>
+      <FaceSvg w={RW + 2 * EXT} h={D}><rect width={RW + 2 * EXT} height={D} fill={color} /></FaceSvg>
+    </div>
+  );
+};
+(FloorBleed as unknown as { defaultProps: object }).defaultProps = { sortZ: FACE_LEVEL - 10 };
+
 // Teto: u esquerda→direita, v do fundo para a frente
 export const Ceiling: React.FC<FaceProps> = ({ filter, children }) => (
   <div style={{ ...face, width: RW, height: RD, filter, transform: `${useCamT()} translate3d(${ROOM.X0}px, ${ROOM.YTOP}px, ${-ROOM.DEPTH}px) rotateX(90deg)` }}>

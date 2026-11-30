@@ -68,3 +68,19 @@ export const Shockwave: React.FC<{ t: number; sx: number; sy: number }> = ({ t, 
 export const FX3D: Record<string, (p: FxProps) => React.ReactElement> = {
   popcorn_burst: PopcornBurst, books_fly: BooksFly, confetti: Confetti, tiny_puff: TinyPuff,
 };
+
+/** Comando de consola a voar (E5): parte da mão de quem o segurava, em arco, a rodar; fica em cima de tudo (z grande). */
+export const Flyer: React.FC<{ t: number; x: number; y: number; vx: number; vy: number; g: number; spin: number }> = ({ t, x, y, vx, vy, g, spin }) => {
+  const px = x + vx * t, py = y + vy * t + 0.5 * g * t * t;
+  return (
+    <Mote x={px} y={py} z={260 + 120 * t} size={190} rot={spin * t}>
+      <g transform="translate(95,95) scale(1.5) translate(-60,-40)">
+        <path d="M18,14 H102 Q118,14 118,34 Q118,70 98,70 Q84,70 76,56 H44 Q36,70 22,70 Q2,70 2,34 Q2,14 18,14 Z" fill="#E8E8EE" stroke="#1B1B1B" strokeWidth={6} strokeLinejoin="round" />
+        <path d="M24,30 V52 M13,41 H35" stroke="#1B1B1B" strokeWidth={7} strokeLinecap="round" />
+        <circle cx={92} cy={32} r={7} fill="#E2402F" stroke="#1B1B1B" strokeWidth={3} />
+        <circle cx={104} cy={44} r={7} fill="#4FA3D9" stroke="#1B1B1B" strokeWidth={3} />
+        <circle cx={80} cy={44} r={7} fill="#FFD23F" stroke="#1B1B1B" strokeWidth={3} />
+      </g>
+    </Mote>
+  );
+};

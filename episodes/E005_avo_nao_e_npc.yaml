@@ -1,0 +1,163 @@
+# Episódio 5 — "Grandpa is NOT an NPC 🎮" (Avô contra as Máquinas + Vida em Modo Jogo). Guião v2 aprovado (95/100).
+# ⚠️ NÃO PUBLICAR sem OK do João (por vídeo e por plataforma).
+# Porque é que alguém vê até ao fim? O "!" amarelo promete uma missão; o Avô vira o jogo (NPC = chefe final) e
+# o final troca os papéis: agora é o Lagzilla que fica parado com o "!" por cima — quer ver outra vez para ver quem ganha.
+# Um cenário (a sala do Avô), dois ids: casa_avo (Avô à frente da TV) e casa_avo_b (papéis trocados).
+id: E005
+title: "Grandpa is NOT an NPC"
+seed: 5
+format: remotion
+scale: 0.95
+
+scenes:
+  casa_avo:
+    light: LIGHT_SUNSET
+    cast: {grandpa: {x: 430}, lagzilla: {x: 800}}
+  casa_avo_b:
+    light: LIGHT_SUNSET
+    cast: {lagzilla: {x: 430}, grandpa: {x: 800}}
+
+beats:
+  # ───────── 0:00 GANCHO ─────────  fotograma 0 já em ação: Avô de braços cruzados, "!" amarelo, Lagzilla a gritar
+  - id: b1
+    scene: casa_avo
+    line: {who: lagzilla, text: "GRANDPA, MOVE! I'm about to win!"}
+    caption: "GRANDPA, MOVE! I'm about to WIN!"
+    expr: {lagzilla: furious, grandpa: deadpan}
+    arms: {grandpa: [cross, cross], lagzilla: [fist_up, front]}
+    cam: CAM_HERO
+    focus: grandpa
+    emotion: tensão
+    sfx: "cartoon/notificacao.wav@0.05~0.8"
+  # ───────── 0:02 MISSÃO ─────────
+  - id: b2
+    scene: casa_avo
+    line: {who: lagzilla, text: "He's stuck! He's an NPC!"}
+    caption: "He's stuck! He's an NPC!"
+    expr: {lagzilla: frustrated, grandpa: deadpan}
+    arms: {grandpa: [cross, cross], lagzilla: [front, front]}
+    cam: CAM_PUSH
+    focus: lagzilla
+    emotion: humor
+    fx: [quest_hud]
+    sfx: "objetos/cloth_1.wav@0.1~0.7"
+  # ───────── 0:05 VIRAGEM ─────────
+  - id: b3
+    scene: casa_avo
+    line: {who: grandpa, text: "Son... I'm not an NPC. I'm RETIRED."}
+    caption: "Son... I'm not an NPC. I'm RETIRED."
+    expr: {grandpa: smug, lagzilla: shocked}
+    arms: {grandpa: [cross, cross]}
+    look: {grandpa: lagzilla}
+    cam: CAM_CLOSE
+    focus: grandpa
+    emotion: choque
+  - id: b4
+    scene: casa_avo
+    pause: 0.8
+    caption: "*BONK*"
+    expr: {lagzilla: double_take, grandpa: deadpan}
+    cam: CAM_DUTCH
+    focus: lagzilla
+    emotion: humor
+    comic_burst: true
+    sfx: "cartoon/bonk.wav@0.0~0.9"
+  - id: b5
+    scene: casa_avo
+    line: {who: lagzilla, text: "What WALL?!"}
+    caption: "What WALL?!"
+    expr: {lagzilla: shocked, grandpa: smug}
+    cam: CAM_EXTREME
+    focus: lagzilla
+    emotion: choque
+  # ───────── 0:10 CHEFE ─────────
+  - id: b6
+    scene: casa_avo
+    line: {who: grandpa, text: "Level seventy four. Boss of this living room."}
+    caption: "Level 74. BOSS of this living room."
+    expr: {grandpa: proud, lagzilla: scared}
+    arms: {grandpa: [cane, cane]}
+    look: {grandpa: camera}
+    cam: CAM_DUTCH
+    focus: grandpa
+    emotion: tensão
+    sfx: "cartoon/brilho.wav@0.1~0.6"
+  - id: b7
+    scene: casa_avo
+    pause: 0.9
+    caption: "*WHACK*"
+    expr: {grandpa: determined, lagzilla: shocked}
+    cam: CAM_CLOSE
+    focus: lagzilla
+    emotion: choque
+    comic_burst: true
+    fx: [tv_gameover]
+    sfx: ["impactos_madeira/impact_wood_heavy_000.wav@0.0~0.9", "cartoon/apito_desce.wav@0.35~0.7"]
+  - id: b8
+    scene: casa_avo
+    line: {who: lagzilla, text: "You're the BOSS?!"}
+    caption: "You're the BOSS?!"
+    expr: {lagzilla: terrified, grandpa: smug}
+    cam: CAM_PULL
+    focus: lagzilla
+    emotion: choque
+  # ───────── 0:16 VIRAR O JOGO · papéis trocados ─────────
+  - id: b9
+    scene: casa_avo_b
+    pause: 0.5
+    caption: "*sits*"
+    expr: {grandpa: smug, lagzilla: shocked}
+    arms: {grandpa: [hold, hold]}
+    legs: {grandpa: sit_front}
+    cam: CAM_HERO
+    focus: grandpa
+    emotion: humor
+    sfx: "objetos/cloth_1.wav@0.0~0.6"
+  - id: b10
+    scene: casa_avo_b
+    line: {who: grandpa, text: "My turn."}
+    caption: "My turn."
+    expr: {grandpa: smug, lagzilla: shocked}
+    arms: {grandpa: [hold, hold]}
+    legs: {grandpa: sit_front}
+    look: {grandpa: camera}
+    cam: CAM_CLOSE
+    focus: grandpa
+    emotion: satisfação
+    fx: [tv_ko]
+    sfx: ["telemovel_interface/confirmation_001.wav@0.9~0.8"]
+  # ───────── 0:18 LOOP ─────────  o "!" salta para o Lagzilla
+  - id: b11
+    scene: casa_avo_b
+    line: {who: grandpa, text: "Move, boy."}
+    caption: "Move, boy."
+    expr: {grandpa: deadpan, lagzilla: shocked}
+    legs: {grandpa: sit_front}
+    cam: CAM_PULL
+    focus: lagzilla
+    emotion: humor
+    sfx: "telemovel_interface/click_001.wav@0.05~0.6"
+
+cta: {text: "WHO WINS? GRANDPA OR LAGZILLA? 👇", seconds: 1.4}
+
+story:
+  id: E005
+  title: "Grandpa is NOT an NPC"
+  status: draft
+  hook: {type: cold_open_action, text: "GRANDPA, MOVE! I'm about to WIN!", face_frame0: true, caption_frame0: true, intensity: 0.85}
+  conflict: "O Lagzilla quer a TV para ganhar o nível; o Avô, parado à frente dela, não se mexe"
+  curiosity:
+    device: counter
+    device_span: [b2, b10]
+    loops:
+      - {q: "Quem fica com a TV?", open: b1, close: b10, main: true}
+      - {q: "Porque é que o Avô não se mexe?", open: b2, close: b3}
+      - {q: "O que é o 'nível 74'?", open: b6, close: b7}
+  escalation: ["empurrar", "parede invisível", "o Avô é o chefe", "a bengala acaba o jogo"]
+  twist: {type: ironic_reversal, text: "O 'NPC' é o chefe final do jogo — e acaba o nível em 1 segundo", at: b7, recontextualizes: true}
+  punchline: {text: "My turn.", at: b10}
+  payoff: {valence_flip: true, reaction_intensity: 0.9, sfx: true, camera_accent: true}
+  final: {type: question_cta, cta_start: null}
+  gags: 5
+  hidden_details: 3
+  beats: {b1: hook, b2: escalation, b3: turn, b4: escalation, b5: escalation, b6: setup, b7: twist, b8: reaction, b9: setup, b10: payoff, b11: reaction, cta: cta}
