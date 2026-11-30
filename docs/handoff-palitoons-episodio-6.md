@@ -1,6 +1,6 @@
 # active-memory handoff: Palitoons — Episódio 6 (regras novas)
 
-**Handoff #e6 (v2)** · 2026-11-30 · Lineage: handoff-palitoons.md (24/11, chat 5) e handoff #10 (24/11, chat 6): regras de produção e publicação; handoff-palitoons-e5.md (29/11, chat 1): S08 "Grandpa is NOT an NPC" v6, agora arquivado; #e6 (30/11, chat "Organização de chats do projeto"): regras novas de cenários (mínimo 3, profundidade), nomes repostos, numeração Episódio 1–5 confirmada no YouTube, guião do Episódio 6 e escolha do Trio A de cenários
+**Handoff #e6 (v3)** · 2026-11-30 · Lineage: handoff-palitoons.md (24/11, chat 5) e handoff #10 (24/11, chat 6): regras de produção e publicação; handoff-palitoons-e5.md (29/11, chat 1): S08 "Grandpa is NOT an NPC" v6, agora arquivado; #e6 (30/11, chat "Organização de chats do projeto"): regras novas de cenários (mínimo 3, profundidade), nomes repostos, numeração Episódio 1–5 confirmada no YouTube, guião do Episódio 6 e escolha do Trio A de cenários
 
 ## 0. Instructions for Claude (read first)
 
@@ -44,6 +44,7 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 10. Um som por ação, sem sobreposições; música só em ~metade dos episódios.
 11. Nunca alterar ficheiros de sistema do Windows; nada no OneDrive; fora de PALITOS só consultar.
 12. "regra , atualizar notion , GitHub gogoole drive e comités" — no fim de cada bloco: Notion + commit/push GitHub (terminal do Windows, `core.autocrlf=input`) + Google Drive (pasta PALITOS) + docs do projeto.
+13. "OK planos fechados" (30/11/2026): planos gerais como base (~60%), CAM_CLOSE até 1,5 s (~30%), CAM_EXTREME até 0,8 s em 1–2 picos (~10%), PUSH/PULL até 20%; nunca cortar cabeça, cara, mão com o objeto da piada nem nas articulações; cada cenário novo entra com plano geral (secção 5-B do Anexo A).
 
 ## 5. Corrections log
 | # | Claude did | The user wanted |
@@ -179,7 +180,7 @@ Em caso de conflito com as instruções gerais do projeto, vale esta lista. **No
 - 15–22 s, melhor piada no fim, CTA, título simples, −12 LUFS, legendas grandes queimadas no vídeo.
 - **Marca do canal em todos os vídeos (29/11/2026):** logótipo PALITOONS (o mesmo da capa: pílula branca com contorno, palito e nome em Archivo Black) pequeno no canto superior esquerdo, acima da legenda (y < 110), durante o vídeo todo. Já está no PCE (BrandMark em Overlays.tsx). Os episódios 1–5 não a têm (decidido: não voltar a levantar).
 - Caixa do CTA preta com letra amarela, sem tapar mãos nem corpo das personagens, acima de y ≈ 1560.
-- Personagens completas (25–30% da altura), nunca cortadas; várias poses, movimento contínuo, reações exageradas. Cortes secos entre planos permitidos.
+- Personagens completas (25–30% da altura) nos planos gerais; planos fechados só como na secção 5-B. Várias poses, movimento contínuo, reações exageradas. Cortes secos entre planos permitidos.
 - **Mínimo de 3 cenários diferentes por episódio** (30/11/2026), todos no padrão da secção 5-A.
 - Cenários da biblioteca com "OK cenário" na primeira utilização; depois reutilizam-se sempre.
 - Som: um som por ação, sem sobreposições, biblioteca com licenças; música baixa e só em cerca de metade dos episódios.
@@ -214,6 +215,24 @@ Em caso de conflito com as instruções gerais do projeto, vale esta lista. **No
 - **Ecossistema:** cada local é criado uma vez, guardado na biblioteca (Stickville) com variantes e reutilizado em muitos episódios.
 - **Os 3 cenários de cada episódio:** lugares claramente diferentes entre si (interior/exterior, cor dominante diferente).
 - **Aprovação:** antes do "OK cenário", mostrar o cenário novo lado a lado com a imagem-modelo.
+
+#### 5-B. Planos e câmara ("OK planos fechados", 30/11/2026)
+Substitui a regra antiga "zoom ≤ 5% e proibidos grandes planos". Os planos fechados são a pontuação da piada; o plano geral é a base.
+
+| Plano | Quando | Duração máx. | Peso no vídeo |
+|---|---|---|---|
+| **Geral** (CAM_HERO, CAM_TOP, CAM_SIDE, CAM_OVER_SHOULDER, CAM_ORBIT, CAM_DUTCH): corpo inteiro + cenário | base, situação, entrada em cada cenário novo | sem limite | ~60% |
+| **Médio** (CAM_CLOSE): da cintura para cima | diálogo e reações | 1,5 s | ~30% |
+| **Grande plano** (CAM_EXTREME): só a cara | 1–2 picos por vídeo (choque, punchline) | 0,8 s | ~10% |
+| **CAM_PUSH / CAM_PULL** | crescendo antes da piada, revelação | zoom até 20% | — |
+
+Limites que não mudam:
+- Nunca cortar a cabeça nem a cara; nunca cortar a mão que segura o objeto da piada.
+- Nunca cortar nas articulações (pescoço, joelhos, tornozelos): o corte é na cintura ou no peito.
+- Cada cenário novo entra sempre com um plano geral (o espectador tem de perceber onde está).
+- Frame 0: plano médio com cara + conflito; logo a seguir um geral.
+- Logótipo, legenda e CTA sempre nas zonas seguras (nada em x > 940 nem abaixo de y ≈ 1600).
+- O Framing Guard do PCE aplica estes limites; os planos gerais continuam sem nada cortado.
 
 #### 6. Motor (PCE — Palitoons Cinematic Engine)
 - Existe para a retenção. Retenção vence visual; história forte > animação bonita; publicação consistente > perfeccionismo.

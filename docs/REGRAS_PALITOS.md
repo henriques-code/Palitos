@@ -36,7 +36,7 @@ Em caso de conflito com as instruções gerais do projeto, vale esta lista. **No
 - 15–22 s, melhor piada no fim, CTA, título simples, −12 LUFS, legendas grandes queimadas no vídeo.
 - **Marca do canal em todos os vídeos (29/11/2026):** logótipo PALITOONS (o mesmo da capa: pílula branca com contorno, palito e nome em Archivo Black) pequeno no canto superior esquerdo, acima da legenda (y < 110), durante o vídeo todo. Já está no PCE (BrandMark em Overlays.tsx). Os episódios 1–5 não a têm (decidido: não voltar a levantar).
 - Caixa do CTA preta com letra amarela, sem tapar mãos nem corpo das personagens, acima de y ≈ 1560.
-- Personagens completas (25–30% da altura), nunca cortadas; várias poses, movimento contínuo, reações exageradas. Cortes secos entre planos permitidos.
+- Personagens completas (25–30% da altura) nos planos gerais; planos fechados só como na secção 5-B. Várias poses, movimento contínuo, reações exageradas. Cortes secos entre planos permitidos.
 - **Mínimo de 3 cenários diferentes por episódio** (30/11/2026), todos no padrão da secção 5-A.
 - Cenários da biblioteca com "OK cenário" na primeira utilização; depois reutilizam-se sempre.
 - Som: um som por ação, sem sobreposições, biblioteca com licenças; música baixa e só em cerca de metade dos episódios.
@@ -71,6 +71,24 @@ Em caso de conflito com as instruções gerais do projeto, vale esta lista. **No
 - **Ecossistema:** cada local é criado uma vez, guardado na biblioteca (Stickville) com variantes e reutilizado em muitos episódios.
 - **Os 3 cenários de cada episódio:** lugares claramente diferentes entre si (interior/exterior, cor dominante diferente).
 - **Aprovação:** antes do "OK cenário", mostrar o cenário novo lado a lado com a imagem-modelo.
+
+## 5-B. Planos e câmara ("OK planos fechados", 30/11/2026)
+Substitui a regra antiga "zoom ≤ 5% e proibidos grandes planos". Os planos fechados são a pontuação da piada; o plano geral é a base.
+
+| Plano | Quando | Duração máx. | Peso no vídeo |
+|---|---|---|---|
+| **Geral** (CAM_HERO, CAM_TOP, CAM_SIDE, CAM_OVER_SHOULDER, CAM_ORBIT, CAM_DUTCH): corpo inteiro + cenário | base, situação, entrada em cada cenário novo | sem limite | ~60% |
+| **Médio** (CAM_CLOSE): da cintura para cima | diálogo e reações | 1,5 s | ~30% |
+| **Grande plano** (CAM_EXTREME): só a cara | 1–2 picos por vídeo (choque, punchline) | 0,8 s | ~10% |
+| **CAM_PUSH / CAM_PULL** | crescendo antes da piada, revelação | zoom até 20% | — |
+
+Limites que não mudam:
+- Nunca cortar a cabeça nem a cara; nunca cortar a mão que segura o objeto da piada.
+- Nunca cortar nas articulações (pescoço, joelhos, tornozelos): o corte é na cintura ou no peito.
+- Cada cenário novo entra sempre com um plano geral (o espectador tem de perceber onde está).
+- Frame 0: plano médio com cara + conflito; logo a seguir um geral.
+- Logótipo, legenda e CTA sempre nas zonas seguras (nada em x > 940 nem abaixo de y ≈ 1600).
+- O Framing Guard do PCE aplica estes limites; os planos gerais continuam sem nada cortado.
 
 ## 6. Motor (PCE — Palitoons Cinematic Engine)
 - Existe para a retenção. Retenção vence visual; história forte > animação bonita; publicação consistente > perfeccionismo.
