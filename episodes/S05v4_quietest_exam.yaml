@@ -1,0 +1,117 @@
+# PILOTO S05 v4 — "The quietest exam ever" — 1.º episódio 100% PCE (v1.2).
+# ⚠️ NÃO PUBLICAR neste chat. Mesmo guião e vozes do S05 v3 (aprovado como história), agora com:
+#   cenário com profundidade (sala_exame) · 44 emoções · Sound Director automático · Retention Director.
+id: S05v4
+title: "The quietest exam ever (piloto PCE)"
+seed: 5
+scene: {environment: sala_exame, night: 0.0}
+scale: 0.95
+cast:
+  olive:    {x: 230}
+  gus:      {x: 540}
+  stickbot: {x: 850}
+
+widgets:
+  - id: exame
+    type: timer
+    box: [416, 370, 248, 118]          # painel do temporizador da sala de exame
+    panel: false
+    keys: [[0, 20], [cnt.end, 0], [cta, 0], [cta+0.35, 20]]    # 0:20 → 0:00; volta a 0:20 na CTA (loop)
+
+beats:
+  - id: l1
+    line: {who: olive, text: "One sound... and we all fail."}
+    caption: "One sound... and we ALL fail."
+    expr: {olive: determined, gus: nervous, stickbot: neutral}
+    arms: {olive: [down, point]}
+    camera: push
+    focus: olive
+    sfx: "barriga/fs811612_stomach_rumble_1.wav@0.05~0.8"
+  - id: l2
+    line: {who: stickbot, text: "Silence level: perfect."}
+    caption: "Silence level: PERFECT."
+    expr: {stickbot: happy, gus: awkward_smile}
+    camera: snap
+    focus: stickbot
+  - id: rum
+    pause: 1.35
+    caption: "*grrrrumble*"
+    expr: {gus: terrified, olive: side_eye}
+    camera: push
+    focus: gus
+    sfx: "barriga/fs618147_tummy_rumble_wav.wav@0.02~1.3"
+  - id: sq
+    pause: 1.0
+    caption: "*squeak*"
+    expr: {gus: panicked, stickbot: suspicious}
+    camera: snap
+    focus: gus
+    sfx: "cadeiras/fs232240_chair5_wav.wav@0.05~0.9"
+  - id: l3
+    line: {who: stickbot, text: "Source: chair."}
+    expr: {stickbot: deadpan, gus: innocent}
+    camera: snap
+    focus: stickbot
+  - id: cnt
+    pause: 1.5
+    caption: "3... 2... 1..."
+    expr: {gus: frustrated, olive: nervous}
+    camera: push
+    focus: gus
+    comic_burst: true                  # tique-taque + "ding" do fim seguidos
+    sfx: "cartoon/tique_taque.wav@0.0~1.45"
+  - id: l4
+    line: {who: stickbot, text: "Exam over."}
+    expr: {stickbot: neutral, gus: gasp}
+    camera: full
+  - id: l5
+    line: {who: gus, text: "I did it!"}
+    caption: "I DID IT!"
+    expr: {gus: joyful, olive: proud}
+    camera: push
+    focus: gus
+  - id: toot
+    pause: 0.85
+    caption: "*TOOT*"
+    expr: {gus: innocent, olive: shocked, stickbot: double_take}
+    camera: snap
+    focus: gus
+    comic_burst: true
+    sfx: ["bufas/fs398284_whoopee_cushion.wav@0.0~0.7", "bufas/fs446000_fart_3.wav@0.75~0.4"]
+  - id: l6
+    line: {who: stickbot, text: "Sound detected. Everyone fails."}
+    caption: "Sound detected. EVERYONE fails."
+    expr: {stickbot: determined, olive: defeated, gus: guilty}
+    camera: snap
+    focus: stickbot
+    sfx: "cartoon/buzina.wav@0.02"
+  - id: l7
+    line: {who: olive, text: "Wow."}
+    expr: {olive: unimpressed, gus: awkward_smile}
+    look: {olive: gus}
+    camera: snap
+    focus: olive
+
+cta: {text: "COULD YOU HOLD IT? COMMENT YES or NO", seconds: 1.4}
+
+story:
+  id: S05v4
+  title: "The quietest exam ever (piloto PCE)"
+  status: draft
+  hook: {type: stakes_rule, text: "One sound... and we ALL fail.", face_frame0: true, caption_frame0: true, intensity: 0.75}
+  conflict: "O Gus tem de aguentar o gás num exame onde um só som chumba a turma toda"
+  curiosity:
+    device: timer
+    device_span: [l1, cnt.end]
+    loops:
+      - {q: "O Gus aguenta? Chumbam todos?", open: l1, close: l6, main: true}
+      - {q: "Quem fez o barulho?", open: sq, close: l3}
+  escalation: ["rumble", "squeak", "contagem final", "exam over"]
+  twist: {type: false_victory, text: "'I DID IT!' … e escapa-lhe depois do fim", at: toot, recontextualizes: false}
+  punchline: {text: "Sound detected. EVERYONE fails.", at: l6}
+  payoff: {valence_flip: true, reaction_intensity: 0.85, sfx: true, camera_accent: true}
+  final: {type: loop_reset, cta_start: null}
+  gags: 5
+  hidden_details: 3
+  beats: {l1: hook, l2: setup, rum: escalation, sq: escalation, l3: turn, cnt: escalation, l4: turn,
+          l5: turn, toot: twist, l6: payoff, l7: reaction, cta: cta}

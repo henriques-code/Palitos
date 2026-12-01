@@ -1,0 +1,211 @@
+# Episódio 6 — "Matchy can't hide from smoke detectors 🔥🚨 #shorts" — guião v3 (OK guião Episódio 6 v3, 30/11/2026).
+# ⚠️ NÃO PUBLICAR sem "OK Episódio 6 todas" + OK por plataforma.
+# Porque é que alguém vê até ao fim? Regra de três (sala → campismo → quartel) e a fuga acaba na festa-surpresa: loop narrativo.
+# Easter egg de rewatch: o mesmo detetor "G.S. SAFETY CO." (Grandpa Stick) nos 3 cenários.
+# Estado: episódio completo (13 planos, 3 cenários). Variantes de elenco: "cenario__b" desenha o mesmo cenário com outro elenco.
+id: EP06
+title: "Matchy can't hide from smoke detectors"
+seed: 6
+format: remotion
+scale: 0.95
+
+scenes:
+  casa_matchy_sala:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 290}, olive: {x: 790}}
+  parque_campismo:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 800}}
+  parque_campismo__b:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 800}, grandpa: {x: 300}}
+  bombeiros:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 540}}
+  bombeiros__b:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 330}, grandpa: {x: 700}}
+  bombeiros__c:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 250}, grandpa: {x: 540}, olive: {x: 830}}
+
+beats:
+  # ───────────── CENÁRIO 1 · SALA (festa) ─────────────  choque → humor → tensão → medo
+  - id: b1a
+    scene: casa_matchy_sala
+    line: {who: matchy, text: "WHY ME?!"}
+    caption: "WHY ME?!"
+    expr: {matchy: shocked, olive: gasp}
+    cam: CAM_CLOSE             # frame 0: plano médio, cara + cabeça acesa + detetor a gritar
+    focus: matchy
+    emotion: choque
+    comic_burst: true
+    fx: [alarm]
+    sfx: "cartoon/detetor_alarme.wav@0.0"         # alarme desde 0,0 s (regra do episódio)
+  - id: b1b
+    scene: casa_matchy_sala
+    line: {who: olive, text: "It's YOUR birthday, Matchy!"}
+    caption: "It's YOUR birthday, Matchy!"
+    expr: {olive: excited, matchy: embarrassed}
+    cam: CAM_HERO              # logo a seguir um geral: festa, bolo, detetor
+    focus: olive
+    emotion: humor
+    comic_burst: true
+    fx: [alarm, candles_out]
+    sfx: ["cartoon/splat.wav@0.35", "cartoon/chama_apaga.wav@0.95"]   # bolo na cabeça → chama apaga
+  - id: b2
+    scene: casa_matchy_sala
+    pause: 0.7
+    caption: "BEEP BEEP BEEP"
+    expr: {matchy: terrified, olive: shocked}
+    cam: CAM_EXTREME           # pico 1: o LED do detetor G.S.
+    focus: matchy
+    emotion: tensão
+    comic_burst: true
+    fx: [alarm]
+    sfx: "cartoon/detetor_alarme.wav@0.0~0.7"      # LED do detetor G.S. (insert)
+  - id: b3
+    scene: casa_matchy_sala
+    line: {who: matchy, text: "I need somewhere with NO detectors!"}
+    caption: "I need somewhere with NO detectors!"
+    expr: {matchy: panicked, olive: shocked}
+    cam: CAM_PUSH
+    focus: matchy
+    emotion: medo
+    comic_burst: true
+    fx: [alarm]
+    sfx: "cartoon/whoosh_rapido.wav@0.02"           # arranque da corrida
+
+  # ───────────── CENÁRIO 2 · PARQUE DE CAMPISMO (noite) ─────────────  alívio → tensão → humor → pânico
+  - id: b4
+    scene: parque_campismo
+    line: {who: matchy, text: "Nature. Finally. PEACE."}
+    caption: "Nature. Finally. PEACE."
+    pose: {matchy: alivio}
+    cam: CAM_HERO              # cenário novo entra com plano geral: céu estrelado, lago, tenda e fogueira (o CAM_TOP achatava o cenário)
+    focus: matchy
+    emotion: alívio
+    comic_burst: true
+    sfx: ["cartoon/fogueira_crepitar.wav@0.15~1.3"]
+  - id: b5
+    scene: parque_campismo
+    line: {who: matchy, text: "...oh no."}
+    caption: "...oh no."
+    expr: {matchy: scared}
+    arms: {matchy: [front, front]}
+    cam: CAM_CLOSE             # plano médio: faísca da fogueira acende-lhe a cabeça
+    focus: matchy
+    emotion: tensão
+    comic_burst: true
+    fx: [spark]
+    sfx: ["cartoon/chama_acende.wav@0.05"]
+  - id: b6
+    scene: parque_campismo__b
+    pause: 1.3
+    caption: "BEEP"
+    expr: {grandpa: deadpan, matchy: terrified}
+    arms: {grandpa: [front, front], matchy: [front, front]}
+    cam: CAM_OVER_SHOULDER     # por cima do ombro do Avô: o detetor G.S. apita e o Matchy fica encurralado
+    from: grandpa
+    focus: matchy
+    emotion: humor
+    comic_burst: true
+    fx: [beep]
+    sfx: "cartoon/detetor_alarme.wav@0.0~1.0"
+  - id: b7
+    scene: parque_campismo__b
+    line: {who: matchy, text: "NOWHERE is safe!"}
+    caption: "NOWHERE is safe!"
+    pose: {matchy: corrida_panico_a}
+    expr: {grandpa: smug}
+    cam: CAM_DUTCH             # ângulo torto = pânico; pássaros a fugir
+    focus: matchy
+    emotion: pânico
+    comic_burst: true
+    fx: [birds]
+    sfx: ["cartoon/passaros_fuga.wav@0.0~1.0"]
+  # ───────────── CENÁRIO 3 · QUARTEL DOS BOMBEIROS ─────────────  curiosidade → satisfação → choque → humor → twist → punchline
+  - id: b8
+    scene: bombeiros
+    line: {who: matchy, text: "They'll NEVER look here."}
+    caption: "They'll NEVER look here."
+    pose: {matchy: esconder_algo}
+    expr: {matchy: scheming}
+    cam: CAM_HERO              # entrada no quartel: plano geral, camião, varão e faixa ao fundo
+    focus: matchy
+    emotion: curiosidade
+  - id: b9
+    scene: bombeiros
+    line: {who: matchy, text: "Smartest. Plan. Ever."}
+    caption: "Smartest. Plan. Ever."
+    pose: {matchy: orgulho}
+    expr: {matchy: smug}
+    cam: CAM_CLOSE
+    focus: matchy
+    emotion: satisfação
+    comic_burst: true
+    sfx: ["cartoon/pop.wav@0.1"]
+  - id: b10
+    scene: bombeiros
+    pause: 0.7
+    caption: "WEEE-OOO!"
+    expr: {matchy: shocked}
+    cam: CAM_EXTREME           # pico 2: a sirene acende por cima dele
+    focus: matchy
+    emotion: choque
+    comic_burst: true
+    fx: [siren]
+    sfx: "cartoon/sirene_bombeiros.wav@0.0~0.7"
+  - id: b11
+    scene: bombeiros
+    line: {who: matchy, text: "NOOO!"}
+    caption: "NOOO!"
+    pose: {matchy: panico}
+    expr: {matchy: terrified}
+    cam: CAM_ORBIT             # órbita falsa à volta do caos: 4 bombeiros no varão, mangueiras
+    focus: matchy
+    emotion: humor
+    comic_burst: true
+    fx: [siren, pole, hose]
+    sfx: ["cartoon/varao_escorregar.wav@0.0~0.45", "cartoon/agua_jato.wav@0.6~1.0"]
+  - id: b12
+    scene: bombeiros__b
+    line: {who: grandpa, text: "Safety first."}
+    caption: "Safety first."
+    expr: {grandpa: smug, matchy: defeated}
+    arms: {grandpa: [hips, hips]}
+    cam: CAM_CLOSE             # twist: o Chefe dos bombeiros é o Avô
+    focus: grandpa
+    emotion: twist
+    comic_burst: true
+    sfx: ["cartoon/surpresa.wav@1.05~0.6"]
+  - id: b13
+    scene: bombeiros__c
+    line: {who: olive, text: "SURPRISE!"}
+    caption: "SURPRISE!"
+    expr: {olive: excited, grandpa: laughing, matchy: shocked}
+    cam: CAM_HERO              # punchline em plano geral: faixa HAPPY BIRTHDAY MATCHY!, bolo, cabeça a acender
+    focus: olive
+    emotion: punchline
+    comic_burst: true
+    fx: [banner]
+    sfx: ["cartoon/chama_acende.wav@0.5"]
+  - id: b14
+    scene: bombeiros__c
+    pause: 1.0
+    caption: "WHY. ME."
+    expr: {matchy: shocked, olive: giggle, grandpa: laughing}
+    cam: CAM_CLOSE             # remate: a mesma cara do frame 0 → loop
+    focus: matchy
+    emotion: choque
+    comic_burst: true
+    sfx: ["cartoon/detetor_alarme.wav@0.0~0.7"]
+
+cta: {text: "WHERE SHOULD MATCHY HIDE NEXT?", seconds: 1.4}
+
+story:
+  id: EP06
+  title: "Matchy can't hide from smoke detectors"
+  status: draft
+  hook: {type: conflict_frame0, text: "WHY ME?!", face_frame0: true, caption_frame0: true, intensity: 0.9}
+  conflict: "A cabeça do Matchy acende e todos os detetores disparam — e o Avô instalou-os em todo o lado"

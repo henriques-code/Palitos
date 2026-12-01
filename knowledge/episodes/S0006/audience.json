@@ -1,0 +1,237 @@
+{
+ "windows": [
+  {
+   "window": "0-2s",
+   "from_s": 0.0,
+   "to_s": 2.0,
+   "score": 93.8,
+   "components": {
+    "rosto no fotograma 0": 1.0,
+    "conflito até 1 s": 1.0,
+    "1.ª fala até 0,5 s": 1.0,
+    "legenda no fotograma 0": 1.0,
+    "movimento visual": 0.589,
+    "mudança significativa": 1.0
+   }
+  },
+  {
+   "window": "2-5s",
+   "from_s": 2.0,
+   "to_s": 5.0,
+   "score": 82.8,
+   "components": {
+    "informação nova": 1.0,
+    "pergunta em aberto": 1.0,
+    "sem imagem parada": 0.667,
+    "fala ou ação": 0.933,
+    "dispositivo de progresso": 0.21
+   }
+  },
+  {
+   "window": "5-10s",
+   "from_s": 5.0,
+   "to_s": 10.0,
+   "score": 84.6,
+   "components": {
+    "informação nova": 1.0,
+    "pergunta em aberto": 0.624,
+    "sem imagem parada": 1.0,
+    "fala ou ação": 0.9,
+    "dispositivo de progresso": 0.546
+   }
+  },
+  {
+   "window": "recompensa final",
+   "from_s": 14.2,
+   "to_s": 18.375147392290252,
+   "score": 93.5,
+   "components": {
+    "payoff": 99.9,
+    "rewatch": 87.0
+   }
+  }
+ ],
+ "final_reward": 93.5,
+ "attention_end": 58.5,
+ "attention_curve": [
+  [
+   0.0,
+   100.0
+  ],
+  [
+   0.5,
+   100.0
+  ],
+  [
+   1.0,
+   99.0
+  ],
+  [
+   1.5,
+   98.0
+  ],
+  [
+   2.0,
+   97.0
+  ],
+  [
+   2.5,
+   97.5
+  ],
+  [
+   3.0,
+   96.5
+  ],
+  [
+   3.5,
+   94.0
+  ],
+  [
+   4.0,
+   91.5
+  ],
+  [
+   4.5,
+   92.0
+  ],
+  [
+   5.0,
+   91.0
+  ],
+  [
+   5.5,
+   90.0
+  ],
+  [
+   6.0,
+   89.0
+  ],
+  [
+   6.5,
+   88.0
+  ],
+  [
+   7.0,
+   87.0
+  ],
+  [
+   7.5,
+   86.0
+  ],
+  [
+   8.0,
+   85.0
+  ],
+  [
+   8.5,
+   82.5
+  ],
+  [
+   9.0,
+   80.0
+  ],
+  [
+   9.5,
+   79.0
+  ],
+  [
+   10.0,
+   79.5
+  ],
+  [
+   10.5,
+   77.0
+  ],
+  [
+   11.0,
+   74.5
+  ],
+  [
+   11.5,
+   75.0
+  ],
+  [
+   12.0,
+   74.0
+  ],
+  [
+   12.5,
+   71.5
+  ],
+  [
+   13.0,
+   70.5
+  ],
+  [
+   13.5,
+   68.0
+  ],
+  [
+   14.0,
+   68.5
+  ],
+  [
+   14.5,
+   70.5
+  ],
+  [
+   15.0,
+   68.0
+  ],
+  [
+   15.5,
+   65.5
+  ],
+  [
+   16.0,
+   66.0
+  ],
+  [
+   16.5,
+   65.0
+  ],
+  [
+   17.0,
+   63.0
+  ],
+  [
+   17.5,
+   62.0
+  ],
+  [
+   18.0,
+   58.5
+  ]
+ ],
+ "early_exits": [
+  {
+   "t_s": 0,
+   "severity": "média",
+   "kind": "1.º segundo parado",
+   "why": "Movimento médio no 1.º s = 0.0072 (o gancho depende só de texto e voz)",
+   "fix": "Push-in rápido, tremor de impacto ou gesto exagerado nos primeiros 15 fotogramas"
+  },
+  {
+   "t_s": 2.57,
+   "severity": "média",
+   "kind": "imagem parada",
+   "why": "1.8 s sem mudança significativa",
+   "fix": "Reação de quem ouve, micro push de câmara ou mudança de pose (Life/Retention Director)"
+  },
+  {
+   "t_s": 9.67,
+   "severity": "média",
+   "kind": "imagem parada",
+   "why": "1.7 s sem mudança significativa",
+   "fix": "Reação de quem ouve, micro push de câmara ou mudança de pose (Life/Retention Director)"
+  }
+ ],
+ "_meta": {
+  "engine": "0.1.0",
+  "rules_wps_band": [
+   1.6,
+   2.6
+  ],
+  "evaluated_at": "2026-11-29T09:59:22+00:00"
+ }
+}

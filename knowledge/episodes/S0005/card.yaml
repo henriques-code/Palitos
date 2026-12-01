@@ -1,0 +1,34 @@
+# Base de conhecimento — S05 v3 "The quietest exam ever" (gancho A, NÃO publicado). Tempos do timeline.json (Fase 1).
+id: S0005
+title: "The quietest exam ever"
+status: produced
+published: null
+script: short05_v3.py
+cast: [gus, olive, stickbot]
+environment: escola
+hook:
+  type: stakes_rule
+  text: "One sound... and we ALL fail."
+  face_frame0: true
+  caption_frame0: true
+  intensity: 0.7
+conflict: "O Gus tem de aguentar o gás num exame onde um só som chumba a turma toda"
+curiosity:
+  device: timer
+  device_span: [0.0, 9.67]       # 0:20 → 0:00
+  loops:
+    - {q: "O Gus aguenta? Chumbam todos?", open: 0.0, close: 13.27, main: true}
+    - {q: "Quem fez o barulho?", open: 5.65, close: 6.71}
+escalation: ["rumble", "squeak", "contagem 0:03", "exam over"]
+twist:
+  type: false_victory
+  text: "'I DID IT!' … e escapa-lhe depois do fim"
+  at: 11.37
+  recontextualizes: false
+punchline: {text: "Sound detected. EVERYONE fails.", at: 13.27}
+payoff: {valence_flip: true, reaction_intensity: 0.8, sfx: true, camera_accent: false}
+final: {type: loop_reset, cta_start: 17.2, text: "Temporizador volta a 0:20 + 'COULD YOU HOLD IT? COMMENT YES or NO'"}
+gags: 5
+hidden_details: 2              # quadro "Spell 'silence'", testes com F
+beats: {l1: hook, l2: setup, rum: escalation, sq: escalation, l3: turn, cnt: escalation, l4: turn,
+        l5: turn, toot: twist, l6: payoff, l7: reaction, cta: cta}

@@ -1,0 +1,47 @@
+{
+ "episode": "short06_views.py",
+ "rules": {
+  "duration_ok": true
+ },
+ "logical": {
+  "duration_s": 18.375,
+  "segments": 11,
+  "lines": 6,
+  "speech_s": 10.395,
+  "speech_coverage": 0.566,
+  "words": 19,
+  "wps": 1.828,
+  "first_speech_s": 0.03,
+  "longest_no_speech_s": 3.46,
+  "hook_words": 5,
+  "hook_text": "StickBot! One MILLION views. NOW!",
+  "punchline_text": "It was ME.",
+  "punchline_words": 3,
+  "punchline_at_s": 14.202,
+  "time_after_punchline_s": 2.85,
+  "mean_segment_s": 1.67,
+  "expression_changes": 27,
+  "expression_changes_per_s": 1.469,
+  "expressions_used": 12
+ },
+ "pixel": {
+  "frames": 551,
+  "fps": 30,
+  "duration_s": 18.3667,
+  "motion_mean": 0.0101,
+  "motion_p90": 0.0276,
+  "subtle_coverage": 0.6618,
+  "significant_per_s": 1.3612,
+  "shot_changes": 10,
+  "shot_changes_per_10s": 5.4446,
+  "hard_cuts": 0,
+  "mean_shot_s": 1.6697,
+  "longest_quiet_s": 1.8333,
+  "longest_quiet_at_s": 2.5667,
+  "quiet_2s_windows": 0,
+  "first_change_s": 0.0667,
+  "motion_first_1s": 0.0072,
+  "motion_last_3s": 0.0073,
+  "edge_density_mean": 0.0714
+ }
+}

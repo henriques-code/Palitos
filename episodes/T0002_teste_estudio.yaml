@@ -1,0 +1,93 @@
+# ⚠️ TESTE TÉCNICO DO MOTOR (PCE v1.1) — NÃO É UM EPISÓDIO, NÃO PUBLICAR.
+# Prova: cenário aprovado da biblioteca (estúdio da Lexi), contador protegido no monitor,
+# vida obrigatória, olhar para quem fala, Framing Guard e veto do Story Director antes do render.
+id: T0002
+title: "Teste do motor no estúdio (não publicar)"
+seed: 23
+scene: {environment: estudio_lexi, night: 0.0}
+scale: 0.95
+cast:
+  olive:    {x: 230}
+  lexi:     {x: 540}
+  stickbot: {x: 850}
+
+widgets:
+  - id: likes
+    type: counter
+    box: [328, 560, 460, 330]          # ecrã do monitor do estúdio (SCR do S06)
+    panel: false
+    label: "LIKES"
+    curve: exp
+    keys: [[0, 12], [b3, 12], [b3.end, 1000000]]
+
+beats:
+  - id: b1
+    line: {who: lexi, text: "StickBot! I need a MILLION likes. NOW!"}
+    expr: {lexi: angry, stickbot: neutral, olive: deadpan}
+    arms: {lexi: [hips, point]}
+    camera: push
+  - id: b2
+    line: {who: stickbot, text: "Command accepted."}
+    expr: {stickbot: happy, lexi: smug}
+    camera: snap
+    focus: stickbot
+  - id: b3
+    pause: 2.4
+    expr: {lexi: love, olive: suspicious}
+    hop: [lexi]
+    camera: push
+    focus: lexi
+    sfx: cartoon/apito_sobe.wav
+    caption: "(likes going UP)"
+  - id: b4
+    line: {who: lexi, text: "I'm a STAR!"}
+    expr: {lexi: laugh}
+    arms: {lexi: [both_up, both_up]}
+    camera: full
+  - id: b5
+    line: {who: olive, text: "Cool. Who liked it?"}
+    expr: {olive: suspicious, lexi: smug}
+    arms: {olive: [cross, cross]}
+    camera: snap
+    focus: olive
+  - id: b6
+    line: {who: stickbot, text: "Bots. One million bots."}
+    expr: {stickbot: neutral, lexi: surprised}
+    camera: push
+    focus: stickbot
+  - id: b7
+    line: {who: stickbot, text: "They are my cousins."}
+    expr: {stickbot: happy, lexi: shocked, olive: smug}
+    arms: {stickbot: [wave, down]}
+    camera: snap
+    focus: stickbot
+    sfx: cartoon/risco_disco.wav
+  - id: b8
+    pause: 1.1
+    expr: {lexi: crying}
+    look: {stickbot: camera, olive: lexi}
+    camera: snap
+    focus: lexi
+
+cta: {text: "FOLLOW · BE A REAL FAN", seconds: 1.4}
+
+story:
+  id: T0002
+  title: "Teste no estúdio"
+  status: draft
+  hook: {type: demand_impossible, text: "StickBot! I need a MILLION likes. NOW!", face_frame0: true, caption_frame0: true, intensity: 0.8}
+  conflict: "A Lexi exige 1 milhão de likes já"
+  curiosity:
+    device: counter
+    device_span: [b3, b3.end]
+    loops:
+      - {q: "Ela vai ter 1M likes?", open: b1, close: b4}
+      - {q: "Quem deu os likes?", open: b5, close: null, main: true}
+  escalation: ["contador a subir", "salto", "I'm a STAR"]
+  twist: {type: literal_ai, text: "Bots. One million bots.", at: b6, recontextualizes: true}
+  punchline: {text: "They are my cousins.", at: null}
+  payoff: {valence_flip: true, reaction_intensity: 0.9, sfx: true, camera_accent: true}
+  final: {type: freeze_reaction, cta_start: null}
+  gags: 4
+  hidden_details: 2
+  beats: {b1: hook, b2: setup, b3: escalation, b4: escalation, b5: turn, b6: twist, b7: payoff, b8: reaction, cta: cta}

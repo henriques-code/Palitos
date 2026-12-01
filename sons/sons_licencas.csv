@@ -417,3 +417,22 @@ ambiente_cozinha/fs593182_bacon_sizzling.wav,ambiente_cozinha,Freesound (pré-vi
 _rejeitados/fs364904_stove.wav,ambiente_cozinha,Freesound (pré-visualização HQ),TiesWijnen,CC0 1.0,https://freesound.org/people/TiesWijnen/sounds/364904/,Não,Stove
 ambiente_cozinha/fs72623_microwave_open_close.wav,ambiente_cozinha,Freesound (pré-visualização HQ),j1987,CC0 1.0,https://freesound.org/people/j1987/sounds/72623/,Não,microwave_open_close.wav
 objetos/fs222603_camera_closing.wav,objetos,Freesound (pré-visualização HQ),CaptainPalmberg,CC0 1.0,https://freesound.org/people/CaptainPalmberg/sounds/222603/,Não,Camera Closing.mp3
+bufas/fs446000_fart_3.wav,bufas,Freesound (pré-visualização HQ),Breviceps,CC0 1.0,https://freesound.org/people/Breviceps/sounds/446000/,Não,Fart 3
+bufas/fs445998_fart_1.wav,bufas,Freesound (pré-visualização HQ),Breviceps,CC0 1.0,https://freesound.org/people/Breviceps/sounds/445998/,Não,Fart 1
+bufas/fs445999_fart_2.wav,bufas,Freesound (pré-visualização HQ),Breviceps,CC0 1.0,https://freesound.org/people/Breviceps/sounds/445999/,Não,Fart 2
+bufas/fs523467_perfect_fart_mp3.wav,bufas,Freesound (pré-visualização HQ),TV_LING,CC0 1.0,https://freesound.org/people/TV_LING/sounds/523467/,Não,perfect-fart.mp3
+bufas/fs26793_little_parp_wav.wav,bufas,Freesound (pré-visualização HQ),Walter_Odington,CC0 1.0,https://freesound.org/people/Walter_Odington/sounds/26793/,Não,little parp.wav
+bufas/fs398284_whoopee_cushion.wav,bufas,Freesound (pré-visualização HQ),FlashTrauma,CC0 1.0,https://freesound.org/people/FlashTrauma/sounds/398284/,Não,Whoopee Cushion
+bufas/fs97979_raspberry_aif.wav,bufas,Freesound (pré-visualização HQ),oldedgar,CC0 1.0,https://freesound.org/people/oldedgar/sounds/97979/,Não,Raspberry.aif
+bufas/fs241000_short_fart_01.wav,bufas,Freesound (pré-visualização HQ),DSISStudios,CC0 1.0,https://freesound.org/people/DSISStudios/sounds/241000/,Não,Short Fart_01
+barriga/fs447911_growling_stomach_stomach_rumbl.wav,barriga,Freesound (pré-visualização HQ),Breviceps,CC0 1.0,https://freesound.org/people/Breviceps/sounds/447911/,Não,Growling stomach / Stomach rumbles
+barriga/fs618147_tummy_rumble_wav.wav,barriga,Freesound (pré-visualização HQ),AddictPunk,CC0 1.0,https://freesound.org/people/AddictPunk/sounds/618147/,Não,Tummy Rumble.wav
+barriga/fs811612_stomach_rumble_1.wav,barriga,Freesound (pré-visualização HQ),DieUntergang,CC0 1.0,https://freesound.org/people/DieUntergang/sounds/811612/,Não,stomach rumble_1
+cadeiras/fs232240_chair5_wav.wav,cadeiras,Freesound (pré-visualização HQ),lezaarth,CC0 1.0,https://freesound.org/people/lezaarth/sounds/232240/,Não,chair5.wav
+cadeiras/fs232232_chair12_wav.wav,cadeiras,Freesound (pré-visualização HQ),lezaarth,CC0 1.0,https://freesound.org/people/lezaarth/sounds/232232/,Não,chair12.wav
+cartoon/detetor_alarme.wav,cartoon,Sintetizado em código (numpy; alarme de detetor de fumo, 3 bips ~3,1 kHz),Palitoons,Próprio (todos os direitos),—,Não,detetor_alarme.wav
+cartoon/sirene_bombeiros.wav,cartoon,Sintetizado em código (numpy; sirene de duas notas),Palitoons,Próprio (todos os direitos),—,Não,sirene_bombeiros.wav
+cartoon/fogueira_crepitar.wav,cartoon,Sintetizado em código (numpy; ruído + estalidos),Palitoons,Próprio (todos os direitos),—,Não,fogueira_crepitar.wav
+cartoon/passaros_fuga.wav,cartoon,Sintetizado em código (numpy; chilreios rápidos),Palitoons,Próprio (todos os direitos),—,Não,passaros_fuga.wav
+cartoon/agua_jato.wav,cartoon,Sintetizado em código (numpy; ruído filtrado de jato de água),Palitoons,Próprio (todos os direitos),—,Não,agua_jato.wav
+cartoon/varao_escorregar.wav,cartoon,Sintetizado em código (numpy; deslize metálico a descer),Palitoons,Próprio (todos os direitos),—,Não,varao_escorregar.wav

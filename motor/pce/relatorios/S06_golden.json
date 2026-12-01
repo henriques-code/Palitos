@@ -1,0 +1,11 @@
+{
+ "frames": 551,
+ "identical_frames": 551,
+ "only_in_a": [],
+ "only_in_b": [],
+ "differing_frames": 0,
+ "worst_frame": null,
+ "worst_mean_abs": 0.0,
+ "mean_abs_over_differing": 0.0,
+ "differing_sample": []
+}

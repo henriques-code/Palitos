@@ -1,0 +1,47 @@
+{
+ "episode": "short03_checkout.py",
+ "rules": {
+  "duration_ok": false
+ },
+ "logical": {
+  "duration_s": 28.744,
+  "segments": 14,
+  "lines": 8,
+  "speech_s": 18.954,
+  "speech_coverage": 0.659,
+  "words": 45,
+  "wps": 2.374,
+  "first_speech_s": 0.05,
+  "longest_no_speech_s": 4.74,
+  "hook_words": 5,
+  "hook_text": "Unexpected item in bagging area.",
+  "punchline_text": "Unexpected FIRE in bagging area.",
+  "punchline_words": 5,
+  "punchline_at_s": 23.725,
+  "time_after_punchline_s": 2.31,
+  "mean_segment_s": 2.053,
+  "expression_changes": 0,
+  "expression_changes_per_s": 0.0,
+  "expressions_used": 0
+ },
+ "pixel": {
+  "frames": 862,
+  "fps": 30,
+  "duration_s": 28.7333,
+  "motion_mean": 0.0206,
+  "motion_p90": 0.0415,
+  "subtle_coverage": 0.9117,
+  "significant_per_s": 2.1926,
+  "shot_changes": 16,
+  "shot_changes_per_10s": 5.5684,
+  "hard_cuts": 12,
+  "mean_shot_s": 1.6902,
+  "longest_quiet_s": 1.0,
+  "longest_quiet_at_s": 20.2667,
+  "quiet_2s_windows": 0,
+  "first_change_s": 0.0333,
+  "motion_first_1s": 0.0347,
+  "motion_last_3s": 0.0237,
+  "edge_density_mean": 0.0573
+ }
+}

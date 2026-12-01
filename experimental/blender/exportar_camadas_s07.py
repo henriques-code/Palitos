@@ -2,7 +2,7 @@
 #   python3 exportar_camadas_s07.py <pasta_s07_com_timeline.json> <pasta_saida> [t_ini] [t_fim]
 # Camadas: parede (com margem), chao (com margem), personagens (sequência com transparência), frente (vaso).
 import os, sys, subprocess, re
-AQUI=os.path.dirname(os.path.abspath(__file__))
+AQUI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','codigo')   # congelado em experimental/blender (24/11/2026)
 S07, OUTD = sys.argv[1], sys.argv[2]
 T0=float(sys.argv[3]) if len(sys.argv)>3 else 2.4
 T1=float(sys.argv[4]) if len(sys.argv)>4 else 6.4
