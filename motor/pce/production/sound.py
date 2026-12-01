@@ -104,7 +104,7 @@ def collect(src) -> list[Cue]:
                                 burst=bool(prev and prev.comic_burst)))
     prev_scene = None
     for b in spec.beats:                          # v2.0-R: whoosh na mudança de cenário
-        if b.scene and prev_scene and b.scene != prev_scene:
+        if b.scene and prev_scene and b.scene.split("__")[0] != prev_scene.split("__")[0]:
             cues.append(Cue(src._seg_by_id[b.id]["t0"] - 0.12, "cartoon/whoosh_rapido.wav", "cut",
                             f"mudança de cenário → {b.scene}"))
         prev_scene = b.scene or prev_scene
@@ -113,7 +113,8 @@ def collect(src) -> list[Cue]:
             cues.append(Cue(x.t0 + 0.02, DEFAULTS["retention"], "retention", x.reason))
     cta = next((s for s in src.segments if s.get("cta")), None)
     if cta:
-        cues.append(Cue(cta["t0"] + 0.3, DEFAULTS["cta"], "cta", "chamada para ação"))
+        prev_b = next((b for b in reversed(spec.beats) if src._seg_by_id[b.id]["t0"] < cta["t0"]), None)
+        cues.append(Cue(cta["t0"] + 0.3, DEFAULTS["cta"], "cta", "chamada para ação", burst=bool(prev_b and prev_b.comic_burst)))
     return cues
 
 

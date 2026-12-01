@@ -5,7 +5,7 @@
 import React from "react";
 import { boxesOf } from "../camera";
 import { BackWall, Ceiling, Floor, FloorBleed, FloorDecal, LeftWall, Mote, RD, RH, RightWall, RW, Standee } from "../Set3D";
-import { INK, Parquet, SceneDef, SceneProps, dustMotes, sinceFx } from "./common";
+import { PushDoor, INK, Parquet, SceneDef, SceneProps, dustMotes, sinceFx } from "./common";
 
 const TV_X = 430;      // a TV fica sempre aqui; o sofá fica em SOFA_X
 const SOFA_X = 730;
@@ -189,6 +189,7 @@ const makeRender = (sceneId: string) => ({ t, frame, ep, setFilter, beats }: Sce
         <ellipse cx={120} cy={210} rx={120} ry={30} fill="#FFE9A8" opacity={0.25} />
       </Standee>
       {/* L7 — atmosfera: raio de sol da janela, luz da TV e pó a flutuar */}
+      <PushDoor x={600} z={-200} t={t} beats={beats} filter={setFilter} leaf="#9B6A3C" trim="#5A3A22" />
       <Standee x={1000} z={-300} w={1300} h={1500} y={1500} opacity={0.14}>
         <polygon points="1000,0 1200,0 300,1500 -200,1500" fill="#FFE9A8" />
       </Standee>

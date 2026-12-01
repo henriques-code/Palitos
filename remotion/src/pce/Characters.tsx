@@ -1,5 +1,6 @@
 // Personagens no set 3D: desenho do rig APROVADO (vem do Python, regra 22) + luz + sombras.
 import React from "react";
+import { useCurrentFrame } from "remotion";
 import { H, W, charTop } from "./camera";
 import type { Light } from "./lighting";
 import { characterFilter } from "./lighting";
@@ -8,6 +9,35 @@ import { FloorDecal, FLOOR_LEVEL, ROOM, useCamT } from "./Set3D";
 
 const pose = (f: CharFrame, ep: Episode) =>
   `translate(${f.x.toFixed(1)},${charTop(f, ep.scale, ep.footY).toFixed(1)}) scale(${ep.scale}) translate(0,${ep.footY}) rotate(${f.r}) scale(${f.sx},${f.sy}) translate(0,${-ep.footY})`;
+
+
+/** Riscos brancos de movimento (speed lines) atrás da personagem quando corre, salta ou cai. Efeito universal PCE. */
+export const MotionLines: React.FC<{ ep: Episode; f: CharFrame; prev: CharFrame | undefined; frame: number }> = ({ ep, f, prev, frame }) => {
+  if (!prev) return null;
+  const vx = f.x - prev.x, vy = f.dy - prev.dy;       // variação em 3 frames
+  const sp = Math.hypot(vx, vy * 0.8);
+  if (sp < 14) return null;
+  const k = Math.min(1, (sp - 14) / 60);
+  const top = charTop(f, ep.scale, ep.footY), h = ep.footY * ep.scale;
+  const horiz = Math.abs(vx) >= Math.abs(vy) * 0.8;
+  const dir = horiz ? Math.sign(vx) : 0, vdir = horiz ? 0 : Math.sign(vy);
+  const lines = [0, 1, 2, 3, 4, 5].map((i) => {
+    const ph = Math.sin(frame * 0.9 + i * 2.1);
+    const len = (70 + 26 * i % 60 + 22 * ph) * (0.6 + 0.8 * k);
+    if (horiz) {
+      const y = top + h * (0.22 + 0.13 * i), x0 = f.x - dir * (70 + 16 * (i % 3) + 10 * ph);
+      return `M${x0},${y} l${-dir * len},0`;
+    }
+    const x = f.x + (i - 2.5) * 38, y0 = top + h * 0.5 - vdir * (h * 0.45 + 14 * ph);
+    return `M${x},${y0} l0,${-vdir * len}`;
+  });
+  return (
+    <g opacity={0.55 + 0.4 * k} strokeLinecap="round" fill="none">
+      {lines.map((d, i) => <path key={`o${i}`} d={d} stroke="#1B1B1B" strokeOpacity={0.28} strokeWidth={15} />)}
+      {lines.map((d, i) => <path key={`w${i}`} d={d} stroke="#FFFFFF" strokeWidth={9} />)}
+    </g>
+  );
+};
 
 /** Acentos do Emotion Director (!, ?, suor, linhas de choque, nuvem, brilhos), com entrada elástica. */
 export const Accent: React.FC<{ kind: string; x: number; y: number; lt: number }> = ({ kind, x, y, lt }) => {
@@ -35,11 +65,15 @@ export const Accent: React.FC<{ kind: string; x: number; y: number; lt: number }
 };
 
 /** Plano das personagens (z = 0). counterRx endireita as personagens na vista de cima (efeito "pop-up"). */
-export const CharactersPlane: React.FC<{ ep: Episode; row: CharFrame[]; light: Light; flick: number; counterRx: number; sortZ?: number }> = ({ ep, row, light, flick, counterRx }) => (
+export const CharactersPlane: React.FC<{ ep: Episode; row: CharFrame[]; light: Light; flick: number; counterRx: number; sortZ?: number }> = ({ ep, row, light, flick, counterRx }) => {
+  const frame = useCurrentFrame();
+  const prevRow = ep.frames[Math.max(0, Math.min(frame, ep.frames.length - 1) - 3)] ?? [];
+  return (
   <div style={{ position: "absolute", left: 0, top: 0, width: W, height: ROOM.FLOOR, transformOrigin: "0 0",
                 transform: `${useCamT()} translate(0px, ${ROOM.FLOOR}px) rotateX(${-counterRx}deg) translate(0px, ${-ROOM.FLOOR}px)`, filter: characterFilter(light, flick) }}>
     <svg width={W} height={ROOM.FLOOR} viewBox={`0 0 ${W} ${ROOM.FLOOR}`} style={{ overflow: "hidden" }}>
       <g dangerouslySetInnerHTML={{ __html: ep.defs }} />
+      {row.map((f) => <MotionLines key={`m${f.c}`} ep={ep} f={f} prev={prevRow.find((q) => q.c === f.c)} frame={frame} />)}
       {row.map((f) => (
         <g key={f.c} transform={pose(f, ep)} dangerouslySetInnerHTML={{ __html: ep.sprites[f.k] }} />
       ))}
@@ -48,7 +82,8 @@ export const CharactersPlane: React.FC<{ ep: Episode; row: CharFrame[]; light: L
       ))}
     </svg>
   </div>
-);
+  );
+};
 
 /** Sombras: contacto (elipse sob os pés) + sombra projetada deitada no chão (silhueta). */
 const CastShadowPlane: React.FC<{ ep: Episode; row: CharFrame[]; light: Light; sortZ?: number }> = ({ ep, row, light }) => (

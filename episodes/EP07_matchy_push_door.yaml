@@ -1,0 +1,203 @@
+# Episódio 7 — "Matchy vs. the PUSH door 🚪 #shorts" — guião v2 (≥ 9/10). ⚠️ NÃO PUBLICAR sem "OK Episódio 7 todas".
+# Porque é que alguém vê até ao fim? A placa PUSH vê-se SEMPRE antes de o Matchy perceber (ironia dramática), regra de três
+# (biblioteca → cinema → casa do Avô), twist duplo (a Olive empurra com um dedo; no fim a porta diz PULL e ele empurra) e loop no frame 0.
+id: EP07
+title: "Matchy vs. the PUSH door"
+seed: 7
+format: remotion
+scale: 0.95
+
+scenes:
+  biblioteca:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 330}, olive: {x: 820}}
+  cinema:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 330}, olive: {x: 820}}
+  casa_avo:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 330}, olive: {x: 820}}
+  casa_avo__b:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 330}, olive: {x: 700}}
+
+beats:
+  # ───────── PORTA 1 · BIBLIOTECA ─────────  tensão → humor
+  - id: b1
+    scene: biblioteca
+    line: {who: matchy, text: "OPEN. UP!"}
+    caption: "OPEN. UP!"
+    pose: {matchy: puxar}
+    expr: {matchy: angry, olive: deadpan}
+    cam: CAM_CLOSE             # frame 0: cara + cabeça a fumegar + conflito (puxador) + placa PUSH atrás
+    focus: matchy
+    emotion: tensão
+    comic_burst: true
+    fx: [spark]
+    sfx: ["cartoon/chama_acende.wav@0.05"]
+  - id: b2
+    scene: biblioteca
+    line: {who: olive, text: "Matchy—"}
+    caption: "Matchy—"
+    pose: {matchy: puxar}
+    expr: {olive: deadpan, matchy: angry}
+    cam: CAM_HERO              # geral: a placa PUSH lê-se com clareza
+    focus: olive
+    emotion: humor
+  - id: b3
+    scene: biblioteca
+    line: {who: matchy, text: "NOT NOW!"}
+    caption: "NOT NOW!"
+    pose: {matchy: raiva_explosiva}
+    expr: {matchy: angry, olive: deadpan}
+    cam: CAM_DUTCH             # ângulo torto = fúria
+    focus: matchy
+    emotion: tensão
+    comic_burst: true
+    fx: [spark]
+    sfx: ["cartoon/bonk.wav@0.1"]
+
+  - id: b3b
+    scene: biblioteca
+    pause: 0.7
+    caption: "…"
+    pose: {matchy: confronto}
+    expr: {matchy: angry, olive: deadpan}
+    cam: CAM_TOP               # vista de cima: duelo Matchy × porta
+    focus: matchy
+    emotion: tensão
+    sfx: ["cartoon/tique_taque.wav@0.0~0.7"]
+
+  # ───────── PORTA 2 · CINEMA ─────────  choque
+  - id: b4a
+    scene: cinema
+    pause: 1.2
+    caption: "DOOR #2"
+    pose: {matchy: corrida_dramatica}
+    expr: {matchy: angry, olive: deadpan}
+    cam: CAM_HERO              # cenário novo: plano geral com EXIT verde + PUSH
+    focus: matchy
+    emotion: curiosidade
+    comic_burst: true
+    sfx: ["cartoon/whoosh_rapido.wav@0.02"]
+  - id: b4
+    scene: cinema
+    line: {who: matchy, text: "THIS DOOR HATES ME!"}
+    caption: "THIS DOOR HATES ME!"
+    pose: {matchy: puxar}
+    expr: {matchy: angry, olive: deadpan}
+    cam: CAM_SIDE
+    focus: matchy
+    emotion: choque
+    fx: [spark]
+    sfx: ["cartoon/boing.wav@0.9"]
+  - id: b5
+    scene: cinema
+    line: {who: olive, text: "It's a door."}
+    caption: "It's a door."
+    expr: {olive: deadpan, matchy: embarrassed}
+    cam: CAM_CLOSE
+    focus: olive
+    emotion: humor
+    comic_burst: true
+    sfx: ["cartoon/risco_disco.wav@0.05"]
+
+  # ───────── PORTA 3 · CASA DO AVÔ ─────────  escalada → surpresa → twist
+  - id: b6a
+    scene: casa_avo
+    pause: 1.2
+    caption: "DOOR #3"
+    pose: {matchy: corrida_dramatica}
+    expr: {matchy: angry, olive: deadpan}
+    cam: CAM_HERO
+    focus: matchy
+    emotion: tensão
+    comic_burst: true
+    sfx: ["cartoon/whoosh_rapido.wav@0.02"]
+  - id: b6
+    scene: casa_avo
+    line: {who: matchy, text: "LAST WARNING."}
+    caption: "LAST WARNING."
+    pose: {matchy: raiva_explosiva}
+    expr: {matchy: angry, olive: scared}
+    cam: CAM_PUSH
+    focus: matchy
+    emotion: tensão
+    comic_burst: true
+    fx: [spark]
+    sfx: ["cartoon/chama_acende.wav@0.1"]
+  - id: b7
+    scene: casa_avo
+    pause: 0.9
+    caption: "…"
+    pose: {matchy: puxar}
+    expr: {matchy: angry, olive: suspicious}
+    cam: CAM_EXTREME           # pico 1: o puxador e a placa PUSH
+    focus: matchy
+    emotion: tensão
+    sfx: ["cartoon/tique_taque.wav@0.0~0.7"]
+  - id: b8open
+    scene: casa_avo__b
+    line: {who: olive, text: "Push."}
+    caption: "Push."
+    pose: {olive: empurrar}
+    expr: {olive: deadpan, matchy: shocked}
+    cam: CAM_OVER_SHOULDER     # twist 1: a Olive empurra com um dedo e a porta abre
+    focus: olive
+    emotion: surpresa
+    comic_burst: true
+    sfx: ["cartoon/surpresa.wav@0.25~0.6"]
+  - id: b9
+    scene: casa_avo__b
+    pause: 0.9
+    caption: "…"
+    pose: {matchy: choque_extremo}
+    expr: {matchy: shocked, olive: deadpan}
+    cam: CAM_EXTREME           # pico 2: a cara dele
+    focus: matchy
+    emotion: choque
+    comic_burst: true
+    sfx: ["cartoon/apito_desce.wav@0.0~0.7"]
+  - id: b10flash
+    scene: casa_avo__b
+    line: {who: matchy, text: "…I KNEW that."}
+    caption: "…I KNEW that."
+    pose: {matchy: orgulho}
+    expr: {matchy: smug, olive: deadpan}
+    cam: CAM_HERO              # a placa PUSH pisca
+    focus: matchy
+    emotion: satisfação
+    comic_burst: true
+    fx: [spark]
+    sfx: ["cartoon/brilho.wav@0.1", "cartoon/chama_acende.wav@0.5"]
+  - id: b10b
+    scene: casa_avo__b
+    pause: 1.0
+    caption: "(walks in)"
+    pose: {matchy: andar_normal}
+    expr: {matchy: smug, olive: deadpan}
+    cam: CAM_PULL              # afasta: ele entra com pose de vencedor — e a porta fecha
+    focus: matchy
+    emotion: satisfação
+    sfx: ["cartoon/whoosh_lento.wav@0.1"]
+  - id: b11pull
+    scene: casa_avo
+    line: {who: matchy, text: "OPEN. UP!"}
+    caption: "OPEN. UP!"
+    pose: {matchy: empurrar}
+    expr: {matchy: angry, olive: deadpan}
+    cam: CAM_CLOSE             # twist 2 + loop: a placa agora diz PULL; mesma cara do frame 0
+    focus: matchy
+    emotion: twist
+    comic_burst: true
+    fx: [spark]
+    sfx: ["cartoon/bonk.wav@0.6", "cartoon/chama_acende.wav@0.05"]
+
+cta: {text: "FOLLOW IF DOORS HATE YOU TOO", seconds: 1.8}
+
+story:
+  id: EP07
+  title: "Matchy vs. the PUSH door"
+  status: draft
+  hook: {type: conflict_frame0, text: "OPEN. UP!", face_frame0: true, caption_frame0: true, intensity: 0.9}
+  conflict: "O Matchy luta contra portas que dizem PUSH e a placa vê-se sempre antes de ele perceber"

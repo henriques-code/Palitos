@@ -65,8 +65,79 @@ export const Shockwave: React.FC<{ t: number; sx: number; sy: number }> = ({ t, 
   </svg>;
 };
 
+
+/** Submarino de brinquedo amarelo (EP06, fundo do mar): desce do topo e fica a balançar ao lado da personagem. */
+const Sub = ({ x, y, rot, flame }: { x: number; y: number; rot: number; flame: number }) => (
+  <Mote x={x} y={y} z={-40} size={320} rot={rot}>
+    <g transform="translate(160,170)">
+      {flame > 0 && <path d={`M-105,0 q${-60 * flame},-26 ${-130 * flame},0 q${-70 * flame},26 ${-130 * flame},0 z`} fill="#FF8A2A" stroke="#1B1B1B" strokeWidth={5} transform="scale(1,1)" />}
+      <path d="M-118,-8 l-30,-30 v76 z" fill="#E2402F" stroke="#1B1B1B" strokeWidth={7} strokeLinejoin="round" />
+      <ellipse cx={0} cy={0} rx={125} ry={62} fill="#FFD23F" stroke="#1B1B1B" strokeWidth={8} />
+      <path d="M-20,-60 v-34 h54" stroke="#1B1B1B" strokeWidth={13} fill="none" strokeLinecap="round" />
+      <path d="M-20,-60 v-34 h54" stroke="#9AA3AD" strokeWidth={6} fill="none" strokeLinecap="round" />
+      <circle cx={30} cy={-4} r={26} fill="#9CD8F5" stroke="#1B1B1B" strokeWidth={7} />
+      <circle cx={-48} cy={-4} r={16} fill="#9CD8F5" stroke="#1B1B1B" strokeWidth={6} />
+      <path d="M92,-6 l22,-14 M92,10 l22,14" stroke="#1B1B1B" strokeWidth={8} strokeLinecap="round" />
+      <path d="M-70,44 q60,16 140,0" stroke="#E2402F" strokeWidth={9} fill="none" />
+      <ellipse cx={-30} cy={-34} rx={40} ry={9} fill="#FFF3C4" opacity={0.7} />
+    </g>
+  </Mote>
+);
+
+export const ToySub = ({ t, x, y }: FxProps) => {
+  const k = Math.min(1, t / 0.9), e = 1 - Math.pow(1 - k, 3);
+  const bob = k >= 1 ? 10 * Math.sin((t - 0.9) * 5) : 0;
+  return <Sub x={x + 330} y={y - 900 + 1010 * e + bob} rot={-8 + 6 * Math.sin(t * 4)} flame={0} />;
+};
+
+/** O submarino sai disparado como foguete com a explosão do Matchy. */
+export const SubRocket = ({ t, x, y }: FxProps) => {
+  const py = y + 110 - 2600 * t * t * 0.9;
+  return <>
+    <Sub x={x + 330 - 80 * t} y={py} rot={-30 - 60 * t} flame={0.8 + 0.2 * Math.sin(t * 60)} />
+    {Array.from({ length: 10 }, (_, i) => (
+      <Mote key={i} x={x + 330 + 14 * Math.sin(i * 3 + t * 20)} y={py + 90 + i * 55 * t} z={-30} size={70}>
+        <circle cx={35} cy={35} r={14 + 10 * ((i * 7) % 3)} fill="#E8F7FF" stroke="#7FBBD8" strokeWidth={4} opacity={Math.max(0, 1 - i * 0.09)} />
+      </Mote>
+    ))}
+  </>;
+};
+
+/** Peixe-balão com detetor de fumo na barbatana: nada para dentro, enche, LED a piscar e alarme. */
+export const Puffer = ({ t, x, y }: FxProps) => {
+  const inflate = Math.min(1, Math.max(0, (t - 0.15) / 0.55));
+  const sc = 0.7 + 0.85 * (1 - Math.pow(1 - inflate, 3)) + (inflate >= 1 ? 0.05 * Math.sin(t * 24) : 0);
+  const px = x - 380 + 140 * Math.min(1, t / 0.5) + 10 * Math.sin(t * 6), py = y - 40 + 14 * Math.sin(t * 5);
+  const led = Math.sin(t * 30) > 0;
+  return <>
+    <Mote x={px} y={py} z={-30} size={360} rot={-4 + 3 * Math.sin(t * 7)}>
+      <g transform={`translate(180,180) scale(${sc.toFixed(3)})`}>
+        {inflate > 0.4 && [-70, -35, 0, 35, 70].map((a) => (
+          <path key={a} d={`M${Math.sin((a * Math.PI) / 180) * 78},${-Math.cos((a * Math.PI) / 180) * 78} l${Math.sin((a * Math.PI) / 180) * 24},${-Math.cos((a * Math.PI) / 180) * 24}`} stroke="#1B1B1B" strokeWidth={8} strokeLinecap="round" />))}
+        <path d="M-84,0 l-46,-30 v60 z" fill="#E8913A" stroke="#1B1B1B" strokeWidth={7} strokeLinejoin="round" />
+        <ellipse cx={0} cy={0} rx={86} ry={78} fill="#F6C75A" stroke="#1B1B1B" strokeWidth={8} />
+        <path d="M-60,34 q60,36 120,0" stroke="#FFF3C4" strokeWidth={10} fill="none" strokeLinecap="round" />
+        <circle cx={34} cy={-20} r={20} fill="#FFFFFF" stroke="#1B1B1B" strokeWidth={6} /><circle cx={40} cy={-18} r={8} fill="#1B1B1B" />
+        <path d="M18,-46 l34,10" stroke="#1B1B1B" strokeWidth={7} strokeLinecap="round" />
+        <path d="M44,22 q14,10 28,0" stroke="#1B1B1B" strokeWidth={6} fill="none" strokeLinecap="round" />
+        <g transform="translate(-8,-92)">
+          <ellipse rx={30} ry={13} fill="#F4F4F0" stroke="#1B1B1B" strokeWidth={6} />
+          <circle r={7} fill={led ? "#E2232E" : "#7a1b1b"} stroke="#1B1B1B" strokeWidth={3} />
+        </g>
+      </g>
+    </Mote>
+    {inflate >= 1 && [0, 1, 2].map((i) => {
+      const k = ((t * 2 + i / 3) % 1);
+      return <Mote key={i} x={px} y={py - 140 * sc} z={-30} size={400}>
+        <circle cx={200} cy={200} r={30 + 150 * k} fill="none" stroke="#E2232E" strokeWidth={9 * (1 - k)} opacity={0.8 * (1 - k)} />
+      </Mote>;
+    })}
+  </>;
+};
+
 export const FX3D: Record<string, (p: FxProps) => React.ReactElement> = {
   popcorn_burst: PopcornBurst, books_fly: BooksFly, confetti: Confetti, tiny_puff: TinyPuff,
+  toy_sub: ToySub, sub_rocket: SubRocket, puffer: Puffer,
 };
 
 /** Comando de consola a voar (E5): parte da mão de quem o segurava, em arco, a rodar; fica em cima de tudo (z grande). */

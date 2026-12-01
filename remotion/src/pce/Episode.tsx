@@ -25,6 +25,9 @@ const meterValue = (ep: Episode, scene: string, t: number): number | null => {
     + (t > ks[1][0] && t < ks[2][0] ? 4 * Math.sin(t * 40) : 0);
 };
 
+// Variantes de elenco do mesmo cenário: "bombeiros__b" desenha "bombeiros" (sem whip nem corte de som entre variantes)
+const baseOf = (s: string) => s.split("__")[0];
+
 export const EpisodeComp: React.FC<EpisodeProps> = ({ id, debug, dbg = "" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -34,7 +37,7 @@ export const EpisodeComp: React.FC<EpisodeProps> = ({ id, debug, dbg = "" }) => 
   const shot = shotAt(ep, t);
   const idx = ep.shots.indexOf(shot);
   const prev = idx > 0 ? ep.shots[idx - 1] : null;
-  const scene = SCENES[shot.scene];
+  const scene = SCENES[baseOf(shot.scene)];
   const light = LIGHTS[ep.scenes[shot.scene]?.light ?? scene.defaultLight];
   const row = ep.frames[Math.min(frame, ep.frames.length - 1)] ?? [];
   const boxes = boxesOf(row, ep.scale, ep.footY);
@@ -47,12 +50,12 @@ export const EpisodeComp: React.FC<EpisodeProps> = ({ id, debug, dbg = "" }) => 
   const closeShot = CLOSE_SHOTS.includes(shot.cam);
   const shake: [number, number] = [cam.shake * Math.sin(t * 61), cam.shake * Math.cos(t * 47)];
   // corte de cenário: "whip" (desfoque de movimento) nos primeiros 0,12 s do novo cenário
-  const newScene = !prev || prev.scene !== shot.scene;
+  const newScene = !prev || baseOf(prev.scene) !== baseOf(shot.scene);
   const whip = newScene && idx > 0 ? Math.max(0, 1 - lt / 0.12) : 0;
   if (whip > 0) shake[0] += -320 * whip;
   const flick = (light.flicker ?? 0) * Math.sin(t * 17) * Math.sin(t * 5.3);
   const beat = ep.beats.find((b) => t >= b.t0 && t < b.t1) ?? ep.beats[ep.beats.length - 1];
-  const sceneBeats = ep.beats.filter((b) => b.scene === shot.scene);
+  const sceneBeats = ep.beats.filter((b) => baseOf(b.scene) === baseOf(shot.scene));
   const fxBeats = sceneBeats.filter((b) => b.fx.length && t >= b.t0);
   const fxAnchor = focus ?? boxes[0];
   const kz = PERSPECTIVE / (PERSPECTIVE - cam.dolly);

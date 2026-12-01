@@ -2,7 +2,7 @@
 // Movimento ambiente: feixe do projetor a cintilar, luz do filme a mudar de cor, cabeças do público a mexer.
 import React from "react";
 import { BackWall, Ceiling, Floor, LeftWall, Mote, RD, RH, RightWall, RW, Standee } from "../Set3D";
-import { INK, SceneDef, SceneProps, dustMotes } from "./common";
+import { PushDoor, INK, SceneDef, SceneProps, dustMotes } from "./common";
 
 const Seat: React.FC<{ w?: number; h?: number; col?: string }> = ({ w = 220, h = 300, col = "#B3242E" }) => (
   <>
@@ -30,7 +30,7 @@ const Row: React.FC<{ n: number; t: number; seed: number; heads: boolean }> = ({
   </>
 );
 
-const Render = ({ t, setFilter }: SceneProps) => {
+const Render = ({ t, setFilter, beats }: SceneProps) => {
   const hue = (t * 40) % 360;
   const beam = 0.16 + 0.05 * Math.sin(t * 23) + 0.03 * Math.sin(t * 7);
   return (
@@ -91,6 +91,7 @@ const Render = ({ t, setFilter }: SceneProps) => {
         <path d="M150,70 L190,0" stroke="#FF7EB6" strokeWidth={10} />
       </Standee>
       {/* L7 — atmosfera: feixe do projetor (cintila) + luz do filme a mudar de cor + pó no feixe */}
+      <PushDoor x={600} t={t} beats={beats} filter={setFilter} leaf="#8E1F2B" trim="#3A1418" above="EXIT" signY={120} />
       <Standee x={880} z={-1000} w={1500} h={1500} y={1500} opacity={beam}>
         <polygon points="740,0 800,0 1500,1500 0,1500" fill="#DDEBFF" />
       </Standee>

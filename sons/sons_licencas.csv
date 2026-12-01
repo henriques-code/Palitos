@@ -430,3 +430,9 @@ barriga/fs618147_tummy_rumble_wav.wav,barriga,Freesound (pré-visualização HQ)
 barriga/fs811612_stomach_rumble_1.wav,barriga,Freesound (pré-visualização HQ),DieUntergang,CC0 1.0,https://freesound.org/people/DieUntergang/sounds/811612/,Não,stomach rumble_1
 cadeiras/fs232240_chair5_wav.wav,cadeiras,Freesound (pré-visualização HQ),lezaarth,CC0 1.0,https://freesound.org/people/lezaarth/sounds/232240/,Não,chair5.wav
 cadeiras/fs232232_chair12_wav.wav,cadeiras,Freesound (pré-visualização HQ),lezaarth,CC0 1.0,https://freesound.org/people/lezaarth/sounds/232232/,Não,chair12.wav
+cartoon/detetor_alarme.wav,cartoon,Sintetizado em código (numpy; alarme de detetor de fumo, 3 bips ~3,1 kHz),Palitoons,Próprio (todos os direitos),—,Não,detetor_alarme.wav
+cartoon/sirene_bombeiros.wav,cartoon,Sintetizado em código (numpy; sirene de duas notas),Palitoons,Próprio (todos os direitos),—,Não,sirene_bombeiros.wav
+cartoon/fogueira_crepitar.wav,cartoon,Sintetizado em código (numpy; ruído + estalidos),Palitoons,Próprio (todos os direitos),—,Não,fogueira_crepitar.wav
+cartoon/passaros_fuga.wav,cartoon,Sintetizado em código (numpy; chilreios rápidos),Palitoons,Próprio (todos os direitos),—,Não,passaros_fuga.wav
+cartoon/agua_jato.wav,cartoon,Sintetizado em código (numpy; ruído filtrado de jato de água),Palitoons,Próprio (todos os direitos),—,Não,agua_jato.wav
+cartoon/varao_escorregar.wav,cartoon,Sintetizado em código (numpy; deslize metálico a descer),Palitoons,Próprio (todos os direitos),—,Não,varao_escorregar.wav
