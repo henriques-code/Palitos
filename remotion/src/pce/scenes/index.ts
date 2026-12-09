@@ -15,3 +15,10 @@ export const SCENES: Record<string, SceneDef> = { biblioteca, cinema, campeonato
 for (const s of Object.values(SCENES)) {
   if (s.layers.length < 4) throw new Error(`cenário ${s.id} com ${s.layers.length} camadas (mínimo 4)`);
 }
+
+// ── procedurais (rascunhos por aprovar, gerados do catálogo: gen/gerar_cenarios.py) — NÃO substituem os construídos à mão
+import { PROCEDURAL } from "./procedural";
+for (const [id, def] of Object.entries(PROCEDURAL)) {
+  if (!(id in SCENES)) SCENES[id] = def;
+  if (SCENES[id].layers.length < 4) throw new Error(`cenário ${id} com ${SCENES[id].layers.length} camadas (mínimo 4)`);
+}

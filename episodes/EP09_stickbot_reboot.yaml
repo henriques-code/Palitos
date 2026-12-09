@@ -1,0 +1,188 @@
+# Episódio 9 — "StickBot, turn it off and on again 🔌" (OK guião Episódio 9, 08/12/2026 — versão SEM Matchy: Olive com lanterna no quartel).
+# ⚠️ NÃO PUBLICAR sem "OK Episódio 9 <plataformas>".
+# Porque é que alguém vê até ao fim? Toda a gente conhece o "desliga e volta a ligar"; aqui o robô desliga a CIDADE inteira,
+#   e o final volta ao início (TV congela outra vez) → loop perfeito + "envia ao suporte técnico da família".
+# Aprendizagens 07/12 aplicadas: frame 0 legível sem som (3-4 palavras), cena nova a cada 3-4 s, CTA de partilha, CTA preto/amarelo.
+id: EP09
+title: "StickBot, turn it off and on again"
+seed: 9
+format: remotion
+scale: 0.95
+
+scenes:
+  casa_avo:
+    light: LIGHT_COMEDY
+    cast: {grandpa: {x: 330}, stickbot: {x: 790}}
+  campeonato:
+    light: LIGHT_COMEDY
+    cast: {lagzilla: {x: 540}}
+  bombeiros:
+    light: LIGHT_COMEDY
+    cast: {olive: {x: 540}}
+  casa_avo__b:
+    light: LIGHT_COMEDY
+    cast: {grandpa: {x: 330}, stickbot: {x: 790}}
+
+beats:
+  # ───────────── CENÁRIO 1 · SALA DO AVÔ ─────────────  ação → pedido → tensão
+  - id: b1
+    scene: casa_avo
+    pause: 1.1
+    caption: "TECH SUPPORT 👋"
+    pose: {grandpa: empurrar}
+    expr: {grandpa: angry, stickbot: happy}
+    cam: CAM_CLOSE             # frame 0: o Avô já a bater na TV que está a "buffering"
+    focus: grandpa
+    emotion: choque
+    comic_burst: true
+    fx: [tv_buffer]
+    sfx: ["impactos_madeira/impact_wood_medium_001.wav@0.0", "impactos_madeira/impact_wood_medium_003.wav@0.45"]
+  - id: b2
+    scene: casa_avo
+    line: {who: grandpa, text: "StickBot, turn it off and on!"}
+    caption: "StickBot, turn it off and on!"
+    pose: {grandpa: apontar}
+    expr: {grandpa: angry, stickbot: happy}
+    cam: CAM_HERO              # geral: TV congelada + robô prestável
+    focus: grandpa
+    emotion: humor
+    comic_burst: true
+  - id: b3
+    scene: casa_avo
+    line: {who: stickbot, text: "Rebooting... EVERYTHING."}
+    caption: "Rebooting... EVERYTHING."
+    expr: {stickbot: happy, grandpa: suspicious}
+    cam: CAM_CLOSE
+    focus: stickbot
+    emotion: tensão
+    comic_burst: true
+    fx: [reboot_spin]
+    sfx: "telemovel_interface/glitch_002.wav@0.1"
+  - id: b4
+    scene: casa_avo
+    line: {who: grandpa, text: "...Everything?"}
+    caption: "...Everything?"
+    expr: {grandpa: shocked, stickbot: happy}
+    cam: CAM_EXTREME           # apagão: só os olhos do Avô
+    focus: grandpa
+    emotion: choque
+    comic_burst: true
+    fx: [blackout, eyes, tv_off]
+    sfx: "cartoon/apito_desce.wav@0.0"
+  # ───────────── CENÁRIO 2 · CAMPEONATO ─────────────  escalada → choque
+  - id: b5
+    scene: campeonato
+    pause: 1.0
+    caption: "FINAL ROUND · 1 HP"
+    pose: {lagzilla: jogar_comando}
+    expr: {lagzilla: determined}
+    cam: CAM_HERO
+    focus: lagzilla
+    emotion: tensão
+    comic_burst: true
+    fx: [hp_hud]
+    sfx: "multidao/fs267246_berlingamescene_com_crowd_cheer_4.wav@0.0~1.0"
+  - id: b6
+    scene: campeonato
+    line: {who: lagzilla, text: "NOOO! I WAS WINNING!"}
+    caption: "NOOO! I WAS WINNING!"
+    pose: {lagzilla: desespero}
+    expr: {lagzilla: furious}
+    cam: CAM_CLOSE
+    focus: lagzilla
+    emotion: choque
+    comic_burst: true
+    fx: [blackout, eyes]
+    sfx: "cartoon/apito_desce.wav@0.0"
+  # ───────────── CENÁRIO 3 · QUARTEL ─────────────  absurdo cresce (a cidade toda)
+  - id: b7
+    scene: bombeiros
+    line: {who: olive, text: "Did someone reboot the CITY?"}
+    caption: "Did someone reboot the CITY?"
+    pose: {olive: segurar_telemovel}
+    expr: {olive: deadpan}
+    cam: CAM_HERO              # quartel às escuras, sirene a morrer, só a lanterna da Olive
+    focus: olive
+    emotion: humor
+    comic_burst: true
+    fx: [blackout, flashlight]
+    sfx: "cartoon/sirene_bombeiros.wav@0.0~0.9"
+  # ───────────── CENÁRIO 1 OUTRA VEZ · VIRAGEM + PUNCHLINE ─────────────
+  - id: b8
+    scene: casa_avo__b
+    line: {who: stickbot, text: "Setup. Select language."}
+    caption: "SETUP: SELECT LANGUAGE"
+    expr: {stickbot: happy, grandpa: deadpan}
+    cam: CAM_PULL              # volta tudo: TV funciona, mas o robô voltou "de fábrica"
+    focus: stickbot
+    emotion: viragem
+    comic_burst: true
+    fx: [power_on, tv_ok, setup_screen]
+    sfx: ["telemovel_interface/confirmation_001.wav@0.0"]
+  - id: b9h
+    scene: casa_avo__b
+    pause: 0.5                 # hold antes da punchline: o Avô olha para o robô, levanta a mão
+    expr: {grandpa: deadpan, stickbot: happy}
+    cam: CAM_CLOSE
+    focus: grandpa
+    emotion: tensão
+    fx: [tv_ok, setup_screen]
+  - id: b9
+    scene: casa_avo__b
+    line: {who: grandpa, text: "In my day, we just hit it."}
+    caption: "In my day, we just hit it."
+    pose: {grandpa: empurrar}
+    expr: {grandpa: smug, stickbot: shocked}
+    cam: CAM_CLOSE
+    focus: grandpa
+    emotion: humor
+    comic_burst: true
+    fx: [tv_ok]
+    sfx: "impactos_metal/impact_metal_light_001.wav@0.0"
+  - id: b10
+    scene: casa_avo__b
+    line: {who: stickbot, text: "Language set: GRANDPA."}
+    caption: "Language set: GRANDPA."
+    expr: {stickbot: deadpan, grandpa: smug}
+    cam: CAM_EXTREME
+    focus: stickbot
+    emotion: punchline
+    comic_burst: true
+    fx: [tv_ok]
+    sfx: "telemovel_interface/confirmation_003.wav@0.0"
+  - id: b11
+    scene: casa_avo
+    pause: 1.0
+    caption: "...not again 👋"
+    pose: {grandpa: empurrar}
+    expr: {grandpa: angry, stickbot: happy}
+    cam: CAM_HERO              # a TV congela outra vez e o Avô levanta a mão → frame 0 (loop)
+    focus: grandpa
+    emotion: satisfação
+    comic_burst: true
+    fx: [tv_buffer]
+
+cta: {text: "SEND THIS TO YOUR FAMILY'S TECH SUPPORT 👇", seconds: 1.5}
+
+meter: {scene: campeonato, keys: [[b5, 40], [b5.end, 95], [b6, 95], [b6+0.12, 0], [b7, 0]]}
+
+story:
+  id: EP09
+  title: "StickBot, turn it off and on again"
+  status: draft
+  hook: {type: cold_open_action, text: "TECH SUPPORT 👋", face_frame0: true, caption_frame0: true, intensity: 0.85}
+  conflict: "O Avô quer a TV a funcionar; o StickBot leva o 'desliga e liga' à letra"
+  curiosity:
+    device: blackout
+    device_span: [b3, b10]
+    loops:
+      - {q: "O que é que o StickBot vai desligar?", open: b3, close: b8, main: true}
+      - {q: "A TV vai funcionar?", open: b1, close: b11}
+  escalation: ["a sala apaga", "o campeonato apaga no último round", "o quartel dos bombeiros apaga"]
+  twist: {type: ironic_reversal, text: "Tudo volta, mas o StickBot volta de fábrica", at: b8, recontextualizes: true}
+  punchline: {text: "Language set: GRANDPA.", at: b10}
+  payoff: {valence_flip: true, reaction_intensity: 0.8, sfx: true, camera_accent: true}
+  final: {type: question_cta, cta_start: null}
+  gags: 4
+  hidden_details: 2
+  beats: {b1: hook, b2: setup, b3: escalation, b4: reaction, b5: escalation, b6: reaction, b7: escalation, b8: twist, b9h: setup, b9: setup, b10: payoff, b11: loop, cta: cta}

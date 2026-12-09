@@ -1,0 +1,143 @@
+# EP10G — mundo do jogo do EP10 v2 (NÃO é episódio: desenhado dentro do monitor do EP10, mudo, sem interface). Não publicar.
+# Durações iguais às do EP10 (geradas do episode.json do EP10).
+id: EP10G
+title: "EP10 game world"
+seed: 10
+format: remotion
+scale: 0.95
+
+scenes:
+  consultorio:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 360}, stickbot: {x: 760}}
+  consultorio__b:               # correção 1: o Lagzilla foi parar ao jogo, ao lado do médico
+    light: LIGHT_COMEDY
+    cast: {lagzilla: {x: 360}, stickbot: {x: 760}}
+
+beats:
+  - id: g1
+    scene: consultorio
+    line: {who: matchy, text: "Doctor... how many lives do I have?"}
+    pose: {matchy: em_pe_nervoso, stickbot: em_pe_neutro}
+    expr: {matchy: scared, stickbot: deadpan}
+    cam: CAM_CLOSE
+    focus: matchy
+    emotion: tensão
+    fx: [game_view, lives_3]
+  - id: g2
+    scene: consultorio
+    line: {who: stickbot, text: "Three. Don't waste them."}
+    pose: {matchy: em_pe_nervoso, stickbot: em_pe_confiante}
+    expr: {matchy: scared, stickbot: deadpan}
+    cam: CAM_HERO
+    focus: stickbot
+    emotion: humor
+    fx: [game_view, lives_3]
+  - id: r1
+    scene: consultorio
+    pause: 0.7
+    pose: {matchy: em_pe_nervoso, stickbot: em_pe_confiante}
+    expr: {matchy: scared, stickbot: deadpan}
+    cam: CAM_HERO
+    focus: matchy
+    emotion: tensão
+    fx: [game_view, lives_3]
+  - id: r2
+    scene: consultorio
+    pause: 1.16
+    pose: {matchy: confusao, stickbot: em_pe_neutro}
+    expr: {matchy: suspicious, stickbot: deadpan}
+    cam: CAM_HERO
+    focus: matchy
+    emotion: tensão
+    fx: [game_view, lives_3]
+  - id: g3
+    scene: consultorio
+    line: {who: matchy, text: "Why?!"}
+    pose: {matchy: queda_livre, stickbot: em_pe_neutro}
+    expr: {matchy: shocked, stickbot: deadpan}
+    cam: CAM_HERO
+    focus: matchy
+    emotion: choque
+    fx: [game_view, hole_edge, lives_2]
+  - id: r3
+    scene: consultorio
+    pause: 1.2
+    pose: {matchy: em_pe_assustado, stickbot: em_pe_neutro}
+    expr: {matchy: scared, stickbot: deadpan}
+    cam: CAM_HERO
+    focus: matchy
+    emotion: tensão
+    fx: [game_view, lives_2]
+  - id: g4
+    scene: consultorio
+    pause: 1.0
+    pose: {matchy: twist, stickbot: em_pe_assustado}
+    expr: {matchy: embarrassed, stickbot: shocked}
+    cam: CAM_HERO
+    focus: matchy
+    emotion: humor
+    fx: [game_view, lives_1]
+  - id: g5
+    scene: consultorio
+    pause: 0.55
+    pose: {matchy: olhar_camera, stickbot: deitado_costas}
+    expr: {matchy: suspicious, stickbot: sick}
+    cam: CAM_CLOSE
+    focus: matchy
+    emotion: tensão
+    fx: [game_view, lives_1]
+  - id: g6
+    scene: consultorio
+    line: {who: matchy, text: "I can see you."}
+    pose: {matchy: apontar, stickbot: deitado_costas}
+    expr: {matchy: angry, stickbot: sick}
+    cam: CAM_EXTREME
+    focus: matchy
+    emotion: viragem
+    fx: [game_view, lives_1]
+  - id: r4
+    scene: consultorio
+    pause: 0.6
+    pose: {matchy: olhar_camera, stickbot: deitado_costas}
+    expr: {matchy: angry, stickbot: sick}
+    cam: CAM_CLOSE
+    focus: matchy
+    emotion: choque
+    fx: [game_view, lives_1]
+  - id: r5
+    scene: consultorio
+    pause: 1.5
+    pose: {matchy: empurrar, stickbot: deitado_costas}
+    expr: {matchy: determined, stickbot: sick}
+    cam: CAM_CLOSE
+    focus: matchy
+    emotion: pânico
+    fx: [game_view, pause_screen, lives_1]
+  - id: r6
+    scene: consultorio
+    line: {who: matchy, text: "How many lives do you have?"}
+    pose: {matchy: jogar_comando, stickbot: deitado_costas}
+    expr: {matchy: smug, stickbot: sick}
+    cam: CAM_HERO
+    focus: matchy
+    emotion: inversão
+    fx: [game_view, lives_1]
+  - id: r7
+    scene: consultorio__b
+    pause: 0.835
+    pose: {lagzilla: em_pe_assustado, stickbot: em_pe_confiante}
+    expr: {lagzilla: scared, stickbot: deadpan}
+    cam: CAM_HERO
+    focus: lagzilla
+    emotion: punchline
+    fx: [game_view, lives_2]
+  - id: cx
+    scene: consultorio__b
+    pause: 1.3
+    pose: {lagzilla: em_pe_assustado, stickbot: em_pe_confiante}
+    expr: {lagzilla: surprised, stickbot: deadpan}
+    cam: CAM_HERO
+    focus: lagzilla
+    emotion: punchline
+    fx: [game_view, lives_2]

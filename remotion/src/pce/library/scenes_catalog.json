@@ -30,7 +30,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_COMEDY",
   "donos": "todos",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "câmara municipal, relógio da torre",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -46,7 +46,18 @@
    "nuvens"
   ],
   "recorrente": "estátua do fundador (palito de fósforo)",
-  "ganchos": "encontros, discursos, desafios públicos"
+  "ganchos": "encontros, discursos, desafios públicos",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «STICKVILLE SQUARE», câmara municipal, relógio da torre",
+   "L2 laterais: prédios a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (stone) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bench, fountain, tree, lamp",
+   "L6 primeiro plano (parallax): lamp + bush",
+   "L7 atmosfera: bubbles, leaves"
+  ],
+  "nome_en": "STICKVILLE SQUARE",
+  "recorrente_en": "FOUNDER'S MATCHSTICK STATUE"
  },
  {
   "id": "camara_municipal",
@@ -55,7 +66,7 @@
   "tipo": "interior",
   "luz": "LIGHT_TENSION",
   "donos": "grandpa",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "bandeiras, retrato do presidente",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -70,7 +81,18 @@
    "papéis a voar"
   ],
   "recorrente": "carimbo gigante",
-  "ganchos": "leis absurdas, burocracia"
+  "ganchos": "leis absurdas, burocracia",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «CITY HALL», bandeiras, retrato do presidente",
+   "L2 paredes laterais: banner, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: desk, crates, table, sofa",
+   "L6 primeiro plano (parallax): lamp + plant",
+   "L7 atmosfera: fan, dust"
+  ],
+  "nome_en": "CITY HALL",
+  "recorrente_en": "GIANT STAMP"
  },
  {
   "id": "correios",
@@ -79,7 +101,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "grandpa",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "cacifos numerados",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -94,7 +116,18 @@
    "tapete rolante"
   ],
   "recorrente": "encomenda que nunca chega",
-  "ganchos": "esperas eternas, encomendas trocadas"
+  "ganchos": "esperas eternas, encomendas trocadas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «POST OFFICE», cacifos numerados",
+   "L2 paredes laterais: locker, board, window",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: counter, locker, table, desk",
+   "L6 primeiro plano (parallax): crates + plant",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "POST OFFICE",
+  "recorrente_en": "PARCEL THAT NEVER ARRIVES"
  },
  {
   "id": "banco",
@@ -103,7 +136,7 @@
   "tipo": "interior",
   "luz": "LIGHT_TENSION",
   "donos": "lexi",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "cofre redondo, relógio",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -118,7 +151,18 @@
    "câmaras de segurança a rodar"
   ],
   "recorrente": "multibanco que come cartões",
-  "ganchos": "assaltos falhados, PINs esquecidos"
+  "ganchos": "assaltos falhados, PINs esquecidos",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «STICKVILLE BANK», cofre redondo, relógio",
+   "L2 paredes laterais: clock, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: crates, table, desk, sofa",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: flicker, fan, dust"
+  ],
+  "nome_en": "STICKVILLE BANK",
+  "recorrente_en": "ATM THAT EATS CARDS"
  },
  {
   "id": "esquadra",
@@ -127,7 +171,7 @@
   "tipo": "interior",
   "luz": "LIGHT_TENSION",
   "donos": "stickbot",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "quadro de suspeitos com fio vermelho",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -141,7 +185,18 @@
    "luz fluorescente a falhar"
   ],
   "recorrente": "quadro com fotos dos amigos",
-  "ganchos": "interrogatórios cómicos, mal-entendidos"
+  "ganchos": "interrogatórios cómicos, mal-entendidos",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «POLICE STATION», quadro de suspeitos com fio vermelho",
+   "L2 paredes laterais: board, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: desk, board, table, sofa",
+   "L6 primeiro plano (parallax): machine + plant",
+   "L7 atmosfera: flicker, dust"
+  ],
+  "nome_en": "POLICE STATION",
+  "recorrente_en": "WALL OF FRIEND PHOTOS"
  },
  {
   "id": "tribunal",
@@ -150,7 +205,7 @@
   "tipo": "interior",
   "luz": "LIGHT_TENSION",
   "donos": "grandpa",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "brasão, cadeira do juiz",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -165,7 +220,18 @@
    "martelo a bater"
   ],
   "recorrente": "martelo dourado",
-  "ganchos": "julgamentos absurdos (o Gus é o réu)"
+  "ganchos": "julgamentos absurdos (o Gus é o réu)",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «COURTHOUSE», brasão, cadeira do juiz",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bench, stool, table, desk",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "COURTHOUSE",
+  "recorrente_en": "GOLDEN GAVEL"
  },
  {
   "id": "museu",
@@ -174,7 +240,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "olive",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "esqueleto de dinossauro palito",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -189,7 +255,18 @@
    "holofotes"
   ],
   "recorrente": "quadro com bigode desenhado",
-  "ganchos": "coisas partidas, alarmes"
+  "ganchos": "coisas partidas, alarmes",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «STICKVILLE MUSEUM», esqueleto de dinossauro palito",
+   "L2 paredes laterais: board, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: board, trophy, statue, table",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: rgb, dust"
+  ],
+  "nome_en": "STICKVILLE MUSEUM",
+  "recorrente_en": "PAINTING WITH A MOUSTACHE"
  },
  {
   "id": "biblioteca_arquivo",
@@ -198,7 +275,7 @@
   "tipo": "interior",
   "luz": "LIGHT_NIGHT",
   "donos": "stickbot",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "estantes até ao infinito",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -213,7 +290,18 @@
    "lanterna a varrer"
   ],
   "recorrente": "livro proibido",
-  "ganchos": "mistérios, sustos"
+  "ganchos": "mistérios, sustos",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «SECRET ARCHIVE», estantes até ao infinito",
+   "L2 paredes laterais: shelf, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: shelf, table, desk, sofa",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "SECRET ARCHIVE",
+  "recorrente_en": "THE FORBIDDEN BOOK"
  },
  {
   "id": "estatua_fundador",
@@ -222,7 +310,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_SUNSET",
   "donos": "matchy",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "estátua gigante de um fósforo",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -237,7 +325,18 @@
    "folhas a cair"
   ],
   "recorrente": "a estátua muda de pose em cada episódio",
-  "ganchos": "orgulho cívico, vandalismo acidental"
+  "ganchos": "orgulho cívico, vandalismo acidental",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «FOUNDER MONUMENT», estátua gigante de um fósforo",
+   "L2 laterais: prédios a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (stone) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: statue, tree, bench, fountain",
+   "L6 primeiro plano (parallax): plant + bush",
+   "L7 atmosfera: leaves"
+  ],
+  "nome_en": "FOUNDER MONUMENT",
+  "recorrente_en": "STATUE CHANGES POSE EVERY EPISODE"
  },
  {
   "id": "sala_exame",
@@ -270,7 +369,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "olive",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "quadro, mapa-mundo",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -285,7 +384,18 @@
    "ventoinha"
   ],
   "recorrente": "mapa com Stickville a vermelho",
-  "ganchos": "apresentações, perguntas impossíveis"
+  "ganchos": "apresentações, perguntas impossíveis",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «CLASSROOM», quadro, mapa-mundo",
+   "L2 paredes laterais: board, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: desk, board, table, sofa",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: fan, dust"
+  ],
+  "nome_en": "CLASSROOM",
+  "recorrente_en": "MAP: STICKVILLE IN RED"
  },
  {
   "id": "cantina",
@@ -294,7 +404,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "gus",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "menu do dia, janela da cozinha",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -309,7 +419,18 @@
    "pudim a tremer"
   ],
   "recorrente": "pudim verde misterioso",
-  "ganchos": "comida estranha, batalhas de comida"
+  "ganchos": "comida estranha, batalhas de comida",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «CAFETERIA», menu do dia, janela da cozinha",
+   "L2 paredes laterais: board, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: board, stove, table, desk",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: steam, dust"
+  ],
+  "nome_en": "CAFETERIA",
+  "recorrente_en": "MYSTERY GREEN PUDDING"
  },
  {
   "id": "corredor_cacifos",
@@ -318,7 +439,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "lagzilla",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "cacifos em fuga, troféus",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -333,7 +454,18 @@
    "porta a bater"
   ],
   "recorrente": "cacifo 404 (nunca abre)",
-  "ganchos": "segredos, recados, correria"
+  "ganchos": "segredos, recados, correria",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «LOCKER HALL», cacifos em fuga, troféus",
+   "L2 paredes laterais: locker, board, window",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: locker, board, trophy, table",
+   "L6 primeiro plano (parallax): locker + plant",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "LOCKER HALL",
+  "recorrente_en": "LOCKER 404 (NEVER OPENS)"
  },
  {
   "id": "ginasio",
@@ -342,7 +474,7 @@
   "tipo": "interior",
   "luz": "LIGHT_SPOTLIGHT",
   "donos": "matchy",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "bancadas, cesto de basquete",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -357,7 +489,18 @@
    "luz de holofote"
   ],
   "recorrente": "corda que ninguém sobe",
-  "ganchos": "desporto, humilhação épica"
+  "ganchos": "desporto, humilhação épica",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «SCHOOL GYM», bancadas, cesto de basquete",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bench, table, desk, sofa",
+   "L6 primeiro plano (parallax): ball + plant",
+   "L7 atmosfera: rgb, dust"
+  ],
+  "nome_en": "SCHOOL GYM",
+  "recorrente_en": "ROPE NOBODY CLIMBS"
  },
  {
   "id": "laboratorio",
@@ -366,7 +509,7 @@
   "tipo": "interior",
   "luz": "LIGHT_TENSION",
   "donos": "stickbot",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "tabela periódica, quadro",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -381,7 +524,18 @@
    "fumo colorido"
   ],
   "recorrente": "frasco que explode sempre",
-  "ganchos": "experiências falhadas, explosões"
+  "ganchos": "experiências falhadas, explosões",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «SCIENCE LAB», tabela periódica, quadro",
+   "L2 paredes laterais: board, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bench, board, tank, table",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: steam, bubbles, dust"
+  ],
+  "nome_en": "SCIENCE LAB",
+  "recorrente_en": "FLASK THAT ALWAYS EXPLODES"
  },
  {
   "id": "sala_professores",
@@ -390,7 +544,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "grandpa",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "máquina de café, cartaz SILENCE",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -404,7 +558,18 @@
    "vapor do café"
   ],
   "recorrente": "caneca 'Melhor Professor'",
-  "ganchos": "o que os professores dizem dos alunos"
+  "ganchos": "o que os professores dizem dos alunos",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «STAFF ROOM», máquina de café, cartaz SILENCE",
+   "L2 paredes laterais: poster, window, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: sofa, machine, table, desk",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: steam, dust"
+  ],
+  "nome_en": "STAFF ROOM",
+  "recorrente_en": "MUG: BEST TEACHER"
  },
  {
   "id": "recreio",
@@ -413,7 +578,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_COMEDY",
   "donos": "todos",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "muro com graffiti, árvore",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -428,7 +593,18 @@
    "baloiço a mexer"
   ],
   "recorrente": "árvore com nomes gravados",
-  "ganchos": "desafios, apostas"
+  "ganchos": "desafios, apostas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «PLAYGROUND», muro com graffiti, árvore",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (stone) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: tree, bench, fountain, lamp",
+   "L6 primeiro plano (parallax): bush + cone",
+   "L7 atmosfera: leaves"
+  ],
+  "nome_en": "PLAYGROUND",
+  "recorrente_en": "TREE WITH CARVED NAMES"
  },
  {
   "id": "autocarro_escolar",
@@ -437,7 +613,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "gus, lagzilla",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "janelas com paisagem a passar",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -452,7 +628,18 @@
    "solavancos"
   ],
   "recorrente": "banco de trás (lugar do Gus)",
-  "ganchos": "viagens, enjoos, segredos"
+  "ganchos": "viagens, enjoos, segredos",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «SCHOOL BUS», janelas com paisagem a passar",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bench, table, desk, sofa",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "SCHOOL BUS",
+  "recorrente_en": "BACK SEAT: GUS'S SPOT"
  },
  {
   "id": "gabinete_diretor",
@@ -461,7 +648,7 @@
   "tipo": "interior",
   "luz": "LIGHT_TENSION",
   "donos": "grandpa",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "diplomas, relógio",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -476,7 +663,18 @@
    "relógio"
   ],
   "recorrente": "cadeira do castigo",
-  "ganchos": "castigos, desculpas criativas"
+  "ganchos": "castigos, desculpas criativas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «PRINCIPAL'S OFFICE», diplomas, relógio",
+   "L2 paredes laterais: clock, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: desk, stool, table, sofa",
+   "L6 primeiro plano (parallax): stool + plant",
+   "L7 atmosfera: fan, dust"
+  ],
+  "nome_en": "PRINCIPAL'S OFFICE",
+  "recorrente_en": "THE PUNISHMENT CHAIR"
  },
  {
   "id": "casa_matchy_sala",
@@ -485,7 +683,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "matchy",
-  "estado": "planeado",
+  "estado": "construído (Remotion)",
   "camadas": {
    "L1_fundo": "parede com 12 extintores",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -509,7 +707,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "matchy",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "detetor de fumo, azulejos",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -524,7 +722,18 @@
    "detetor a piscar"
   ],
   "recorrente": "detetor de fumo que apita sempre",
-  "ganchos": "cozinhar sem pegar fogo"
+  "ganchos": "cozinhar sem pegar fogo",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «MATCHY'S KITCHEN», detetor de fumo, azulejos",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (parquet) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: stove, table, desk, sofa",
+   "L6 primeiro plano (parallax): stove + plant",
+   "L7 atmosfera: steam, flicker, dust"
+  ],
+  "nome_en": "MATCHY'S KITCHEN",
+  "recorrente_en": "SMOKE ALARM THAT NEVER STOPS"
  },
  {
   "id": "casa_olive",
@@ -533,7 +742,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "olive",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "estante organizada, quadro minimalista",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -548,7 +757,18 @@
    "gato a passar"
   ],
   "recorrente": "planta chamada 'Carlos'",
-  "ganchos": "a única pessoa sensata"
+  "ganchos": "a única pessoa sensata",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «OLIVE'S LIVING ROOM», estante organizada, quadro minimalista",
+   "L2 paredes laterais: board, shelf, window",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (parquet) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: sofa, board, plant, shelf",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: steam, dust"
+  ],
+  "nome_en": "OLIVE'S LIVING ROOM",
+  "recorrente_en": "PLANT NAMED CARLOS"
  },
  {
   "id": "casa_avo",
@@ -557,7 +777,7 @@
   "tipo": "interior",
   "luz": "LIGHT_SUNSET",
   "donos": "grandpa",
-  "estado": "planeado",
+  "estado": "construído (Remotion)",
   "camadas": {
    "L1_fundo": "papel de parede às flores, retratos",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -581,7 +801,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "gus",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "azulejos, ambientador",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -596,7 +816,18 @@
    "ambientador a disparar"
   ],
   "recorrente": "ambientador gasto",
-  "ganchos": "o pior sítio para estar trancado"
+  "ganchos": "o pior sítio para estar trancado",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «GUS'S BATHROOM», azulejos, ambientador",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (parquet) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: tank, table, desk, sofa",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "GUS'S BATHROOM",
+  "recorrente_en": "USED-UP AIR FRESHENER"
  },
  {
   "id": "casa_gus_quarto",
@@ -605,7 +836,7 @@
   "tipo": "interior",
   "luz": "LIGHT_NIGHT",
   "donos": "gus",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "janela com lua, posters",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -620,7 +851,18 @@
    "cortinado a mexer"
   ],
   "recorrente": "almofada de pum",
-  "ganchos": "noites barulhentas"
+  "ganchos": "noites barulhentas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «GUS'S BEDROOM», janela com lua, posters",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (parquet) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bed, lamp, table, desk",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "GUS'S BEDROOM",
+  "recorrente_en": "WHOOPEE CUSHION"
  },
  {
   "id": "quarto_lagzilla",
@@ -629,7 +871,7 @@
   "tipo": "interior",
   "luz": "LIGHT_NIGHT",
   "donos": "lagzilla",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "3 monitores RGB, posters de jogos",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -644,7 +886,18 @@
    "ventoinhas"
   ],
   "recorrente": "barra de 'LAG 999 ms'",
-  "ganchos": "rage quit, vida real como jogo"
+  "ganchos": "rage quit, vida real como jogo",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «LAGZILLA'S GAMING ROOM», 3 monitores RGB, posters de jogos",
+   "L2 paredes laterais: screen, poster, window",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (parquet) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: desk, screen, stool, lamp",
+   "L6 primeiro plano (parallax): barrel + plant",
+   "L7 atmosfera: rgb, fan, dust"
+  ],
+  "nome_en": "LAGZILLA'S GAMING ROOM",
+  "recorrente_en": "LAG 999 ms"
  },
  {
   "id": "estudio_lexi",
@@ -677,7 +930,7 @@
   "tipo": "interior",
   "luz": "LIGHT_TENSION",
   "donos": "stickbot",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "quadro com equações, ecrãs",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -692,7 +945,18 @@
    "LEDs a piscar"
   ],
   "recorrente": "carregador do StickBot",
-  "ganchos": "invenções que levam tudo à letra"
+  "ganchos": "invenções que levam tudo à letra",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «STICKBOT'S GARAGE LAB», quadro com equações, ecrãs",
+   "L2 paredes laterais: screen, board, window",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (parquet) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bench, screen, board, table",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: sparks, rgb, flicker, dust"
+  ],
+  "nome_en": "STICKBOT'S GARAGE LAB",
+  "recorrente_en": "STICKBOT'S CHARGER"
  },
  {
   "id": "jardim_vizinhos",
@@ -701,7 +965,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_COMEDY",
   "donos": "todos",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "casas, sebe",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -716,7 +980,18 @@
    "borboletas"
   ],
   "recorrente": "anão de jardim que muda de sítio",
-  "ganchos": "rivalidades de vizinhos"
+  "ganchos": "rivalidades de vizinhos",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «NEIGHBOURS' GARDENS», casas, sebe",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (stone) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: building, tree, bench, fountain",
+   "L6 primeiro plano (parallax): plant + bush",
+   "L7 atmosfera: leaves"
+  ],
+  "nome_en": "NEIGHBOURS' GARDENS",
+  "recorrente_en": "GNOME THAT KEEPS MOVING"
  },
  {
   "id": "rua_bairro",
@@ -725,7 +1000,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_SUNSET",
   "donos": "todos",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "casas coloridas, postes",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -741,7 +1016,18 @@
    "candeeiros a acender"
   ],
   "recorrente": "gato laranja que observa tudo",
-  "ganchos": "perseguições, entregas"
+  "ganchos": "perseguições, entregas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «NEIGHBOURHOOD STREET», casas coloridas, postes",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (stone) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: building, car, lamp, tree",
+   "L6 primeiro plano (parallax): bush + cone",
+   "L7 atmosfera: leaves"
+  ],
+  "nome_en": "NEIGHBOURHOOD STREET",
+  "recorrente_en": "ORANGE CAT WATCHING EVERYTHING"
  },
  {
   "id": "garagem_avo",
@@ -750,7 +1036,7 @@
   "tipo": "interior",
   "luz": "LIGHT_TENSION",
   "donos": "grandpa",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "ferramentas na parede",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -765,7 +1051,18 @@
    "lâmpada a balançar"
   ],
   "recorrente": "carro antigo que nunca pega",
-  "ganchos": "relíquias, invenções do avô"
+  "ganchos": "relíquias, invenções do avô",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «GRANDPA'S GARAGE», ferramentas na parede",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (parquet) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: car, table, desk, sofa",
+   "L6 primeiro plano (parallax): car + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "GRANDPA'S GARAGE",
+  "recorrente_en": "OLD CAR THAT WON'T START"
  },
  {
   "id": "cinema",
@@ -798,7 +1095,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "matchy",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "prateleiras em fuga, placas de corredor",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -813,7 +1110,18 @@
    "carrinho a rolar"
   ],
   "recorrente": "self-checkout rebelde",
-  "ganchos": "filas, máquinas, promoções"
+  "ganchos": "filas, máquinas, promoções",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «SUPERMARKET», prateleiras em fuga, placas de corredor",
+   "L2 paredes laterais: shelf, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: cart, shelf, table, desk",
+   "L6 primeiro plano (parallax): barrel + plant",
+   "L7 atmosfera: flicker, dust"
+  ],
+  "nome_en": "SUPERMARKET",
+  "recorrente_en": "REBEL SELF-CHECKOUT"
  },
  {
   "id": "cafe",
@@ -822,7 +1130,7 @@
   "tipo": "interior",
   "luz": "LIGHT_SUNSET",
   "donos": "olive",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "menu de giz, máquina de café",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -837,7 +1145,18 @@
    "ventoinha"
   ],
   "recorrente": "barista que erra sempre o nome",
-  "ganchos": "encontros, conversas"
+  "ganchos": "encontros, conversas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «CORNER CAFE», menu de giz, máquina de café",
+   "L2 paredes laterais: board, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: counter, machine, board, table",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: steam, fan, dust"
+  ],
+  "nome_en": "CORNER CAFE",
+  "recorrente_en": "BARISTA MISSPELLS NAMES"
  },
  {
   "id": "restaurante_chique",
@@ -846,7 +1165,7 @@
   "tipo": "interior",
   "luz": "LIGHT_NIGHT",
   "donos": "lexi",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "candelabro, janelas altas",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -861,7 +1180,18 @@
    "piano"
   ],
   "recorrente": "empregado de mesa snob",
-  "ganchos": "encontros desastrosos, contas"
+  "ganchos": "encontros desastrosos, contas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «FANCY RESTAURANT», candelabro, janelas altas",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: table, desk, sofa, plant",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "FANCY RESTAURANT",
+  "recorrente_en": "SNOBBY WAITER"
  },
  {
   "id": "pizzaria",
@@ -870,7 +1200,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "lagzilla",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "forno a lenha, menu",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -885,7 +1215,18 @@
    "queijo a esticar"
   ],
   "recorrente": "ananás proibido",
-  "ganchos": "debates de pizza (episódio do ananás)"
+  "ganchos": "debates de pizza (episódio do ananás)",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «PIZZA PLACE», forno a lenha, menu",
+   "L2 paredes laterais: board, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: counter, board, table, desk",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "PIZZA PLACE",
+  "recorrente_en": "FORBIDDEN PINEAPPLE"
  },
  {
   "id": "loja_telemoveis",
@@ -894,7 +1235,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "lexi",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "parede de ecrãs",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -908,7 +1249,18 @@
    "ecrãs a ciclar"
   ],
   "recorrente": "o mesmo modelo 'novo' todos os anos",
-  "ganchos": "tecnologia, upgrades"
+  "ganchos": "tecnologia, upgrades",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «PHONE SHOP», parede de ecrãs",
+   "L2 paredes laterais: screen, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: counter, screen, table, desk",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: rgb, dust"
+  ],
+  "nome_en": "PHONE SHOP",
+  "recorrente_en": "SAME 'NEW' MODEL EVERY YEAR"
  },
  {
   "id": "ginasio_fitness",
@@ -917,7 +1269,7 @@
   "tipo": "interior",
   "luz": "LIGHT_SPOTLIGHT",
   "donos": "matchy",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "espelhos, logo",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -932,7 +1284,18 @@
    "suor"
   ],
   "recorrente": "máquina avariada",
-  "ganchos": "resoluções de ano novo"
+  "ganchos": "resoluções de ano novo",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «FITNESS GYM», espelhos, logo",
+   "L2 paredes laterais: mirror, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: mirror, table, desk, sofa",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "FITNESS GYM",
+  "recorrente_en": "BROKEN MACHINE"
  },
  {
   "id": "barbearia",
@@ -941,7 +1304,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "grandpa",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "espelhos, poste listrado",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -956,7 +1319,18 @@
    "cabelo a cair"
   ],
   "recorrente": "cadeira que sobe sozinha",
-  "ganchos": "cortes desastrosos"
+  "ganchos": "cortes desastrosos",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «BARBER SHOP», espelhos, poste listrado",
+   "L2 paredes laterais: mirror, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: mirror, stool, lamp, table",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: fan, dust"
+  ],
+  "nome_en": "BARBER SHOP",
+  "recorrente_en": "CHAIR THAT RISES BY ITSELF"
  },
  {
   "id": "centro_comercial",
@@ -965,7 +1339,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "lexi",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "escadas rolantes, montras",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -980,7 +1354,18 @@
    "fonte"
   ],
   "recorrente": "estátua de palito com selfie",
-  "ganchos": "perder-se, saldos"
+  "ganchos": "perder-se, saldos",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «STICKVILLE MALL», escadas rolantes, montras",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bench, fountain, table, desk",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "STICKVILLE MALL",
+  "recorrente_en": "STICK STATUE TAKING A SELFIE"
  },
  {
   "id": "loja_jogos",
@@ -989,7 +1374,7 @@
   "tipo": "interior",
   "luz": "LIGHT_NIGHT",
   "donos": "lagzilla",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "prateleiras de jogos, néon",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1004,7 +1389,18 @@
    "ecrãs"
   ],
   "recorrente": "edição de colecionador esgotada",
-  "ganchos": "lançamentos, filas"
+  "ganchos": "lançamentos, filas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «GAME SHOP», prateleiras de jogos, néon",
+   "L2 paredes laterais: screen, shelf, window",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: shelf, table, desk, sofa",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: rgb, flicker, dust"
+  ],
+  "nome_en": "GAME SHOP",
+  "recorrente_en": "SOLD-OUT COLLECTOR'S EDITION"
  },
  {
   "id": "lavandaria",
@@ -1013,7 +1409,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "olive",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "máquinas em fila",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1028,7 +1424,18 @@
    "espuma"
   ],
   "recorrente": "meia solitária",
-  "ganchos": "esperas, roupa trocada"
+  "ganchos": "esperas, roupa trocada",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «LAUNDROMAT», máquinas em fila",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: machine, stool, table, desk",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: bubbles, dust"
+  ],
+  "nome_en": "LAUNDROMAT",
+  "recorrente_en": "THE LONELY SOCK"
  },
  {
   "id": "farmacia",
@@ -1037,7 +1444,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "gus",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "cruz verde, prateleiras",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1051,7 +1458,18 @@
    "cruz a piscar"
   ],
   "recorrente": "cartaz anti-gases (sempre o Gus)",
-  "ganchos": "vergonhas, sintomas"
+  "ganchos": "vergonhas, sintomas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «PHARMACY», cruz verde, prateleiras",
+   "L2 paredes laterais: board, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: counter, board, shelf, table",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: flicker, dust"
+  ],
+  "nome_en": "PHARMACY",
+  "recorrente_en": "ANTI-GAS POSTER (ALWAYS GUS)"
  },
  {
   "id": "campeonato",
@@ -1084,7 +1502,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_SPOTLIGHT",
   "donos": "matchy",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "bancadas cheias, ecrã gigante",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -1099,7 +1517,18 @@
    "ola do público"
   ],
   "recorrente": "mascote do estádio",
-  "ganchos": "golos falhados, kiss cam"
+  "ganchos": "golos falhados, kiss cam",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «STICKVILLE STADIUM», bancadas cheias, ecrã gigante",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (stone) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bench, screen, ball, table",
+   "L6 primeiro plano (parallax): ball + bush",
+   "L7 atmosfera: leaves"
+  ],
+  "nome_en": "STICKVILLE STADIUM",
+  "recorrente_en": "STADIUM MASCOT"
  },
  {
   "id": "bowling",
@@ -1108,7 +1537,7 @@
   "tipo": "interior",
   "luz": "LIGHT_NIGHT",
   "donos": "lagzilla",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "pistas em fuga, néon",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1123,7 +1552,18 @@
    "pinos a cair"
   ],
   "recorrente": "pino que nunca cai",
-  "ganchos": "rivalidades"
+  "ganchos": "rivalidades",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «BOWLING ALLEY», pistas em fuga, néon",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bench, stage, table, desk",
+   "L6 primeiro plano (parallax): ball + plant",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "BOWLING ALLEY",
+  "recorrente_en": "THE PIN THAT NEVER FALLS"
  },
  {
   "id": "karaoke",
@@ -1132,7 +1572,7 @@
   "tipo": "interior",
   "luz": "LIGHT_SPOTLIGHT",
   "donos": "lexi",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "ecrã de letras, palco pequeno",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1147,7 +1587,18 @@
    "letras a passar"
   ],
   "recorrente": "microfone com feedback",
-  "ganchos": "atuações horríveis"
+  "ganchos": "atuações horríveis",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «KARAOKE BAR», ecrã de letras, palco pequeno",
+   "L2 paredes laterais: screen, mirror, window",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: screen, stage, table, desk",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "KARAOKE BAR",
+  "recorrente_en": "MIC WITH FEEDBACK"
  },
  {
   "id": "parque_diversoes",
@@ -1156,7 +1607,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_SUNSET",
   "donos": "todos",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "roda gigante, montanha-russa",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -1171,7 +1622,18 @@
    "luzes"
   ],
   "recorrente": "peluche impossível de ganhar",
-  "ganchos": "medos, enjoos"
+  "ganchos": "medos, enjoos",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «FUNFAIR», roda gigante, montanha-russa",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (stone) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: tree, bench, fountain, lamp",
+   "L6 primeiro plano (parallax): bush + cone",
+   "L7 atmosfera: leaves"
+  ],
+  "nome_en": "FUNFAIR",
+  "recorrente_en": "IMPOSSIBLE PLUSH TOY"
  },
  {
   "id": "casa_assombrada",
@@ -1180,7 +1642,7 @@
   "tipo": "interior",
   "luz": "LIGHT_HORROR",
   "donos": "gus",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "corredor de espelhos",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1196,7 +1658,18 @@
    "luz a falhar"
   ],
   "recorrente": "fantasma de cartão",
-  "ganchos": "sustos (bufas de susto)"
+  "ganchos": "sustos (bufas de susto)",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «HAUNTED HOUSE», corredor de espelhos",
+   "L2 paredes laterais: mirror, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (parquet) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: mirror, statue, table, desk",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: steam, flicker, dust"
+  ],
+  "nome_en": "HAUNTED HOUSE",
+  "recorrente_en": "CARDBOARD GHOST"
  },
  {
   "id": "piscina",
@@ -1205,7 +1678,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_COMEDY",
   "donos": "matchy",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "prancha, bancadas",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -1220,7 +1693,18 @@
    "ondas"
   ],
   "recorrente": "o Matchy não se pode molhar",
-  "ganchos": "medo da água, mergulhos"
+  "ganchos": "medo da água, mergulhos",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «CITY POOL», prancha, bancadas",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (stone) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bench, tank, table, tree",
+   "L6 primeiro plano (parallax): bush + cone",
+   "L7 atmosfera: bubbles, leaves"
+  ],
+  "nome_en": "CITY POOL",
+  "recorrente_en": "MATCHY CAN'T GET WET"
  },
  {
   "id": "cinema_drive_in",
@@ -1229,7 +1713,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_NIGHT",
   "donos": "lexi",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "ecrã gigante, estrelas",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -1244,7 +1728,18 @@
    "estrelas"
   ],
   "recorrente": "carro do avô",
-  "ganchos": "encontros"
+  "ganchos": "encontros",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «DRIVE-IN CINEMA», ecrã gigante, estrelas",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (stone) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: screen, car, tree, bench",
+   "L6 primeiro plano (parallax): bush + cone",
+   "L7 atmosfera: leaves"
+  ],
+  "nome_en": "DRIVE-IN CINEMA",
+  "recorrente_en": "GRANDPA'S CAR"
  },
  {
   "id": "salao_jogos",
@@ -1253,7 +1748,7 @@
   "tipo": "interior",
   "luz": "LIGHT_NIGHT",
   "donos": "lagzilla",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "máquinas arcade em fila, néon",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1268,7 +1763,18 @@
    "garra"
   ],
   "recorrente": "máquina de garras viciada",
-  "ganchos": "recordes, batota"
+  "ganchos": "recordes, batota",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «ARCADE», máquinas arcade em fila, néon",
+   "L2 paredes laterais: screen, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: machine, table, desk, sofa",
+   "L6 primeiro plano (parallax): machine + plant",
+   "L7 atmosfera: flicker, dust"
+  ],
+  "nome_en": "ARCADE",
+  "recorrente_en": "ADDICTIVE CLAW MACHINE"
  },
  {
   "id": "mini_golfe",
@@ -1277,7 +1783,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_COMEDY",
   "donos": "grandpa",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "moinho, castelo",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -1291,7 +1797,18 @@
    "moinho a rodar"
   ],
   "recorrente": "buraco 18 impossível",
-  "ganchos": "paciência zero"
+  "ganchos": "paciência zero",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «MINI GOLF», moinho, castelo",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (stone) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: building, tree, bench, fountain",
+   "L6 primeiro plano (parallax): ball + bush",
+   "L7 atmosfera: fan, leaves"
+  ],
+  "nome_en": "MINI GOLF",
+  "recorrente_en": "IMPOSSIBLE HOLE 18"
  },
  {
   "id": "estudio_tv",
@@ -1325,7 +1842,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "lexi",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "janelas de vidro, logo",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1340,7 +1857,18 @@
    "cadeira a rodar"
   ],
   "recorrente": "post-it 'DISRUPT'",
-  "ganchos": "reuniões inúteis"
+  "ganchos": "reuniões inúteis",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «STARTUP OFFICE», janelas de vidro, logo",
+   "L2 paredes laterais: screen, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: desk, table, sofa, plant",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: fan, dust"
+  ],
+  "nome_en": "STARTUP OFFICE",
+  "recorrente_en": "POST-IT: DISRUPT"
  },
  {
   "id": "data_center",
@@ -1349,7 +1877,7 @@
   "tipo": "interior",
   "luz": "LIGHT_NIGHT",
   "donos": "stickbot",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "corredores de servidores",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1364,7 +1892,18 @@
    "ar frio"
   ],
   "recorrente": "servidor 'NÃO DESLIGAR'",
-  "ganchos": "a internet cai"
+  "ganchos": "a internet cai",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «DATA CENTER», corredores de servidores",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: table, desk, sofa, plant",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: rgb, flicker, dust"
+  ],
+  "nome_en": "DATA CENTER",
+  "recorrente_en": "SERVER: DO NOT TURN OFF"
  },
  {
   "id": "sala_reunioes",
@@ -1373,7 +1912,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "lexi",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "ecrã de apresentação",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1387,7 +1926,18 @@
    "slides a passar"
   ],
   "recorrente": "gráfico sempre a subir",
-  "ganchos": "apresentações desastrosas"
+  "ganchos": "apresentações desastrosas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «MEETING ROOM», ecrã de apresentação",
+   "L2 paredes laterais: screen, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: screen, stool, table, desk",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "MEETING ROOM",
+  "recorrente_en": "CHART ALWAYS GOING UP"
  },
  {
   "id": "estudio_podcast",
@@ -1396,7 +1946,7 @@
   "tipo": "interior",
   "luz": "LIGHT_NIGHT",
   "donos": "lexi, lagzilla",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "espuma acústica, néon ON AIR",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1411,7 +1961,18 @@
    "ondas sonoras"
   ],
   "recorrente": "podcast com 3 ouvintes",
-  "ganchos": "opiniões quentes"
+  "ganchos": "opiniões quentes",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «PODCAST STUDIO», espuma acústica, néon ON AIR",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: table, desk, sofa, plant",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: bubbles, rgb, dust"
+  ],
+  "nome_en": "PODCAST STUDIO",
+  "recorrente_en": "PODCAST WITH 3 LISTENERS"
  },
  {
   "id": "loja_robotica",
@@ -1420,7 +1981,7 @@
   "tipo": "interior",
   "luz": "LIGHT_TENSION",
   "donos": "stickbot",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "robôs em vitrines",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1435,7 +1996,18 @@
    "robôs a acenar"
   ],
   "recorrente": "o 'primo' do StickBot",
-  "ganchos": "família robô"
+  "ganchos": "família robô",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «ROBOT SHOP», robôs em vitrines",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: counter, trophy, table, desk",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: rgb, dust"
+  ],
+  "nome_en": "ROBOT SHOP",
+  "recorrente_en": "STICKBOT'S 'COUSIN'"
  },
  {
   "id": "centro_esports",
@@ -1444,7 +2016,7 @@
   "tipo": "interior",
   "luz": "LIGHT_SPOTLIGHT",
   "donos": "lagzilla",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "ecrã gigante, placard",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1459,7 +2031,18 @@
    "confettis"
   ],
   "recorrente": "troféu do Lagzilla (2.º lugar)",
-  "ganchos": "finais, lag no momento decisivo"
+  "ganchos": "finais, lag no momento decisivo",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «ESPORTS ARENA», ecrã gigante, placard",
+   "L2 paredes laterais: screen, board, window",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: screen, board, stage, table",
+   "L6 primeiro plano (parallax): trophy + plant",
+   "L7 atmosfera: confetti, rgb, dust"
+  ],
+  "nome_en": "ESPORTS ARENA",
+  "recorrente_en": "LAGZILLA'S 2ND-PLACE TROPHY"
  },
  {
   "id": "fabrica_robos",
@@ -1468,7 +2051,7 @@
   "tipo": "interior",
   "luz": "LIGHT_TENSION",
   "donos": "stickbot",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "linha de montagem em fuga",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1483,7 +2066,18 @@
    "faíscas"
   ],
   "recorrente": "StickBot defeituoso n.º 2",
-  "ganchos": "clones, avarias"
+  "ganchos": "clones, avarias",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «ROBOT FACTORY», linha de montagem em fuga",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: table, desk, sofa, plant",
+   "L6 primeiro plano (parallax): crates + plant",
+   "L7 atmosfera: sparks, dust"
+  ],
+  "nome_en": "ROBOT FACTORY",
+  "recorrente_en": "DEFECTIVE STICKBOT #2"
  },
  {
   "id": "cowork",
@@ -1492,7 +2086,7 @@
   "tipo": "interior",
   "luz": "LIGHT_SUNSET",
   "donos": "olive",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "parede de tijolo, plantas",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1507,7 +2101,18 @@
    "vapor"
   ],
   "recorrente": "planta sempre a morrer",
-  "ganchos": "vizinhos de mesa irritantes"
+  "ganchos": "vizinhos de mesa irritantes",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «COWORKING SPACE», parede de tijolo, plantas",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: plant, table, desk, sofa",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: steam, dust"
+  ],
+  "nome_en": "COWORKING SPACE",
+  "recorrente_en": "PLANT ALWAYS DYING"
  },
  {
   "id": "cabine_vr",
@@ -1516,7 +2121,7 @@
   "tipo": "interior",
   "luz": "LIGHT_NIGHT",
   "donos": "lagzilla",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "grelha de néon",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1530,7 +2135,18 @@
    "grelha a pulsar"
   ],
   "recorrente": "o Lagzilla não sai do jogo",
-  "ganchos": "confundir jogo e vida real"
+  "ganchos": "confundir jogo e vida real",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «VR BOOTH», grelha de néon",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: barrel, table, desk, sofa",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "VR BOOTH",
+  "recorrente_en": "LAGZILLA WON'T LEAVE THE GAME"
  },
  {
   "id": "consultorio",
@@ -1539,7 +2155,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "gus",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "esqueleto, tabela de visão",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1554,7 +2170,18 @@
    "papel da marquesa"
   ],
   "recorrente": "esqueleto que muda de pose",
-  "ganchos": "diagnósticos ridículos"
+  "ganchos": "diagnósticos ridículos",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «DOCTOR'S OFFICE», esqueleto, tabela de visão",
+   "L2 paredes laterais: board, clock, window",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: desk, bed, board, statue",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "DOCTOR'S OFFICE",
+  "recorrente_en": "SKELETON CHANGES POSE"
  },
  {
   "id": "sala_espera",
@@ -1563,7 +2190,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "grandpa",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "ecrã de senhas, relógio",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1578,7 +2205,18 @@
    "relógio"
   ],
   "recorrente": "revista de 1998",
-  "ganchos": "esperas eternas"
+  "ganchos": "esperas eternas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «WAITING ROOM», ecrã de senhas, relógio",
+   "L2 paredes laterais: screen, board, clock",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: screen, board, stool, table",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "WAITING ROOM",
+  "recorrente_en": "MAGAZINE FROM 1998"
  },
  {
   "id": "dentista",
@@ -1587,7 +2225,7 @@
   "tipo": "interior",
   "luz": "LIGHT_TENSION",
   "donos": "matchy",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "raio-X, quadro de dentes",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1602,7 +2240,18 @@
    "broca a zumbir"
   ],
   "recorrente": "broca",
-  "ganchos": "medos"
+  "ganchos": "medos",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «DENTIST», raio-X, quadro de dentes",
+   "L2 paredes laterais: board, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: board, stool, table, desk",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "DENTIST",
+  "recorrente_en": "THE DRILL"
  },
  {
   "id": "hospital_corredor",
@@ -1611,7 +2260,7 @@
   "tipo": "interior",
   "luz": "LIGHT_TENSION",
   "donos": "todos",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "corredor em fuga, sinais",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1626,7 +2275,18 @@
    "maca a passar"
   ],
   "recorrente": "maca sem travões",
-  "ganchos": "correrias, urgências"
+  "ganchos": "correrias, urgências",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «HOSPITAL HALL», corredor em fuga, sinais",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: stool, table, desk, sofa",
+   "L6 primeiro plano (parallax): machine + plant",
+   "L7 atmosfera: flicker, dust"
+  ],
+  "nome_en": "HOSPITAL HALL",
+  "recorrente_en": "GURNEY WITHOUT BRAKES"
  },
  {
   "id": "veterinario",
@@ -1635,7 +2295,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "olive",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "cartazes de animais",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1650,7 +2310,18 @@
    "gato a fugir"
   ],
   "recorrente": "gato laranja do bairro",
-  "ganchos": "animais do bairro"
+  "ganchos": "animais do bairro",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «VET CLINIC», cartazes de animais",
+   "L2 paredes laterais: poster, window, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bed, table, desk, sofa",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "VET CLINIC",
+  "recorrente_en": "THE NEIGHBOURHOOD ORANGE CAT"
  },
  {
   "id": "bombeiros",
@@ -1659,7 +2330,7 @@
   "tipo": "interior",
   "luz": "LIGHT_SPOTLIGHT",
   "donos": "matchy",
-  "estado": "planeado",
+  "estado": "construído (Remotion)",
   "camadas": {
    "L1_fundo": "camião vermelho, varão",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1683,7 +2354,7 @@
   "tipo": "interior",
   "luz": "LIGHT_TENSION",
   "donos": "grandpa",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "ferramentas, pneus",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1698,7 +2369,18 @@
    "elevador a subir"
   ],
   "recorrente": "carro do avô (outra vez)",
-  "ganchos": "reparações caras"
+  "ganchos": "reparações caras",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «CAR GARAGE», ferramentas, pneus",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: car, door, table, desk",
+   "L6 primeiro plano (parallax): barrel + plant",
+   "L7 atmosfera: sparks, dust"
+  ],
+  "nome_en": "CAR GARAGE",
+  "recorrente_en": "GRANDPA'S CAR (AGAIN)"
  },
  {
   "id": "cabeleireiro",
@@ -1707,7 +2389,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "lexi",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "espelhos com lâmpadas",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1722,7 +2404,18 @@
    "espuma"
   ],
   "recorrente": "penteado impossível",
-  "ganchos": "transformações"
+  "ganchos": "transformações",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «BEAUTY SALON», espelhos com lâmpadas",
+   "L2 paredes laterais: mirror, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: mirror, stool, table, desk",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: bubbles, dust"
+  ],
+  "nome_en": "BEAUTY SALON",
+  "recorrente_en": "IMPOSSIBLE HAIRDO"
  },
  {
   "id": "parque",
@@ -1731,7 +2424,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_COMEDY",
   "donos": "olive",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "árvores em camadas, lago",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -1747,7 +2440,18 @@
    "nuvens"
   ],
   "recorrente": "pato rabugento",
-  "ganchos": "piqueniques, corridas"
+  "ganchos": "piqueniques, corridas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «CITY PARK», árvores em camadas, lago",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (grass) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bed, bench, tree, fountain",
+   "L6 primeiro plano (parallax): plant + bush",
+   "L7 atmosfera: leaves"
+  ],
+  "nome_en": "CITY PARK",
+  "recorrente_en": "GRUMPY DUCK"
  },
  {
   "id": "praia",
@@ -1756,7 +2460,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_SUNSET",
   "donos": "lexi",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "mar, horizonte, sol",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -1771,7 +2475,18 @@
    "gaivotas"
   ],
   "recorrente": "castelo de areia que cai sempre",
-  "ganchos": "verão, queimaduras"
+  "ganchos": "verão, queimaduras",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «STICKVILLE BEACH», mar, horizonte, sol",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (sand) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: tree, bench, fountain, lamp",
+   "L6 primeiro plano (parallax): barrel + bush",
+   "L7 atmosfera: bubbles, leaves"
+  ],
+  "nome_en": "STICKVILLE BEACH",
+  "recorrente_en": "SANDCASTLE THAT ALWAYS FALLS"
  },
  {
   "id": "lago",
@@ -1780,7 +2495,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_COMEDY",
   "donos": "grandpa",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "montanhas, nuvens",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -1795,7 +2510,18 @@
    "patos"
   ],
   "recorrente": "o pato rabugento",
-  "ganchos": "pescarias, quedas na água"
+  "ganchos": "pescarias, quedas na água",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «DUCK LAKE», montanhas, nuvens",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (grass) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: tree, bench, fountain, lamp",
+   "L6 primeiro plano (parallax): bush + cone",
+   "L7 atmosfera: bubbles, leaves"
+  ],
+  "nome_en": "DUCK LAKE",
+  "recorrente_en": "THE GRUMPY DUCK"
  },
  {
   "id": "floresta",
@@ -1804,7 +2530,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_TENSION",
   "donos": "todos",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "árvores em várias profundidades",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -1820,7 +2546,18 @@
    "pássaros"
   ],
   "recorrente": "sinal 'NÃO ENTRAR'",
-  "ganchos": "perder-se, campismo"
+  "ganchos": "perder-se, campismo",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «FOREST», árvores em várias profundidades",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (grass) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: tree, bench, fountain, lamp",
+   "L6 primeiro plano (parallax): bush + cone",
+   "L7 atmosfera: dust, leaves"
+  ],
+  "nome_en": "FOREST",
+  "recorrente_en": "SIGN: DO NOT ENTER"
  },
  {
   "id": "parque_campismo",
@@ -1829,7 +2566,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_NIGHT",
   "donos": "todos",
-  "estado": "planeado",
+  "estado": "construído (Remotion)",
   "camadas": {
    "L1_fundo": "céu estrelado, montanhas",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -1853,7 +2590,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_SUNSET",
   "donos": "matchy",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "vale e cidade lá em baixo",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -1868,7 +2605,18 @@
    "nuvens a passar"
   ],
   "recorrente": "bandeira de Stickville",
-  "ganchos": "conquistas épicas"
+  "ganchos": "conquistas épicas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «MOUNTAIN TOP», vale e cidade lá em baixo",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (grass) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: tree, bench, fountain, lamp",
+   "L6 primeiro plano (parallax): bush + cone",
+   "L7 atmosfera: leaves"
+  ],
+  "nome_en": "MOUNTAIN TOP",
+  "recorrente_en": "STICKVILLE FLAG"
  },
  {
   "id": "quinta",
@@ -1877,7 +2625,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_COMEDY",
   "donos": "grandpa",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "celeiro, moinho",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -1892,7 +2640,18 @@
    "moinho"
   ],
   "recorrente": "galo que acorda tarde",
-  "ganchos": "vida rural vs. cidade"
+  "ganchos": "vida rural vs. cidade",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «UNCLE'S FARM», celeiro, moinho",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (grass) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: building, tree, bench, fountain",
+   "L6 primeiro plano (parallax): barrel + bush",
+   "L7 atmosfera: fan, leaves"
+  ],
+  "nome_en": "UNCLE'S FARM",
+  "recorrente_en": "ROOSTER WHO WAKES UP LATE"
  },
  {
   "id": "jardim_botanico",
@@ -1901,7 +2660,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "olive",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "vidro em arco, plantas gigantes",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1916,7 +2675,18 @@
    "gotas"
   ],
   "recorrente": "planta carnívora com fome",
-  "ganchos": "sustos verdes"
+  "ganchos": "sustos verdes",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «BOTANIC GREENHOUSE», vidro em arco, plantas gigantes",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: plant, table, desk, sofa",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: steam, dust"
+  ],
+  "nome_en": "BOTANIC GREENHOUSE",
+  "recorrente_en": "HUNGRY CARNIVOROUS PLANT"
  },
  {
   "id": "cascata",
@@ -1925,7 +2695,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_COMEDY",
   "donos": "lexi",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "cascata, arco-íris",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -1940,7 +2710,18 @@
    "névoa"
   ],
   "recorrente": "arco-íris para selfies",
-  "ganchos": "selfies perigosas"
+  "ganchos": "selfies perigosas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «WATERFALL», cascata, arco-íris",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (grass) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: tree, bench, fountain, lamp",
+   "L6 primeiro plano (parallax): plant + bush",
+   "L7 atmosfera: steam, bubbles, leaves"
+  ],
+  "nome_en": "WATERFALL",
+  "recorrente_en": "RAINBOW FOR SELFIES"
  },
  {
   "id": "ilha_deserta",
@@ -1949,7 +2730,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_SUNSET",
   "donos": "todos",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "mar sem fim",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -1964,7 +2745,18 @@
    "coqueiros"
   ],
   "recorrente": "bola de vólei com cara",
-  "ganchos": "náufragos"
+  "ganchos": "náufragos",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «DESERT ISLAND», mar sem fim",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (sand) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: tree, bench, fountain, lamp",
+   "L6 primeiro plano (parallax): bush + cone",
+   "L7 atmosfera: bubbles, leaves"
+  ],
+  "nome_en": "DESERT ISLAND",
+  "recorrente_en": "VOLLEYBALL WITH A FACE"
  },
  {
   "id": "estacao_comboio",
@@ -1973,7 +2765,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "grandpa",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "painel de partidas, relógio",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -1988,7 +2780,18 @@
    "painel a rodar"
   ],
   "recorrente": "comboio sempre atrasado",
-  "ganchos": "partidas, perder o comboio"
+  "ganchos": "partidas, perder o comboio",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «TRAIN STATION», painel de partidas, relógio",
+   "L2 paredes laterais: screen, clock, window",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bench, screen, barrel, table",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: fan, dust"
+  ],
+  "nome_en": "TRAIN STATION",
+  "recorrente_en": "TRAIN ALWAYS LATE"
  },
  {
   "id": "comboio",
@@ -1997,7 +2800,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "todos",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "janelas com paisagem",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -2012,7 +2815,18 @@
    "abanões"
   ],
   "recorrente": "revisor desconfiado",
-  "ganchos": "viagens, segredos"
+  "ganchos": "viagens, segredos",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «INSIDE THE TRAIN», janelas com paisagem",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bench, table, desk, sofa",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "INSIDE THE TRAIN",
+  "recorrente_en": "SUSPICIOUS CONDUCTOR"
  },
  {
   "id": "aeroporto",
@@ -2021,7 +2835,7 @@
   "tipo": "interior",
   "luz": "LIGHT_TENSION",
   "donos": "stickbot",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "painel de voos, janela com avião",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -2036,7 +2850,18 @@
    "tapete a rolar"
   ],
   "recorrente": "detetor que apita com o StickBot",
-  "ganchos": "segurança, malas"
+  "ganchos": "segurança, malas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «AIRPORT SECURITY», painel de voos, janela com avião",
+   "L2 paredes laterais: screen, window, poster",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: screen, table, desk, sofa",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "AIRPORT SECURITY",
+  "recorrente_en": "DETECTOR BEEPS AT STICKBOT"
  },
  {
   "id": "aviao",
@@ -2045,7 +2870,7 @@
   "tipo": "interior",
   "luz": "LIGHT_NIGHT",
   "donos": "gus",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "janelas ovais, nuvens",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -2060,7 +2885,18 @@
    "turbulência"
   ],
   "recorrente": "o Gus no lugar do meio",
-  "ganchos": "vizinhos de lugar, turbulência"
+  "ganchos": "vizinhos de lugar, turbulência",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «INSIDE THE PLANE», janelas ovais, nuvens",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bench, table, desk, sofa",
+   "L6 primeiro plano (parallax): cart + plant",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "INSIDE THE PLANE",
+  "recorrente_en": "GUS IN THE MIDDLE SEAT"
  },
  {
   "id": "autocarro",
@@ -2069,7 +2905,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "olive",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "janelas, rua a passar",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -2084,7 +2920,18 @@
    "travagens"
   ],
   "recorrente": "condutor apressado",
-  "ganchos": "lugares, paragens perdidas"
+  "ganchos": "lugares, paragens perdidas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «CITY BUS», janelas, rua a passar",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: bench, table, desk, sofa",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "CITY BUS",
+  "recorrente_en": "DRIVER IN A HURRY"
  },
  {
   "id": "elevador",
@@ -2093,7 +2940,7 @@
   "tipo": "interior",
   "luz": "LIGHT_COMEDY",
   "donos": "matchy",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "painel de andares, espelho",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -2108,7 +2955,18 @@
    "música de elevador"
   ],
   "recorrente": "música de elevador",
-  "ganchos": "silêncios constrangedores (episódio do riso)"
+  "ganchos": "silêncios constrangedores (episódio do riso)",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «ELEVATOR», painel de andares, espelho",
+   "L2 paredes laterais: screen, mirror, window",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: screen, mirror, table, desk",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "ELEVATOR",
+  "recorrente_en": "ELEVATOR MUSIC"
  },
  {
   "id": "parque_estacionamento",
@@ -2117,7 +2975,7 @@
   "tipo": "interior",
   "luz": "LIGHT_NIGHT",
   "donos": "lexi",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "pilares numerados, rampas",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -2132,7 +2990,18 @@
    "eco"
   ],
   "recorrente": "lugar sempre ocupado",
-  "ganchos": "perder o carro"
+  "ganchos": "perder o carro",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «PARKING LOT», pilares numerados, rampas",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: car, table, desk, sofa",
+   "L6 primeiro plano (parallax): cone + plant",
+   "L7 atmosfera: flicker, dust"
+  ],
+  "nome_en": "PARKING LOT",
+  "recorrente_en": "SPOT ALWAYS TAKEN"
  },
  {
   "id": "bomba_gasolina",
@@ -2141,7 +3010,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_NIGHT",
   "donos": "matchy",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "loja de conveniência",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -2156,7 +3025,18 @@
    "mosquitos"
   ],
   "recorrente": "PROIBIDO FÓSFOROS (para o Matchy)",
-  "ganchos": "perigo constante"
+  "ganchos": "perigo constante",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «GAS STATION», loja de conveniência",
+   "L2 laterais: prédios a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (asphalt) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: car, tree, bench, fountain",
+   "L6 primeiro plano (parallax): barrel + bush",
+   "L7 atmosfera: rgb, leaves"
+  ],
+  "nome_en": "GAS STATION",
+  "recorrente_en": "NO MATCHES (MATCHY!)"
  },
  {
   "id": "telhado_noite",
@@ -2165,7 +3045,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_NIGHT",
   "donos": "olive",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "skyline com janelas acesas, lua",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -2180,7 +3060,18 @@
    "janelas a acender"
   ],
   "recorrente": "antena do Avô",
-  "ganchos": "conversas sérias, finais"
+  "ganchos": "conversas sérias, finais",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «ROOFTOP AT NIGHT», skyline com janelas acesas, lua",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (stone) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: tree, bench, fountain, lamp",
+   "L6 primeiro plano (parallax): bush + cone",
+   "L7 atmosfera: leaves"
+  ],
+  "nome_en": "ROOFTOP AT NIGHT",
+  "recorrente_en": "GRANDPA'S ANTENNA"
  },
  {
   "id": "discoteca",
@@ -2189,7 +3080,7 @@
   "tipo": "interior",
   "luz": "LIGHT_SPOTLIGHT",
   "donos": "lexi",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "DJ, ecrã LED",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -2204,7 +3095,18 @@
    "luzes a pulsar"
   ],
   "recorrente": "DJ que é o StickBot",
-  "ganchos": "dança, vergonha"
+  "ganchos": "dança, vergonha",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «NIGHTCLUB», DJ, ecrã LED",
+   "L2 paredes laterais: screen, mirror, window",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: screen, stage, mirror, ball",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "NIGHTCLUB",
+  "recorrente_en": "THE DJ IS STICKBOT"
  },
  {
   "id": "casamento",
@@ -2213,7 +3115,7 @@
   "tipo": "interior",
   "luz": "LIGHT_SUNSET",
   "donos": "todos",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "arco de flores, janelas",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -2228,7 +3130,18 @@
    "velas"
   ],
   "recorrente": "bolo de 7 andares",
-  "ganchos": "discursos, desastres"
+  "ganchos": "discursos, desastres",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «WEDDING HALL», arco de flores, janelas",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (parquet) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: plant, table, desk, sofa",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "WEDDING HALL",
+  "recorrente_en": "7-TIER CAKE"
  },
  {
   "id": "funeral_planta",
@@ -2237,7 +3150,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_NIGHT",
   "donos": "olive",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "cemitério de vasos",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -2252,7 +3165,18 @@
    "folhas"
   ],
   "recorrente": "Carlos (a planta)",
-  "ganchos": "drama absurdo"
+  "ganchos": "drama absurdo",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «CARLOS'S FUNERAL», cemitério de vasos",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (stone) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: plant, tree, bench, fountain",
+   "L6 primeiro plano (parallax): bush + cone",
+   "L7 atmosfera: bubbles, leaves"
+  ],
+  "nome_en": "CARLOS'S FUNERAL",
+  "recorrente_en": "CARLOS (THE PLANT)"
  },
  {
   "id": "espaco",
@@ -2261,7 +3185,7 @@
   "tipo": "interior",
   "luz": "LIGHT_NIGHT",
   "donos": "stickbot",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "janela para a Terra",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -2276,7 +3200,18 @@
    "objetos sem gravidade"
   ],
   "recorrente": "o StickBot no espaço",
-  "ganchos": "episódios especiais"
+  "ganchos": "episódios especiais",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «SPACE STATION», janela para a Terra",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: table, desk, sofa, plant",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "SPACE STATION",
+  "recorrente_en": "STICKBOT IN SPACE"
  },
  {
   "id": "sonho",
@@ -2285,7 +3220,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_SUNSET",
   "donos": "gus",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "nuvens de algodão, ilhas a flutuar",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -2300,7 +3235,18 @@
    "brilhos"
   ],
   "recorrente": "ovelhas que contam",
-  "ganchos": "pesadelos, sonhos"
+  "ganchos": "pesadelos, sonhos",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «DREAMLAND», nuvens de algodão, ilhas a flutuar",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (stone) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: tree, bench, fountain, lamp",
+   "L6 primeiro plano (parallax): bush + cone",
+   "L7 atmosfera: leaves"
+  ],
+  "nome_en": "DREAMLAND",
+  "recorrente_en": "COUNTING SHEEP"
  },
  {
   "id": "videojogo",
@@ -2309,7 +3255,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_COMEDY",
   "donos": "lagzilla",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "céu pixelizado",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -2324,7 +3270,18 @@
    "inimigos"
   ],
   "recorrente": "barra de vida",
-  "ganchos": "a vida como um jogo"
+  "ganchos": "a vida como um jogo",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «INSIDE THE VIDEO GAME», céu pixelizado",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (stone) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: barrel, tree, bench, fountain",
+   "L6 primeiro plano (parallax): bush + cone",
+   "L7 atmosfera: fan, leaves"
+  ],
+  "nome_en": "INSIDE THE VIDEO GAME",
+  "recorrente_en": "HEALTH BAR"
  },
  {
   "id": "natal_praca",
@@ -2333,7 +3290,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_NIGHT",
   "donos": "todos",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "árvore gigante, luzes",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -2348,7 +3305,18 @@
    "luzes a piscar"
   ],
   "recorrente": "árvore que o Matchy incendeia todos os anos",
-  "ganchos": "especial de Natal"
+  "ganchos": "especial de Natal",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «CHRISTMAS SQUARE», árvore gigante, luzes",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (stone) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: tree, bench, fountain, lamp",
+   "L6 primeiro plano (parallax): bush + cone",
+   "L7 atmosfera: snow, rgb, flicker, leaves"
+  ],
+  "nome_en": "CHRISTMAS SQUARE",
+  "recorrente_en": "TREE MATCHY BURNS EVERY YEAR"
  },
  {
   "id": "halloween_rua",
@@ -2357,7 +3325,7 @@
   "tipo": "exterior",
   "luz": "LIGHT_HORROR",
   "donos": "gus",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "casas decoradas, lua cheia",
    "L2_paredes_lados": "edifícios/árvores laterais em fuga",
@@ -2372,7 +3340,18 @@
    "morcegos"
   ],
   "recorrente": "abóbora com a cara do Gus",
-  "ganchos": "especial de Halloween"
+  "ganchos": "especial de Halloween",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «HALLOWEEN STREET», casas decoradas, lua cheia",
+   "L2 laterais: árvores a recuar em perspetiva",
+   "L3 céu com nuvens em movimento",
+   "L4 chão (stone) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: building, door, tree, bench",
+   "L6 primeiro plano (parallax): bush + cone",
+   "L7 atmosfera: steam, leaves"
+  ],
+  "nome_en": "HALLOWEEN STREET",
+  "recorrente_en": "PUMPKIN WITH GUS'S FACE"
  },
  {
   "id": "tribunal_internet",
@@ -2381,7 +3360,7 @@
   "tipo": "interior",
   "luz": "LIGHT_SPOTLIGHT",
   "donos": "lexi",
-  "estado": "planeado",
+  "estado": "rascunho (procedural, por aprovar)",
   "camadas": {
    "L1_fundo": "comentários gigantes a passar",
    "L2_paredes_lados": "paredes laterais em perspetiva",
@@ -2396,6 +3375,17 @@
    "likes"
   ],
   "recorrente": "juiz que é um 'like'",
-  "ganchos": "cancelamentos, polémicas"
+  "ganchos": "cancelamentos, polémicas",
+  "camadas_geradas": [
+   "L1 fundo: letreiro «INTERNET COURT», comentários gigantes a passar",
+   "L2 paredes laterais: window, poster, shelf",
+   "L3 teto com vigas e candeeiros a balançar",
+   "L4 chão (tiles) + tapete + sombras de contacto sob cada adereço",
+   "L5 meio: table, desk, sofa, plant",
+   "L6 primeiro plano (parallax): plant + crates",
+   "L7 atmosfera: dust"
+  ],
+  "nome_en": "INTERNET COURT",
+  "recorrente_en": "JUDGE IS A 'LIKE'"
  }
 ]

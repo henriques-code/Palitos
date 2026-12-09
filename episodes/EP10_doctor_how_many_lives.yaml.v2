@@ -1,0 +1,245 @@
+# Episódio 10 — "Doctor, how many lives do I have? 🎮" (OK guião Episódio 10, 09/12/2026; franquia Life in Game Mode).
+# ⚠️ NÃO PUBLICAR sem "OK Episódio 10 <plataformas>".
+# Porque é que alguém vê até ao fim? "Quantas vidas tenho?" lê-se sem som; cada pancada tira um coração e o "culpado" só aparece aos 9 s (flash de 0,5 s aos 4 s = pista).
+# Porque partilham: "isto és tu, a vida é um jogo e alguém tem o comando" → marcar o amigo que "controla". Porque seguem: Life in Game Mode é franquia.
+# Final por REVELAÇÃO/reação (EP08 explosão, EP09 reação-ironia): Matchy congelado em pausa. Loop: último frame (Matchy assustado + ♥) = frame 0.
+# Cenários: consultorio, quarto_lagzilla, hospital_corredor (3 distintos) + variantes fortes __b. TODOS por aprovar ("OK cenário <nome>").
+id: EP10
+title: "Doctor, how many lives do I have"
+seed: 10
+format: remotion
+scale: 0.95
+
+scenes:
+  consultorio:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 330}, stickbot: {x: 790}}
+  quarto_lagzilla:
+    light: LIGHT_NIGHT
+    cast: {lagzilla: {x: 540}}
+  hospital_corredor:
+    light: LIGHT_TENSION
+    cast: {matchy: {x: 540}}
+  quarto_lagzilla__b:
+    light: LIGHT_NIGHT
+    cast: {lagzilla: {x: 330}, olive: {x: 800}}
+  hospital_corredor__b:
+    light: LIGHT_TENSION
+    cast: {matchy: {x: 540}}
+
+beats:
+  # ───────────── CENÁRIO 1 · CONSULTÓRIO ─────────────  pergunta → resposta (3 vidas)
+  - id: b1
+    scene: consultorio
+    caption: "HOW MANY LIVES?"
+    line: {who: matchy, text: "Doctor... how many lives do I have?"}
+    pose: {matchy: em_pe_nervoso}
+    expr: {matchy: scared, stickbot: deadpan}
+    cam: CAM_CLOSE             # frame 0: cara do Matchy assustado + texto; primeira fala ≤ 1,0 s
+    focus: matchy
+    emotion: choque
+    comic_burst: true
+    sfx: ["portas/door_close_2.wav@0.0~0.6", "passos/footstep_carpet_001.wav@0.75~0.4"]
+  - id: b1h
+    scene: consultorio
+    pause: 0.45                # geral logo a seguir ao frame 0: o Matchy espera a resposta
+    pose: {stickbot: ler}
+    expr: {matchy: scared, stickbot: deadpan}
+    cam: CAM_HERO
+    focus: matchy
+    emotion: tensão
+  - id: b2
+    scene: consultorio
+    line: {who: stickbot, text: "Three. Handle with care."}
+    caption: "Three. Handle with care."
+    pose: {stickbot: ler}
+    expr: {stickbot: deadpan, matchy: scared}
+    cam: CAM_HERO
+    focus: stickbot
+    emotion: humor
+    comic_burst: true
+    fx: [lives_3]
+    sfx: ["objetos/book_flip_1.wav@0.0~0.6", "campainhas/fs879797_shine_chime.wav@0.95~0.45"]
+  - id: b2h
+    scene: consultorio
+    pause: 0.6                 # ♥♥♥ no ecrã, o Matchy reage
+    expr: {matchy: scared, stickbot: deadpan}
+    cam: CAM_CLOSE
+    focus: matchy
+    emotion: tensão
+    fx: [lives_3]
+  # ───────────── CENÁRIO 2 · QUARTO DO LAGZILLA (FLASH 0,5 s) ─────────────  a pista
+  - id: b3
+    scene: quarto_lagzilla
+    pause: 0.5
+    pose: {lagzilla: jogar_comando}
+    expr: {lagzilla: determined}
+    cam: CAM_CLOSE             # mãos: polegar carrega no botão
+    focus: lagzilla
+    emotion: tensão
+    comic_burst: true
+    fx: [pov_thumb]
+    sfx: "telemovel_interface/mouseclick1.wav@0.0~0.3"
+  # ───────────── CENÁRIO 3 · CORREDOR ─────────────  conflito novo: a vida a ser tirada
+  - id: b4
+    scene: hospital_corredor
+    line: {who: matchy, text: "WHO DID THAT?!"}
+    caption: "WHO DID THAT?!"
+    pose: {matchy: cair_tras}
+    expr: {matchy: shocked}
+    cam: CAM_HERO
+    focus: matchy
+    emotion: choque
+    comic_burst: true
+    fx: [lives_2, gurney_hit]
+    sfx: "impactos_pancadas/impact_soft_medium_002.wav@0.0~0.7"
+  - id: b4h
+    scene: hospital_corredor
+    pause: 0.4                 # ♥♥♡ — a maca já passou
+    pose: {matchy: cair_tras}
+    expr: {matchy: shocked}
+    cam: CAM_CLOSE
+    focus: matchy
+    emotion: choque
+    fx: [lives_2]
+  - id: b5
+    scene: hospital_corredor
+    line: {who: matchy, text: "Why am I LAGGING?!"}
+    caption: "Why am I LAGGING?!"
+    pose: {matchy: escorregar}
+    expr: {matchy: suspicious}
+    cam: CAM_PUSH
+    focus: matchy
+    emotion: tensão
+    comic_burst: true
+    fx: [lives_1, lag_stutter]
+    sfx: ["objetos/cloth_2.wav@0.0~0.5", "impactos_quedas/drop_001.wav@0.8~0.4"]
+  - id: b5h
+    scene: hospital_corredor
+    pause: 0.6                 # olha para a câmara: "alguém está a fazer isto"
+    pose: {matchy: olhar_camera}
+    expr: {matchy: suspicious}
+    cam: CAM_CLOSE
+    focus: matchy
+    emotion: tensão
+    fx: [lives_1]
+  # ───────────── CENÁRIO 2 OUTRA VEZ · REVELAÇÃO ─────────────  PULL: o culpado
+  - id: b6
+    scene: quarto_lagzilla__b
+    line: {who: lagzilla, text: "Chat, which button jumps?"}
+    caption: "Chat, which button jumps?"
+    pose: {lagzilla: sentado_jogar}
+    expr: {lagzilla: determined, olive: neutral}
+    cam: CAM_PULL
+    focus: lagzilla
+    emotion: viragem
+    comic_burst: true
+    sfx: "telemovel_interface/click1.wav@0.0~0.3"
+  - id: b6h
+    scene: quarto_lagzilla__b
+    pause: 0.7                 # hold da revelação: o culpado sorri, o chat reage
+    pose: {lagzilla: sentado_jogar}
+    expr: {lagzilla: smug, olive: neutral}
+    cam: CAM_CLOSE
+    focus: lagzilla
+    emotion: viragem
+    sfx: "multidao/fs763993_crwdreac_crowd_gasping_in_surprise_voice.wav@0.0~0.6"
+    comic_burst: true
+  # ───────────── ECRÃ · CORREDOR EM VISTA DE JOGO ─────────────  escalada
+  - id: b7
+    scene: hospital_corredor__b
+    line: {who: matchy, text: "NOT THAT ONE!"}
+    caption: "NOT THAT ONE!"
+    pose: {matchy: a_implorar}
+    expr: {matchy: scared}
+    cam: CAM_CLOSE
+    focus: matchy
+    emotion: choque
+    comic_burst: true
+    fx: [game_view, hole_edge, lives_1]
+  - id: b7h
+    scene: hospital_corredor__b
+    pause: 0.55                # o botão é carregado: ele cai
+    pose: {matchy: a_implorar}
+    expr: {matchy: scared}
+    cam: CAM_HERO
+    focus: matchy
+    emotion: choque
+    fx: [game_view, hole_edge, lives_1]
+    sfx: "impactos_pancadas/impact_soft_heavy_001.wav@0.0~0.6"
+    comic_burst: true
+  # ───────────── QUARTO · VIRAGEM (a Olive entra) ─────────────
+  - id: b8
+    scene: quarto_lagzilla__b
+    line: {who: olive, text: "Dinner. Now."}
+    caption: "Dinner. Now."
+    pose: {olive: maos_cintura}
+    expr: {olive: deadpan, lagzilla: determined}
+    cam: CAM_HERO
+    focus: olive
+    emotion: humor
+    comic_burst: true
+    sfx: "ambiente_cozinha/fs72623_microwave_open_close.wav@0.0~0.8"
+  - id: b9
+    scene: quarto_lagzilla__b
+    line: {who: lagzilla, text: "It's unpausable!"}
+    caption: "It's unpausable!"
+    expr: {lagzilla: smug, olive: deadpan}
+    cam: CAM_CLOSE
+    focus: lagzilla
+    emotion: humor
+    comic_burst: true
+  - id: b9h
+    scene: quarto_lagzilla__b
+    pause: 0.5                 # a Olive olha para o comando
+    expr: {olive: deadpan, lagzilla: smug}
+    cam: CAM_CLOSE
+    focus: olive
+    emotion: tensão
+  # ───────────── PUNCHLINE · MATCHY CONGELADO ─────────────
+  - id: b10h
+    scene: hospital_corredor__b
+    pause: 0.6                 # hold antes da punchline: a Olive pausa o jogo, tudo congela
+    pose: {matchy: freeze_frame}
+    expr: {matchy: embarrassed}
+    cam: CAM_EXTREME
+    focus: matchy
+    emotion: tensão
+    comic_burst: true
+    fx: [game_view, pause_screen, lives_1]
+    sfx: "telemovel_interface/click5.wav@0.0~0.3"
+  - id: b11
+    scene: hospital_corredor__b
+    line: {who: matchy, text: "...Doctor?"}
+    caption: "...Doctor?"
+    pose: {matchy: freeze_frame}
+    expr: {matchy: scared}     # último frame = frame 0 (Matchy assustado + ♥) → loop
+    cam: CAM_CLOSE
+    focus: matchy
+    emotion: punchline
+    comic_burst: true
+    fx: [game_view, pause_screen, lives_3]
+    sfx: "campainhas/fs879797_shine_chime.wav@0.2~0.8"
+
+cta: {text: "WHO'S HOLDING YOUR CONTROLLER?", seconds: 1.5}
+
+story:
+  id: EP10
+  title: "Doctor, how many lives do I have"
+  status: draft
+  hook: {type: cold_open_question, text: "HOW MANY LIVES?", face_frame0: true, caption_frame0: true, intensity: 0.85}
+  conflict: "O Matchy quer saber quantas vidas tem; o Lagzilla joga a vida dele como um videojogo"
+  curiosity:
+    device: lives_hud
+    device_span: [b2, b11]
+    loops:
+      - {q: "Quem lhe está a tirar as vidas?", open: b4, close: b6, main: true}
+      - {q: "Quantas vidas lhe sobram?", open: b2, close: b11}
+  escalation: ["maca no corredor (♥♥♡)", "escorrega e 'lagga' (♥♡♡)", "borda do buraco: 'NOT THAT ONE!'"]
+  twist: {type: reveal_culprit, text: "É o Lagzilla com o comando", at: b6, recontextualizes: true}
+  punchline: {text: "...Doctor?", at: b11}
+  payoff: {valence_flip: true, reaction_intensity: 0.8, sfx: true, camera_accent: true}
+  final: {type: question_cta, cta_start: null}
+  gags: 4
+  hidden_details: 2
+  beats: {b1: hook, b1h: setup, b2: setup, b2h: reaction, b3: escalation, b4: escalation, b4h: reaction, b5: escalation, b5h: reaction, b6: twist, b6h: reaction, b7: escalation, b7h: reaction, b8: setup, b9: setup, b9h: setup, b10h: setup, b11: payoff, cta: cta}

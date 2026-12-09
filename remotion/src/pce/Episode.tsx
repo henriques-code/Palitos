@@ -8,11 +8,14 @@ import { Flyer, FX3D, Shockwave } from "./Fx";
 import { LIGHTS, setFilter } from "./lighting";
 import { useEpisode } from "./load";
 import { BrandMark, Caption, captionBottom, Cta, KoFlash, NAME_COLOR, NameTag, QuestHud } from "./Overlays";
+import { Ep9Dark, Ep9Overlays } from "./Ep9Fx";
+import { Ep10Overlays, Ep10Under } from "./Ep10Fx";
+import { Ep10v2Monitor, Ep10v2Overlays } from "./Ep10v2Fx";
 import { SCENES } from "./scenes";
 import { flatten, PERSPECTIVE, Stage } from "./Set3D";
 import type { Episode, Shot } from "./types";
 
-export type EpisodeProps = { id: string; debug?: boolean; dbg?: string };
+export type EpisodeProps = { id: string; debug?: boolean; dbg?: string; bare?: boolean };
 
 const shotAt = (ep: Episode, t: number): Shot => ep.shots.find((s) => t >= s.t0 && t < s.t1) ?? ep.shots[ep.shots.length - 1];
 
@@ -28,7 +31,7 @@ const meterValue = (ep: Episode, scene: string, t: number): number | null => {
 // Variantes de elenco do mesmo cenário: "bombeiros__b" desenha "bombeiros" (sem whip nem corte de som entre variantes)
 const baseOf = (s: string) => s.split("__")[0];
 
-export const EpisodeComp: React.FC<EpisodeProps> = ({ id, debug, dbg = "" }) => {
+export const EpisodeComp: React.FC<EpisodeProps> = ({ id, debug, dbg = "", bare = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ep = useEpisode(id);
@@ -90,17 +93,28 @@ export const EpisodeComp: React.FC<EpisodeProps> = ({ id, debug, dbg = "" }) => 
       {/* luz: cor do ambiente + vinheta (foco no centro) */}
       <AbsoluteFill style={{ backgroundColor: light.grade, opacity: light.gradeOpacity, mixBlendMode: "soft-light" }} />
       <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 45%, rgba(0,0,0,${light.vignette}) 100%)` }} />
-      {fxAnchor && fxBeats.filter((b) => b.fx.includes("shockwave")).map((b) => {
+      <Ep9Dark ep={ep} t={t} boxes={boxes} focus={focus} proj={proj} k={cam.zoom * kz} />
+      <Ep10Under ep={ep} t={t} boxes={boxes} focus={focus} proj={proj} k={cam.zoom * kz} />
+      {!bare && <Ep10v2Monitor ep={ep} t={t} boxes={boxes} focus={focus} proj={proj} k={cam.zoom * kz} close={closeShot} game={<EpisodeComp id="EP10G" bare />} />}
+      {bare && (
+        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
+          <Ep10Overlays ep={ep} t={t} boxes={boxes} focus={focus} proj={proj} k={cam.zoom * kz} />
+        </svg>
+      )}
+      {!bare && fxAnchor && fxBeats.filter((b) => b.fx.includes("shockwave")).map((b) => {
         const [sx, sy] = proj((fxAnchor.x0 + fxAnchor.x1) / 2, fxAnchor.head[1] + 200);
         return <Shockwave key={b.id} t={t - b.t0} sx={sx} sy={sy} />;
       })}
       {/* interface */}
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
+      {!bare && <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
         <BrandMark />
         {(() => { const kb = ep.beats.find((b) => b.fx.includes("tv_ko")); return kb ? <KoFlash lt={t - kb.t0} /> : null; })()}
         {beat.caption && <Caption text={beat.caption} lt={t - beat.t0} />}
         {beat.who && <NameTag name={beat.who.toUpperCase()} color={NAME_COLOR[beat.who] ?? "#888"} lt={t - beat.t0} x={70} y={capBottom + 14} />}
-        {beat.cta && <Cta y={215} text={beat.cta} lt={t - beat.t0} dark={ep.beats.some((b) => b.fx.includes("quest_hud"))} />}
+        {beat.cta && <Cta y={215} text={beat.cta} lt={t - beat.t0} dark />}
+        <Ep9Overlays ep={ep} t={t} boxes={boxes} focus={focus} proj={proj} k={cam.zoom * kz} />
+        <Ep10Overlays ep={ep} t={t} boxes={boxes} focus={focus} proj={proj} k={cam.zoom * kz} />
+        <Ep10v2Overlays ep={ep} t={t} boxes={boxes} focus={focus} proj={proj} k={cam.zoom * kz} close={closeShot} />
         {(() => {
           // HUD de missão (Episódio 5): "QUEST" a partir do beat com fx quest_hud; "NEW QUEST" no loop final
           const qb = ep.beats.find((b) => b.fx.includes("quest_hud"));
@@ -111,8 +125,8 @@ export const EpisodeComp: React.FC<EpisodeProps> = ({ id, debug, dbg = "" }) => 
           return null;
         })()}
         {debug && <text x={30} y={1880} fontSize={34} fill="#fff" fontFamily="DejaVu Sans">{`${shot.cam} · ${shot.scene} · ${light.name} · z${cam.zoom.toFixed(2)}`}</text>}
-      </svg>
-      <Audio src={staticFile(`episodes/${id}/${ep.audio}`)} />
+      </svg>}
+      {!bare && <Audio src={staticFile(`episodes/${id}/${ep.audio}`)} />}
     </AbsoluteFill>
   );
 };

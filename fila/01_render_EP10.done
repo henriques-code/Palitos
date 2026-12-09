@@ -1,0 +1,1 @@
+npx remotion render Episode out/EP10.mp4 --props=props_ep10.json

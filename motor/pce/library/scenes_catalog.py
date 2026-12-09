@@ -126,13 +126,17 @@ _D = [
 ]
 
 BUILT = {"biblioteca", "cinema", "campeonato"}                 # já construídos no Remotion (set 3D, 7 camadas)
+# rascunhos procedurais (gen/gerar_cenarios.py): 7 camadas, por aprovar ("OK cenário <nome>")
+import pathlib as _pl
+_EN = _pl.Path(__file__).resolve().parents[3] / "gen" / "ingles.txt"
+PROC = {l.split("|")[0] for l in _EN.read_text(encoding="utf-8").splitlines() if l.strip()} if _EN.exists() else set()
 BUILT_PCE = {"estudio_tv", "sala_exame", "estudio_lexi"}       # construídos no motor Python (por portar)
 
 
 def catalog() -> list[dict]:
     out = []
     for (sid, nome, bairro, interior, luz, donos, l1, l3, l6, l7, rec, ganchos) in _D:
-        estado = "construído (Remotion)" if sid in BUILT else ("construído (PCE Python, por portar)" if sid in BUILT_PCE else "planeado")
+        estado = "construído (Remotion)" if sid in BUILT else ("construído (PCE Python, por portar)" if sid in BUILT_PCE else ("rascunho (procedural, por aprovar)" if sid in PROC else "planeado"))
         out.append({
             "id": sid, "nome": nome, "bairro": bairro, "tipo": "interior" if interior else "exterior", "luz": luz,
             "donos": donos, "estado": estado,

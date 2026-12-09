@@ -58,7 +58,7 @@ export const NameTag: React.FC<{ name: string; color: string; lt: number; x: num
 /** CTA: nunca sai da faixa (parte em 2 linhas e ajusta a letra). */
 export const Cta: React.FC<{ text: string; lt: number; y?: number; dark?: boolean }> = ({ text, lt, y = 1380, dark = false }) => {
   const k = eo(lt / 0.2);
-  const maxW = 780, cw = 0.72;
+  const maxW = 740, cw = 0.72;
   let lines = [text];
   if (text.length * cw * 56 > maxW) {
     const q = text.indexOf("? ");
@@ -73,7 +73,7 @@ export const Cta: React.FC<{ text: string; lt: number; y?: number; dark?: boolea
   const h = lines.length === 1 ? 140 : 90 + fs * 1.15 * lines.length;
   return (
     <g transform={`translate(540,${y}) scale(${0.85 + 0.15 * k})`} opacity={k}>
-      <rect x={-430} y={-h / 2} width={860} height={h} rx={36} fill={dark ? "#000" : "#FFE04A"} stroke={dark ? "#FFE04A" : K} strokeWidth={dark ? 8 : 9} />
+      <rect x={-400} y={-h / 2} width={800} height={h} rx={36} fill={dark ? "#000" : "#FFE04A"} stroke={dark ? "#FFE04A" : K} strokeWidth={dark ? 8 : 9} />
       {lines.map((l, i) => (
         <text key={i} x={0} y={(i - (lines.length - 1) / 2) * fs * 1.15 + fs * 0.38} textAnchor="middle" fontFamily="Archivo Black" fontSize={fs} fill={dark ? "#FFE04A" : "#E2232E"}>{l}</text>
       ))}

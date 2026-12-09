@@ -1,0 +1,1 @@
+npx remotion render Episode out/EP10_v2c_rascunho.mp4 --props=props_ep10.json --concurrency=75% --scale=0.5

@@ -1,0 +1,189 @@
+# Episódio 10 v2 — "Doctor, how many lives do I have? 🎮" (OK guião Episódio 10 v2, exceção 1 cenário, 09/12/2026).
+# ⚠️ NÃO PUBLICAR sem "OK Episódio 10 <plataformas>".
+# UM SÓ CENÁRIO (exceção aprovada): quarto do Lagzilla. O mundo do jogo (EP10G) é desenhado DENTRO do monitor (fx monitor_*).
+# Porque vê até ao fim: aos 8 s o Matchy olha para FORA do ecrã — "I can SEE you." Inversão: ele tira o comando ao Lagzilla.
+# Final por REVELAÇÃO/congelado (EP08 explosão, EP09 ironia). Loop: CTA → "Doctor… how many lives".
+id: EP10
+title: "Doctor, how many lives do I have"
+seed: 10
+format: remotion
+scale: 0.95
+
+scenes:
+  quarto_lagzilla:
+    light: LIGHT_NIGHT
+    cast: {lagzilla: {x: 330}, olive: {x: 810}}
+  consultorio:                 # só elenco de vozes (o jogo é desenhado no monitor a partir do EP10G); nenhum beat usa este cenário
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 330}, stickbot: {x: 790}}
+
+beats:
+  - id: g1
+    scene: quarto_lagzilla
+    caption: "HOW MANY LIVES?"
+    line: {who: matchy, text: "Doctor... how many lives do I have?"}
+    pose: {lagzilla: sentado_jogar, olive: sentado_a_comer}
+    expr: {lagzilla: smug, olive: deadpan}
+    cam: CAM_HERO
+    focus: lagzilla
+    emotion: tensão
+    comic_burst: true
+    fx: [monitor_full]
+    sfx: "telemovel_interface/glitch_002.wav@0.0~0.4"
+  - id: g2
+    scene: quarto_lagzilla
+    caption: "Three. Don't waste them."
+    line: {who: stickbot, text: "Three. Don't waste them."}
+    pose: {lagzilla: sentado_jogar, olive: sentado_a_comer}
+    expr: {lagzilla: smug, olive: deadpan}
+    cam: CAM_HERO
+    focus: lagzilla
+    emotion: humor
+    fx: [monitor_full]
+  - id: r1
+    scene: quarto_lagzilla
+    pause: 0.7                 # PULL: era um monitor
+    pose: {lagzilla: sentado_jogar, olive: sentado_a_comer}
+    expr: {lagzilla: smug, olive: deadpan}
+    cam: CAM_PULL
+    focus: lagzilla
+    emotion: surpresa
+    comic_burst: true
+    fx: [monitor_pull]
+    sfx: "cartoon/whoosh_rapido.wav@0.0~0.5"
+  - id: r2
+    scene: quarto_lagzilla
+    caption: "Chat says... JUMP."
+    line: {who: lagzilla, text: "Chat says... jump."}
+    pose: {lagzilla: sentado_jogar, olive: sentado_a_comer}
+    expr: {lagzilla: smug, olive: deadpan}
+    cam: CAM_HERO
+    focus: lagzilla
+    emotion: humor
+    fx: [monitor, chat_jump]
+    sfx: "telemovel_interface/mouseclick1.wav@0.0~0.3"
+  - id: g3
+    scene: quarto_lagzilla
+    caption: "WHY?!"
+    line: {who: matchy, text: "Why?!"}
+    pose: {lagzilla: sentado_jogar, olive: sentado_a_comer}
+    expr: {lagzilla: laugh, olive: deadpan}
+    cam: CAM_HERO
+    focus: lagzilla
+    emotion: choque
+    comic_burst: true
+    fx: [monitor, chat_lol]
+    sfx: "impactos_quedas/drop_001.wav@0.1~0.5"
+  - id: r3
+    scene: quarto_lagzilla
+    caption: "Chat says... DANCE."
+    line: {who: lagzilla, text: "Chat says... dance."}
+    pose: {lagzilla: sentado_jogar, olive: sentado_a_comer}
+    expr: {lagzilla: smug, olive: deadpan}
+    cam: CAM_PUSH
+    focus: lagzilla
+    emotion: humor
+    fx: [monitor, chat_dance]
+    sfx: "telemovel_interface/click1.wav@0.0~0.3"
+  - id: g4
+    scene: quarto_lagzilla
+    pause: 1.0                 # no jogo: dança forçada, pontapé no médico (♥♡♡); a Olive trinca, impávida
+    pose: {lagzilla: sentado_jogar, olive: sentado_a_comer}
+    expr: {lagzilla: laugh, olive: deadpan}
+    cam: CAM_HERO
+    focus: olive
+    emotion: humor
+    comic_burst: true
+    fx: [monitor, chat_lol]
+    sfx: "cartoon/bonk.wav@0.35~0.4"
+  - id: g5
+    scene: quarto_lagzilla
+    pause: 0.55                # hold: o Matchy para e vira-se para FORA do ecrã
+    pose: {lagzilla: sentado_jogar, olive: sentado_a_comer}
+    expr: {lagzilla: neutral, olive: deadpan}
+    cam: CAM_HERO
+    focus: lagzilla
+    emotion: tensão
+    comic_burst: true
+    fx: [monitor]
+    sfx: "telemovel_interface/glitch_001.wav@0.05~0.45"
+  - id: g6
+    scene: quarto_lagzilla
+    caption: "I can SEE you."
+    line: {who: matchy, text: "I can see you."}
+    pose: {lagzilla: sentado_jogar, olive: sentado_a_comer}
+    expr: {lagzilla: shocked, olive: surprised}
+    cam: CAM_HERO
+    focus: lagzilla
+    emotion: viragem
+    comic_burst: true
+    fx: [monitor_zoom]
+    sfx: "telemovel_interface/error_003.wav@0.0~0.5"
+  - id: r4
+    scene: quarto_lagzilla
+    pause: 0.6                 # o Lagzilla congela
+    pose: {lagzilla: sentado_jogar, olive: sentado_a_comer}
+    expr: {lagzilla: shocked, olive: surprised}
+    cam: CAM_EXTREME
+    focus: lagzilla
+    emotion: choque
+    comic_burst: true
+    sfx: "multidao/fs763993_crwdreac_crowd_gasping_in_surprise_voice.wav@0.0~0.6"
+  - id: r5
+    scene: quarto_lagzilla
+    pause: 1.5                 # PAUSE — mas o Matchy continua a andar e bate no vidro; racha. A Olive deixa cair as batatas.
+    pose: {lagzilla: sentado_jogar, olive: choque_extremo}
+    expr: {lagzilla: scared, olive: shocked}
+    cam: CAM_HERO
+    focus: lagzilla
+    emotion: pânico
+    comic_burst: true
+    fx: [monitor, monitor_paused, monitor_knock, chat_q]
+    sfx: ["telemovel_interface/click5.wav@0.0~0.3", "portas/fs586974_4_door_knocks.wav@0.45~0.6", "vidros/impact_glass_heavy_001.wav@1.1~0.4"]
+  - id: r6
+    scene: quarto_lagzilla
+    caption: "How many lives do YOU have?"
+    line: {who: matchy, text: "How many lives do you have?"}
+    pose: {lagzilla: panico, olive: choque_extremo}
+    expr: {lagzilla: scared, olive: shocked}
+    cam: CAM_HERO
+    focus: lagzilla
+    emotion: inversão
+    comic_burst: true
+    fx: [monitor, monitor_crack, arm_grab, lag_lives_3]
+    sfx: "cartoon/whoosh_rapido.wav@0.0~0.5"
+  - id: r7
+    scene: quarto_lagzilla
+    caption: "...Doctor?"
+    line: {who: lagzilla, text: "...Doctor?"}
+    pose: {lagzilla: freeze_frame, olive: choque_extremo}
+    expr: {lagzilla: scared, olive: deadpan}
+    cam: CAM_CLOSE
+    focus: lagzilla
+    emotion: punchline
+    comic_burst: true
+    fx: [monitor, monitor_crack, lag_lives_2]
+    sfx: "cartoon/pop.wav@0.0~0.4"
+
+cta: {text: "WHO'S HOLDING YOUR CONTROLLER?", seconds: 1.3}
+
+story:
+  id: EP10
+  title: "Doctor, how many lives do I have"
+  status: draft
+  hook: {type: cold_open_question, text: "HOW MANY LIVES?", face_frame0: true, caption_frame0: true, intensity: 0.9}
+  conflict: "A vida do Matchy é um jogo no monitor do Lagzilla e o chat manda"
+  curiosity:
+    device: lives_hud
+    device_span: [g1, r7]
+    loops:
+      - {q: "Quem lhe tira as vidas?", open: g1, close: r1, main: true}
+      - {q: "O que faz o Matchy agora que viu o Lagzilla?", open: g6, close: r6}
+  escalation: ["JUMP: buraco (♥♥♡)", "DANCE: pontapé no médico (♥♡♡)", "pausa que não pausa: bate no vidro"]
+  twist: {type: role_reversal, text: "O Matchy sai do ecrã e fica com o comando", at: r6, recontextualizes: true}
+  punchline: {text: "...Doctor?", at: r7}
+  payoff: {valence_flip: true, reaction_intensity: 0.9, sfx: true, camera_accent: true}
+  final: {type: question_cta, cta_start: null}
+  gags: 5
+  hidden_details: 2
+  beats: {g1: hook, g2: setup, r1: twist, r2: escalation, g3: escalation, r3: escalation, g4: escalation, g5: setup, g6: twist, r4: reaction, r5: escalation, r6: twist, r7: payoff, cta: cta}

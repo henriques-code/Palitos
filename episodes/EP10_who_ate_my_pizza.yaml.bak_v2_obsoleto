@@ -1,0 +1,185 @@
+# Episódio 10 — "Who ate my pizza? 🍕" (OK guião Episódio 10, 09/12/2026).
+# ⚠️ NÃO PUBLICAR sem "OK Episódio 10 <plataformas>".
+# Porque é que alguém vê até ao fim? Toda a gente já perdeu comida para um "ladrão" em casa; o Matchy investiga 3 sítios, o culpado aparece em cena e o final NÃO é explosão (ironia/reação) + loop com novo post-it.
+id: EP10
+title: "Who ate my pizza"
+seed: 10
+format: remotion
+scale: 0.95
+
+scenes:
+  cozinha:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 540}}
+  cozinha__b:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 540}}
+  biblioteca:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 330}, olive: {x: 800}}
+  cinema:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 330}, lagzilla: {x: 820}}
+  cinema__b:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 250}, lagzilla: {x: 540}, stickbot: {x: 830}}
+
+beats:
+  # ───────────── CENÁRIO 1 · COZINHA ─────────────  choque → pista
+  - id: b1
+    scene: cozinha
+    line: {who: matchy, text: "Who. Ate. My. Pizza?"}
+    caption: "WHO ATE MY PIZZA?"
+    expr: {matchy: angry}
+    cam: CAM_CLOSE             # frame 0: Matchy ao frigorífico aberto, caixa vazia, post-it "MATCHY'S. DON'T TOUCH."
+    focus: matchy
+    emotion: choque
+    comic_burst: true
+    sfx: "ambiente_cozinha/fs72623_microwave_open_close.wav@0.0~0.8"
+  - id: b2
+    scene: cozinha
+    pause: 1.0
+    expr: {matchy: suspicious}
+    cam: CAM_HERO              # geral: rasto de migalhas até à porta
+    focus: matchy
+    emotion: tensão
+  # ───────────── CENÁRIO 2 · BIBLIOTECA ─────────────  humor → pista
+  - id: b3
+    scene: biblioteca
+    line: {who: matchy, text: "Where's my pizza?!"}
+    caption: "Where's my pizza?!"
+    expr: {matchy: angry, olive: deadpan}
+    cam: CAM_HERO
+    focus: matchy
+    emotion: humor
+    comic_burst: true
+  - id: b4
+    scene: biblioteca
+    line: {who: olive, text: "Shhh."}
+    caption: "Shhh."
+    expr: {olive: deadpan, matchy: embarrassed}
+    cam: CAM_CLOSE
+    focus: olive
+    emotion: humor
+    comic_burst: true
+  - id: b5
+    scene: biblioteca
+    line: {who: matchy, text: "WHERE. IS. IT?"}
+    caption: "WHERE. IS. IT?"
+    expr: {matchy: furious, olive: deadpan}
+    cam: CAM_PUSH
+    focus: matchy
+    emotion: tensão
+    comic_burst: true
+  - id: b6
+    scene: biblioteca
+    line: {who: olive, text: "Crumbs. On your book."}
+    caption: "Crumbs. On your book."
+    expr: {olive: smug, matchy: shocked}
+    cam: CAM_CLOSE
+    focus: olive
+    emotion: viragem
+    comic_burst: true
+    sfx: "objetos/book_flip_1.wav@0.1~0.7"
+  # ───────────── CENÁRIO 3 · CINEMA ─────────────  escalada → choque
+  - id: b7
+    scene: cinema
+    line: {who: lagzilla, text: "Chat, pizza heals. +1 HP!"}
+    caption: "+1 HP 🍕"
+    expr: {lagzilla: determined, matchy: shocked}
+    cam: CAM_HERO
+    focus: lagzilla
+    emotion: humor
+    comic_burst: true
+    fx: [hp_hud]
+  - id: b8
+    scene: cinema
+    line: {who: matchy, text: "THAT'S MY PIZZA!"}
+    caption: "THAT'S MY PIZZA!"
+    expr: {matchy: furious, lagzilla: shocked}
+    cam: CAM_EXTREME
+    focus: matchy
+    emotion: choque
+    comic_burst: true
+    fx: [shockwave]
+    sfx: "impactos_pancadas/impact_punch_heavy_001.wav@0.0~0.6"
+  - id: b9
+    scene: cinema
+    line: {who: lagzilla, text: "Bro. It's MINE."}
+    caption: "Bro. It's MINE."
+    expr: {lagzilla: smug, matchy: angry}
+    cam: CAM_CLOSE
+    focus: lagzilla
+    emotion: humor
+    comic_burst: true
+    fx: [popcorn_burst]
+  # ───────────── CENÁRIO 3 B · O FORK ─────────────  viragem → punchline
+  - id: b10
+    scene: cinema__b
+    line: {who: stickbot, text: "I didn't touch it. I used a fork."}
+    caption: "I used a fork."
+    expr: {stickbot: happy, matchy: shocked, lagzilla: suspicious}
+    cam: CAM_PULL
+    focus: stickbot
+    emotion: viragem
+    comic_burst: true
+  - id: b11h
+    scene: cinema__b
+    pause: 0.4
+    expr: {matchy: furious, lagzilla: smug, stickbot: happy}
+    cam: CAM_CLOSE
+    focus: matchy
+    emotion: tensão
+  - id: b12
+    scene: cinema__b
+    line: {who: matchy, text: "...Mine now."}
+    caption: "...Mine now."
+    expr: {matchy: smug, lagzilla: shocked, stickbot: happy}
+    cam: CAM_CLOSE
+    focus: matchy
+    emotion: punchline
+    comic_burst: true
+    sfx: "cartoon/gulp.wav@0.3"
+  - id: b13
+    scene: cinema__b
+    line: {who: lagzilla, text: "-1 HP."}
+    caption: "-1 HP."
+    sfx: "telemovel_interface/error_003.wav@0.1"
+    expr: {lagzilla: defeated, matchy: smug}
+    cam: CAM_EXTREME
+    focus: lagzilla
+    emotion: payoff
+    comic_burst: true
+    fx: [hp_hud]
+  # ───────────── LOOP · COZINHA OUTRA VEZ ─────────────
+  - id: b14
+    scene: cozinha__b
+    pause: 1.0
+    caption: "LAGZILLA'S. REALLY."
+    expr: {matchy: angry}
+    cam: CAM_CLOSE             # último frame ≈ frame 0: novo post-it "LAGZILLA'S. REALLY."
+    focus: matchy
+    emotion: satisfação
+    comic_burst: true
+
+cta: {text: "WHO STEALS FOOD IN YOUR HOUSE? 👇", seconds: 1.5}
+
+story:
+  id: EP10
+  title: "Who ate my pizza"
+  status: draft
+  hook: {type: cold_open_action, text: "WHO ATE MY PIZZA?", face_frame0: true, caption_frame0: true, intensity: 0.85}
+  conflict: "O Matchy quer saber quem comeu a pizza que tinha marcado"
+  curiosity:
+    device: none
+    loops:
+      - {q: "Quem comeu a pizza?", open: b1, close: b8}
+      - {q: "O Matchy recupera a pizza?", open: b1, close: b12, main: true}
+  escalation: ["biblioteca: migalhas no livro", "cinema: o Lagzilla come-a ao vivo", "StickBot usou um garfo"]
+  twist: {type: ironic_reversal, text: "O Matchy come a fatia do Lagzilla", at: b12, recontextualizes: true}
+  punchline: {text: "...Mine now.", at: b12}
+  payoff: {valence_flip: true, reaction_intensity: 0.8, sfx: true, camera_accent: true}
+  final: {type: question_cta, cta_start: null}
+  gags: 4
+  hidden_details: 2
+  beats: {b1: hook, b2: setup, b3: escalation, b4: reaction, b5: escalation, b6: twist, b7: escalation, b8: reaction, b9: reaction, b10: turn, b11h: setup, b12: payoff, b13: reaction, b14: reaction, cta: cta}

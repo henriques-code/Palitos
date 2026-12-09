@@ -436,3 +436,5 @@ cartoon/fogueira_crepitar.wav,cartoon,Sintetizado em código (numpy; ruído + es
 cartoon/passaros_fuga.wav,cartoon,Sintetizado em código (numpy; chilreios rápidos),Palitoons,Próprio (todos os direitos),—,Não,passaros_fuga.wav
 cartoon/agua_jato.wav,cartoon,Sintetizado em código (numpy; ruído filtrado de jato de água),Palitoons,Próprio (todos os direitos),—,Não,agua_jato.wav
 cartoon/varao_escorregar.wav,cartoon,Sintetizado em código (numpy; deslize metálico a descer),Palitoons,Próprio (todos os direitos),—,Não,varao_escorregar.wav
+cartoon/espirro_inhale.wav,cartoon,Sintetizado em código (sintetizar_cartoon.py),Palitoons,Próprio (todos os direitos),—,Não,espirro_inhale.wav
+cartoon/espirro_achoo.wav,cartoon,Sintetizado em código (sintetizar_cartoon.py),Palitoons,Próprio (todos os direitos),—,Não,espirro_achoo.wav

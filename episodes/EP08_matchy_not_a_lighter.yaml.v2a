@@ -1,0 +1,179 @@
+# Episódio 8 — "Matchy is NOT a lighter 🔥 #shorts" — guião v1→v2 (correções 07/12: frame 0, silêncios, vozes) (OK guião Episódio 8, 07/12/2026).
+# ⚠️ NÃO PUBLICAR sem "OK Episódio 8 todas" + plataformas nomeadas.
+# Porque é que alguém vê até ao fim? Todos usam o Matchy como isqueiro; o gag repete 3x (sala → campismo → cinema), cada vez maior, e o final NÃO é explosão: ele fecha o serviço.
+# Aprendizagens 07/12: cortar 2-4 s a meio (cada cena com ameaça nova), final com pergunta que se partilha, loop = frame 0 (vela da Olive).
+id: EP08
+title: "Matchy is NOT a lighter"
+seed: 8
+format: remotion
+scale: 0.95
+
+scenes:
+  casa_matchy_sala:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 330}, olive: {x: 800}}
+  casa_matchy_sala__b:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 250}, grandpa: {x: 540}, olive: {x: 830}}
+  parque_campismo:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 800}}
+  parque_campismo__b:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 800}, grandpa: {x: 300}}
+  cinema:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 330}, lexi: {x: 820}}
+  cinema__b:
+    light: LIGHT_COMEDY
+    cast: {lexi: {x: 250}, matchy: {x: 540}, olive: {x: 830}}
+
+beats:
+  # ───────────── CENÁRIO 1 · SALA ─────────────  choque → humor → tensão
+  - id: b1
+    scene: casa_matchy_sala
+    line: {who: matchy, text: "I'M NOT A LIGHTER!"}
+    caption: "I'M NOT A LIGHTER!"
+    expr: {matchy: shocked, olive: deadpan}
+    cam: CAM_PULL              # frame 0: Matchy a acordar + Olive com a vela no mesmo plano (v2)
+    focus: matchy
+    emotion: choque
+    comic_burst: true
+    fx: [spark]
+    sfx: "cartoon/chama_acende.wav@0.0"
+  - id: b2
+    scene: casa_matchy_sala
+    line: {who: olive, text: "Thanks, Matchy."}
+    caption: "Thanks, Matchy."
+    expr: {olive: smug, matchy: embarrassed}
+    cam: CAM_HERO              # geral: bolo de velas acesas pela cabeça dele
+    focus: olive
+    emotion: humor
+    comic_burst: true
+  - id: b3
+    scene: casa_matchy_sala
+    line: {who: matchy, text: "I was NAPPING!"}
+    caption: "I was NAPPING!"
+    expr: {matchy: angry, olive: smug}
+    cam: CAM_CLOSE
+    focus: matchy
+    emotion: humor
+    comic_burst: true
+  - id: b4
+    scene: casa_matchy_sala__b
+    line: {who: grandpa, text: "Got a light?"}
+    caption: "Got a light?"
+    expr: {grandpa: deadpan, matchy: terrified, olive: giggle}
+    cam: CAM_PUSH              # entra o Avô: ameaça nova
+    focus: grandpa
+    emotion: tensão
+    comic_burst: true
+    sfx: "cartoon/pop.wav@0.05"
+  - id: b5
+    scene: casa_matchy_sala__b
+    line: {who: matchy, text: "NO."}
+    caption: "NO."
+    pose: {matchy: corrida_panico_a}
+    expr: {matchy: terrified}
+    cam: CAM_EXTREME
+    focus: matchy
+    emotion: medo
+    comic_burst: true
+    sfx: "cartoon/whoosh_rapido.wav@0.02"
+  # ───────────── CENÁRIO 2 · CAMPISMO ─────────────  humor → pânico
+  - id: b6
+    scene: parque_campismo__b
+    line: {who: grandpa, text: "In my day, we used sticks."}
+    caption: "In my day, we used sticks."
+    expr: {grandpa: smug, matchy: defeated}
+    cam: CAM_HERO              # cenário novo entra com plano geral: fogueira, lago, tenda
+    focus: grandpa
+    emotion: humor
+    comic_burst: true
+    sfx: "cartoon/fogueira_crepitar.wav@0.1~1.2"
+  - id: b7
+    scene: parque_campismo__b
+    line: {who: matchy, text: "I AM a stick!"}
+    caption: "I AM a stick!"
+    expr: {matchy: angry, grandpa: deadpan}
+    cam: CAM_SIDE
+    focus: matchy
+    emotion: humor
+    comic_burst: true
+  - id: b8
+    scene: parque_campismo
+    pause: 0.8
+    caption: "RUN!"
+    pose: {matchy: corrida_panico_b}
+    expr: {matchy: panicked}
+    cam: CAM_TOP               # vista de cima: foge do acampamento
+    focus: matchy
+    emotion: medo
+    comic_burst: true
+    sfx_gain: 1.0
+    sfx: "cartoon/passaros_fuga.wav@0.0~0.8"
+  # ───────────── CENÁRIO 3 · CINEMA ─────────────  choque → satisfação
+  - id: b9
+    scene: cinema
+    line: {who: lexi, text: "Lighting is everything."}
+    caption: "Lighting is everything."
+    expr: {lexi: smug, matchy: shocked}
+    cam: CAM_DUTCH             # falha a luz: a Lexi apanha-o para ring light
+    focus: lexi
+    emotion: choque
+    comic_burst: true
+    sfx: ["cartoon/brilho.wav@0.1", "cartoon/gulp.wav@1.15"]
+  - id: b10
+    scene: cinema__b
+    line: {who: matchy, text: "Out of service."}
+    caption: "OUT OF SERVICE"
+    pose: {matchy: bracos_cruzados}
+    expr: {matchy: deadpan, lexi: shocked, olive: giggle}
+    cam: CAM_EXTREME
+    focus: matchy
+    emotion: satisfação
+    comic_burst: true
+  - id: b11
+    scene: cinema__b
+    pause: 0.7
+    caption: "ah... ah..."
+    expr: {matchy: scared, lexi: shocked, olive: excited}
+    cam: CAM_PUSH              # o nariz do Matchy treme: vai espirrar
+    focus: matchy
+    emotion: tensão
+    comic_burst: true
+    sfx: "cartoon/espirro_inhale.wav@0.0"
+  - id: b12
+    scene: cinema__b
+    pause: 1.0
+    caption: "*ACHOO* 🔥"
+    expr: {matchy: scared, lexi: laughing, olive: excited}
+    cam: CAM_HERO              # punchline: espirra, o pavio acende, todos aplaudem; fecha como o frame 0
+    focus: matchy
+    emotion: punchline
+    comic_burst: true
+    fx: [spark]
+    sfx: ["cartoon/espirro_achoo.wav@0.0", "cartoon/chama_acende.wav@0.3", "multidao/fs432327_medium_crowd_clapping_4.wav@0.95~2.8"]
+
+cta: {text: "WHO USES YOU LIKE THIS? 👇", seconds: 1.5}
+
+story:
+  id: EP08
+  title: "Matchy is NOT a lighter"
+  status: draft
+  hook: {type: cold_open_action, text: "I'M NOT A LIGHTER!", face_frame0: true, caption_frame0: true, intensity: 0.9}
+  conflict: "Todos usam a cabeça do Matchy como isqueiro enquanto ele só quer dormir"
+  curiosity:
+    device: counter
+    device_span: [b1, b12]
+    loops:
+      - {q: "Quem vai usar o Matchy a seguir?", open: b1, close: b12, main: true}
+      - {q: "Onde é que ele consegue descansar?", open: b5, close: b10}
+  escalation: ["Olive acende o bolo", "o Avô quer lume", "marshmallows no campismo", "a Lexi usa-o como ring light"]
+  twist: {type: ironic_reversal, text: "O Matchy fecha o serviço e o espirro acende o pavio sozinho", at: b10, recontextualizes: true}
+  punchline: {text: "*ACHOO* 🔥", at: b12}
+  payoff: {valence_flip: true, reaction_intensity: 0.85, sfx: true, camera_accent: true}
+  final: {type: question_cta, cta_start: null}
+  gags: 4
+  hidden_details: 2
+  beats: {b1: hook, b2: escalation, b3: reaction, b4: escalation, b5: turn, b6: setup, b7: escalation, b8: reaction, b9: twist, b10: setup, b11: escalation, b12: payoff, cta: cta}

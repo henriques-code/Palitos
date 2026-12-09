@@ -36,6 +36,43 @@ PRIORITY = {"beat": 9, "widget": 7, "emotion": 6, "cta": 5, "hop": 4, "cut": 3, 
 GAIN_DB = {"beat": 0.0, "widget": -6.0, "emotion": -8.0, "cta": -8.0, "hop": -10.0, "cut": -9.0, "retention": -14.0}
 DEFAULTS = {"hop": "cartoon/boing.wav", "retention": "cartoon/pop.wav", "cta": "cartoon/notificacao.wav",
             "counter": "cartoon/apito_sobe.wav", "timer_end": "cartoon/microondas_bip.wav"}
+# v1.3 (09/12/2026): sons REAIS da biblioteca em vez de repetir sempre os mesmos sintéticos de cartoon/.
+# Só para cues automáticos (emoção, corte, retenção, CTA, salto, widget); o que o guião pede (beat.sfx) vale sempre.
+# Escolha determinística por episódio (id + ordem), sem repetir o mesmo ficheiro dentro do episódio enquanto houver alternativas.
+REAL_POOLS = {
+    "cartoon/whoosh_rapido.wav": [("objetos/cloth_belt.wav", None), ("objetos/cloth_1.wav", None), ("objetos/cloth_2.wav", None),
+                                  ("objetos/cloth_3.wav", None), ("objetos/cloth_4.wav", None), ("portas/door_open_1.wav", 0.6)],
+    "cartoon/pop.wav": [("objetos/book_place_1.wav", None), ("objetos/book_place_2.wav", None), ("objetos/book_place_3.wav", None),
+                        ("objetos/chop.wav", None), ("impactos_quedas/drop_002.wav", None), ("impactos_quedas/drop_003.wav", None)],
+    "cartoon/surpresa.wav": [("impactos_pancadas/impact_soft_heavy_001.wav", None), ("impactos_pancadas/impact_soft_medium_002.wav", None),
+                             ("multidao/fs763993_crwdreac_crowd_gasping_in_surprise_voice.wav", 0.9)],
+    "cartoon/apito_desce.wav": [("multidao/fs547589_awwwww.wav", 1.1), ("multidao/fs124996_aww.wav", 1.1)],
+    "cartoon/notificacao.wav": [("telemovel_interface/confirmation_001.wav", None), ("telemovel_interface/confirmation_002.wav", None),
+                                ("telemovel_interface/confirmation_003.wav", None), ("telemovel_interface/confirmation_004.wav", None)],
+    "cartoon/boing.wav": [("impactos_quedas/drop_001.wav", None), ("impactos_quedas/drop_004.wav", None),
+                          ("passos/footstep_carpet_001.wav", None), ("passos/footstep_carpet_002.wav", None)],
+    "cartoon/brilho.wav": [("campainhas/fs879797_shine_chime.wav", 1.0)],
+    "cartoon/apito_sobe.wav": [("campainhas/fs879797_shine_chime.wav", 1.0), ("telemovel_interface/confirmation_003.wav", None)],
+}
+
+
+def _real_picker(ep_id: str):
+    import random
+    used: dict[str, int] = {}
+
+    def pick(file: str, cap=None):
+        pool = REAL_POOLS.get(file)
+        if not pool:
+            return file, cap
+        order = list(pool)
+        random.Random(f"{ep_id}:{file}").shuffle(order)
+        i = used.get(file, 0)
+        used[file] = i + 1
+        f, c = order[i % len(order)]
+        return f, c
+    return pick
+
+
 LICENSES = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "sons", "sons_licencas.csv"))
 
 
@@ -78,19 +115,22 @@ def _sfx_list(v) -> list[tuple[str, float]]:
 def collect(src) -> list[Cue]:
     """Eventos sonoros de um episódio já planeado (YamlFrameSource com emoções e correções)."""
     spec, cues = src.spec, []
+    R = _real_picker(getattr(spec, "id", "EP"))
     for b in spec.beats:
         seg = src._seg_by_id[b.id]
         for name, off, cap in _sfx_list(b.sfx):
             cues.append(Cue(seg["t0"] + off, name, "beat", f"guião ({b.id})", b.sfx_gain, b.comic_burst, max_s=cap))
         for c in b.hop:
-            cues.append(Cue(seg["t0"] + 0.55, DEFAULTS["hop"], "hop", f"salto de {c} ({b.id})", burst=b.comic_burst))
+            f, cap = R(DEFAULTS["hop"])
+            cues.append(Cue(seg["t0"] + 0.55, f, "hop", f"salto de {c} ({b.id})", burst=b.comic_burst, max_s=cap))
     for c, changes in src._emo_changes.items():
         for t0, name in changes:
             em = src.emo.get(name)
             if em and em.sfx:
                 seg = src._seg(t0 + 1e-3)
                 beat = src._beat(seg)
-                cues.append(Cue(t0 + 0.04, em.sfx, "emotion", f"{c} → {name}", burst=bool(beat and beat.comic_burst)))
+                f, cap = R(em.sfx)
+                cues.append(Cue(t0 + 0.04, f, "emotion", f"{c} → {name}", burst=bool(beat and beat.comic_burst), max_s=cap))
     for w in src.widgets:
         if w.type == "counter" and len(w.keys) >= 2:
             ch = next(((a, b) for a, b in zip(w.keys, w.keys[1:]) if a[1] != b[1]), None)
@@ -105,16 +145,19 @@ def collect(src) -> list[Cue]:
     prev_scene = None
     for b in spec.beats:                          # v2.0-R: whoosh na mudança de cenário
         if b.scene and prev_scene and b.scene.split("__")[0] != prev_scene.split("__")[0]:
-            cues.append(Cue(src._seg_by_id[b.id]["t0"] - 0.12, "cartoon/whoosh_rapido.wav", "cut",
-                            f"mudança de cenário → {b.scene}"))
+            f, cap = R("cartoon/whoosh_rapido.wav")
+            cues.append(Cue(src._seg_by_id[b.id]["t0"] - 0.12, f, "cut",
+                            f"mudança de cenário → {b.scene}", max_s=cap))
         prev_scene = b.scene or prev_scene
     for x in getattr(src, "retention", []):
         if x.kind == "reaction":
-            cues.append(Cue(x.t0 + 0.02, DEFAULTS["retention"], "retention", x.reason))
+            f, cap = R(DEFAULTS["retention"])
+            cues.append(Cue(x.t0 + 0.02, f, "retention", x.reason, max_s=cap))
     cta = next((s for s in src.segments if s.get("cta")), None)
     if cta:
         prev_b = next((b for b in reversed(spec.beats) if src._seg_by_id[b.id]["t0"] < cta["t0"]), None)
-        cues.append(Cue(cta["t0"] + 0.3, DEFAULTS["cta"], "cta", "chamada para ação", burst=bool(prev_b and prev_b.comic_burst)))
+        f, cap = R(DEFAULTS["cta"])
+        cues.append(Cue(cta["t0"] + 0.3, f, "cta", "chamada para ação", burst=bool(prev_b and prev_b.comic_burst), max_s=cap))
     return cues
 
 

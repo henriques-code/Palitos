@@ -27,6 +27,12 @@ from ..adapters import audio_adapter as au
 
 GAP = 0.10            # pausa entre falas (igual ao S06)
 LEAD = 0.06           # a voz começa 60 ms depois do início do segmento
+# Correção das vozes (Episódio 8, 07/12/2026): o Kokoro entrega falas com volumes muito diferentes
+# (até 16 dB de diferença) e com silêncio no fim. Iguala-se o volume ativo de cada fala (o timbre não
+# muda) e corta-se o silêncio do fim, deixando TAIL_KEEP_S. Todas as falas ficam com o mesmo RMS ativo.
+VOICE_TARGET_RMS_DB = -21.0   # RMS dos trechos com fala, em dBFS (o loudnorm por fala do Kokoro falha em frases curtas)
+VOICE_MAX_PEAK = 0.85         # o ganho nunca faz o pico passar disto
+TAIL_KEEP_S = 0.12            # silêncio mantido depois da última sílaba
 CAMERAS = ("full", "push", "snap")
 
 
@@ -124,6 +130,27 @@ def load_spec(path: str) -> EpisodeSpec:
                        scenes=scenes, meter=d.get("meter"), format=str(d.get("format", "pce")))
 
 
+def prep_voice(a: np.ndarray, sr: int) -> np.ndarray:
+    """Iguala o volume da fala e corta o silêncio final (mesma voz, mesmo timbre; só ganho e fim)."""
+    n = int(0.02 * sr)
+    k = len(a) // n
+    if k < 2 or not np.any(a):
+        return a
+    fr = np.sqrt((a[: k * n].reshape(k, n) ** 2).mean(1))
+    peak = float(np.abs(a).max())
+    act = fr > fr.max() * 10 ** (-25 / 20)
+    arms = float(np.sqrt((a[: k * n].reshape(k, n)[act] ** 2).mean()))
+    gain = 10 ** (VOICE_TARGET_RMS_DB / 20) / max(arms, 1e-9)
+    gain = min(gain, VOICE_MAX_PEAK / max(peak, 1e-9))
+    voiced = np.where(fr > peak * 10 ** (-45 / 20))[0]
+    end = min(len(a), int(((voiced[-1] + 1) * n) + TAIL_KEEP_S * sr)) if len(voiced) else len(a)
+    out = (a[:end] * gain).astype(np.float32)
+    fade = min(len(out), int(0.04 * sr))
+    if fade and end < len(a):
+        out[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)
+    return out
+
+
 def build_audio(spec: EpisodeSpec, out_dir: str, voices: Optional[au.Voices] = None) -> dict:
     """Vozes + lip sync + mistura + master. Escreve timeline.json, mix.wav e master.wav em out_dir."""
     os.makedirs(out_dir, exist_ok=True)
@@ -137,7 +164,7 @@ def build_audio(spec: EpisodeSpec, out_dir: str, voices: Optional[au.Voices] = N
         if b.text is not None:
             mp3 = os.path.join(out_dir, f"{b.id}.mp3")
             voices.speak(b.who, b.text, mp3)
-            a = au.load_audio(mp3, sr)
+            a = prep_voice(au.load_audio(mp3, sr), sr)
             vis = au.lipsync(mp3, b.text, spec.fps)
             s = int((t + LEAD) * sr)
             audio[s:s + len(a)] += a * 0.9

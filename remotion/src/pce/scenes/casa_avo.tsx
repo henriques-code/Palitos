@@ -11,7 +11,8 @@ const TV_X = 430;      // a TV fica sempre aqui; o sofá fica em SOFA_X
 const SOFA_X = 730;
 
 /** Ecrã da TV: jogo a correr, GAME OVER, menu ou K.O., conforme os beats */
-const TvScreen: React.FC<{ t: number; mode: "game" | "gameover" | "menu" | "ko"; since: number }> = ({ t, mode, since }) => {
+type TvMode = "game" | "gameover" | "menu" | "ko" | "buffer" | "off";
+const TvScreen: React.FC<{ t: number; mode: TvMode; since: number }> = ({ t, mode, since }) => {
   const blink = Math.sin(t * 14) > 0;
   return (
     <g>
@@ -57,6 +58,14 @@ const TvScreen: React.FC<{ t: number; mode: "game" | "gameover" | "menu" | "ko";
           <text x={156} y={170} textAnchor="middle" fontFamily="Archivo Black" fontSize={28} fill={INK}>PERFECT</text>
         </>
       )}
+      {mode === "buffer" && (
+        <>
+          <rect width={312} height={240} fill="#1B2240" />
+          {Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2 + t * 6; return <circle key={i} cx={156 + 44 * Math.cos(a)} cy={104 + 44 * Math.sin(a)} r={9} fill="#fff" opacity={0.25 + 0.75 * (i / 8)} />; })}
+          <text x={156} y={200} textAnchor="middle" fontFamily="Archivo Black" fontSize={24} fill="#fff">BUFFERING...</text>
+        </>
+      )}
+      {mode === "off" && <rect width={312} height={240} fill="#050505" />}
       {/* linhas de varrimento + brilho do tubo */}
       {Array.from({ length: 30 }, (_, i) => <rect key={i} y={i * 8} width={312} height={2} fill="#000" opacity={0.12} />)}
       <rect width={312} height={240} fill="#fff" opacity={0.05 + 0.03 * Math.sin(t * 40)} />
@@ -74,7 +83,10 @@ const makeRender = (sceneId: string) => ({ t, frame, ep, setFilter, beats }: Sce
 
   const goSince = sinceFx(beats, t, "tv_gameover");
   const koSince = sinceFx(beats, t, "tv_ko");
-  const mode: "game" | "gameover" | "menu" | "ko" =
+  // Episódio 9: tv_buffer / tv_off / tv_ok (o beat mais recente com um destes manda)
+  const tvB = beats.filter((b) => t >= b.t0 && b.fx.some((f) => ["tv_buffer", "tv_off", "tv_ok"].includes(f))).pop();
+  const tvF = tvB ? tvB.fx.find((f) => ["tv_buffer", "tv_off", "tv_ok"].includes(f)) : undefined;
+  const mode: TvMode = tvF === "tv_buffer" ? "buffer" : tvF === "tv_off" ? "off" : tvF === "tv_ok" ? "game" :
     sceneId === "casa_avo" ? (goSince !== null ? "gameover" : "game") : (koSince !== null ? "ko" : "menu");
   const since = koSince ?? goSince ?? 0;
 
@@ -200,7 +212,7 @@ const makeRender = (sceneId: string) => ({ t, frame, ep, setFilter, beats }: Sce
         <Mote key={i} x={m.x} y={m.y} z={m.z} size={m.s * 2}><circle cx={m.s} cy={m.s} r={m.s / 2} fill="#FFF3C4" opacity={0.75} /></Mote>
       ))}
       {/* "!" amarelo de missão por cima de quem bloqueia a TV */}
-      {bx && (
+      {bx && ep.beats.some((b) => b.fx.includes("quest_hud")) && (
         <Mote x={(bx.x0 + bx.x1) / 2} y={bx.y0 - 120 + bob} z={30} size={170}>
           <g transform={`translate(85,85) scale(${pulse}) translate(-85,-85)`}>
             <circle cx={85} cy={85} r={62} fill="#FFD23F" stroke={INK} strokeWidth={9} />

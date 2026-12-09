@@ -1,0 +1,1 @@
+npx remotion render Episode out/teste_v2c_angle.mp4 --props=props_ep10.json --concurrency=75% --scale=0.5 --frames=0-119 --gl=angle
