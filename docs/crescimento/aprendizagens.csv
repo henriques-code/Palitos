@@ -1,0 +1,23 @@
+data,episodio,plataforma,views,viu_ou_tempo_medio,seguidores,diagnostico,decisao
+2026-11-22,S02,YouTube,1100,42.3% viu,1,gancho fraco (relógio antes da fala),conflito no fotograma 1 + teste A/B
+2026-11-22,S02,Instagram,1513,17s de 28s,0,retenção ok; 0 partilhas,CTA de série + pergunta
+2026-11-22,S02,TikTok,0,sem dado,sem dado,sem distribuição (conta nova?),verificar estado da conta
+2026-11-23,S03,YouTube,219,sem dado (Studio ainda sem retenção; ~14h; VPH 15),0,gancho sem personagem (ecrã da máquina) + 29s acima da regra + barriga 0:13-0:15 e 0:20-0:23 + sem loop; 0 gostos,bloquear agendamento se >22s ou sem cara+conflito no fotograma 0
+2026-11-23,S03,Instagram,504,sem dado,sem dado,1/3 do S02 em plays; mesmos problemas de gancho e duração,gancho com personagem a 0.0s + Trial Reels A/B
+2026-11-23,S03,TikTok,124,sem dado,sem dado,1.º vídeo com distribuição (conta pública); 2 gostos 0 partilhas,manter e medir S04
+2026-11-23,S03,Facebook,sem dado,sem dado,sem dado,Chrome desligado - não foi possível ler,ler quando o Chrome estiver ligado
+2026-12-07,EP05,YouTube,1662,96.6% do vídeo (19s); 723 viram de facto,0,retenção excelente; distribuição estagnada em ~1.5k; 0 partilhas,testar embalagem (título/capa) com A/B nativo
+2026-12-07,EP05,Instagram,1968 views; alcance 1285,sem dado,0,melhor Reel do canal; 0 seguidores,repetir formato de pergunta (quem fez?)
+2026-12-07,EP05,TikTok,55,sem dado,0,sem distribuição,manter; não gastar tempo extra
+2026-12-07,EP06,YouTube,1370,74.3% do vídeo (14s); 447 viram de facto,0,pior retenção dos 5 últimos; esconder/fugir sem conflito novo a meio,rever ritmo a meio (cortar 2-4 s) no próximo
+2026-12-07,EP06,TikTok,51,sem dado,0,sem distribuição,manter
+2026-12-07,EP07,YouTube,1306,91.9% do vídeo (20s); 495 viram de facto,1,retenção boa; capa nova só aplicada no YouTube; 9 gostos 0 partilhas,manter fórmula; mudar 1 variável (título)
+2026-12-07,EP07,Instagram,1262 views; alcance 1017,sem dado,0,abaixo do EP05 (1968),manter
+2026-12-07,EP07,Facebook,270 views; 213 viewers,sem dado,0,distribuição baixa mas estável (~250-290),manter
+2026-12-07,EP07,TikTok,52,sem dado,0,sem distribuição,manter
+2026-12-09,EP08,YouTube,1415,sem dado (analytics ainda sem dados do dia 7),sem dado,15 gostos 1 comentário 0 partilhas conhecidas; publicado 07/12 21:19; 16 s,ler retenção quando o YouTube Analytics a mostrar
+2026-12-09,EP09,YouTube,1004,sem dado (analytics ainda sem dados do dia 8),sem dado,7 gostos 1 comentário; publicado 08/12 21:00 (~24 h); 21 s; abaixo do EP08 no mesmo tempo,ler retenção em 48 h
+2026-12-09,EP08,Instagram,sem dado,sem dado,sem dado,não lido nesta sessão,ler no Meta Business Suite
+2026-12-09,EP08,TikTok,sem dado,sem dado,sem dado,não lido nesta sessão,manter modo reutilização
+2026-12-09,EP09,Instagram,sem dado,sem dado,sem dado,não lido nesta sessão,ler no Meta Business Suite
+2026-12-09,EP09,TikTok,sem dado,sem dado,sem dado,não lido nesta sessão,manter modo reutilização
