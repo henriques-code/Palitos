@@ -1,0 +1,10 @@
+# Normaliza fins de linha: no repo fica LF, no PC pode ficar CRLF sem aparecer como alterado
+* text=auto
+*.png binary
+*.jpg binary
+*.wav binary
+*.mp3 binary
+*.mp4 binary
+*.onnx binary
+*.bin binary
+*.sqlite binary
