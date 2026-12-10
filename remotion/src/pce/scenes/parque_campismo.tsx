@@ -37,6 +37,10 @@ const Render = ({ t, setFilter, beats }: SceneProps) => {
   const spark = sinceFx(beats, t, "spark");
   const beep = sinceFx(beats, t, "beep");
   const birds = sinceFx(beats, t, "birds");
+  // EP11: depois de "tent_fall" a tenda é a que cai em cima do Matchy (Ep11Fx); nas variantes "__b" fica abatida ao fundo
+  const tentFell = sinceFx(beats, t, "tent_fall") !== null;
+  const cur = beats.find((b) => t >= b.t0 && t < b.t1) ?? beats[beats.length - 1];
+  const tentDown = tentFell && !!cur && String(cur.scene ?? "").includes("__b") ? 0 : null;
   const ledOn = beep !== null ? Math.sin(t * 26) > 0 : Math.sin(t * 2.4) > 0.8;
   const cloud = (t * 14) % 1900;
   const glow = 0.82 + 0.1 * Math.sin(t * 13) + 0.05 * Math.sin(t * 21);
@@ -139,6 +143,16 @@ const Render = ({ t, setFilter, beats }: SceneProps) => {
         ))}
       </FloorDecal>
       {/* L5 — tenda do Avô, fogueira com lenha, troncos para sentar, árvore com o detetor G.S., geleira, mochila */}
+      {tentFell && tentDown === null ? null : tentDown !== null ? (
+      <Standee x={230} z={-560} w={720} h={560} filter={setFilter}>
+        <path d="M10,540 Q120,420 300,430 Q420,380 560,440 Q680,470 710,540 Z" fill={ORANGE} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+        <path d="M300,430 Q420,380 560,440 Q680,470 710,540 H470 Z" fill="#E36A00" stroke={INK} strokeWidth={8} />
+        <path d="M120,500 L260,455 M420,450 L600,500" stroke={INK} strokeWidth={6} opacity={0.5} />
+        <rect x={230} y={455} width={240} height={60} rx={10} fill="#FFF4E0" stroke={INK} strokeWidth={6} transform="rotate(-6,350,485)" />
+        <text x={350} y={497} textAnchor="middle" fontFamily="Archivo Black" fontSize={30} fill={INK} transform="rotate(-6,350,485)">GRANDPA'S</text>
+        <path d="M640,520 L720,470" stroke="#7A4B2A" strokeWidth={14} strokeLinecap="round" />
+      </Standee>
+      ) : (
       <Standee x={230} z={-560} w={720} h={560} filter={setFilter}>
         <path d="M30,540 L360,40 L690,540 Z" fill={ORANGE} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
         <path d="M360,40 L690,540 H520 Z" fill="#E36A00" stroke={INK} strokeWidth={8} />
@@ -149,6 +163,7 @@ const Render = ({ t, setFilter, beats }: SceneProps) => {
         <path d="M30,540 L-40,560 M690,540 L760,556" stroke={INK} strokeWidth={6} />
         <circle cx={360} cy={26} r={14} fill="#FFD23F" stroke={INK} strokeWidth={5} />
       </Standee>
+      )}
       <Standee x={860} z={-640} w={420} h={1150} filter={setFilter}>
         <Pine w={420} h={1150} c={DGREEN} sway={1.2 * Math.sin(t * 0.9)} />
         <g transform="translate(130,520)">

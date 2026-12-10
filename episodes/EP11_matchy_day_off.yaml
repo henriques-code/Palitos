@@ -1,0 +1,218 @@
+# Episódio 11 — "Matchy's Day Off: 1% Fuse Left 🔥" (OK guião Episódio 11, 10/12/2026 — P1 com tenda e fogueira).
+# ⚠️ NÃO PUBLICAR sem "OK Episódio 11 <plataformas>".
+# Porque é que alguém vê até ao fim? Barra FUSE a cair à vista em cada cena (dano tipo jogo) → "chega à meia-noite?";
+#   a Olive estraga tudo em segundo plano (rewatch para a apanhar); final irónico: aguenta, apaga-se… e a fogueira volta a acendê-lo. É segunda-feira.
+# Final do tipo IRONIA (EP08 explosão, EP09 ironia, EP10 revelação). Loop: volta à sala, 8:00.
+id: EP11
+title: "Matchy's Day Off: 1% Fuse Left"
+seed: 11
+format: remotion
+scale: 0.95
+
+scenes:
+  casa_matchy_sala:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 330}, olive: {x: 820}}
+  cozinha:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 360}, olive: {x: 840}}
+  parque_campismo:
+    light: LIGHT_COMEDY
+    cast: {matchy: {x: 400}, olive: {x: 800}}
+  parque_campismo__b:
+    light: LIGHT_NIGHT
+    cast: {matchy: {x: 400}, olive: {x: 800}}
+
+beats:
+  # ───────────── CENÁRIO 1 · SALA (8:00 → 10:00) ─────────────  gancho: FUSE 100% e a pergunta
+  - id: b1
+    scene: casa_matchy_sala
+    line: {who: matchy, text: "Day off. Zero stress."}
+    caption: "Day off. Zero stress."
+    pose: {matchy: em_pe_relaxado, olive: bracos_cruzados}
+    expr: {matchy: happy, olive: smug}
+    cam: CAM_CLOSE             # frame 0: cara feliz + barra FUSE 100% + relógio 8:00
+    focus: matchy
+    emotion: humor
+    comic_burst: true
+    fx: [clock_0800]
+    sfx: "cartoon/brilho.wav@0.0"
+  - id: b2a
+    scene: casa_matchy_sala
+    line: {who: matchy, text: "Movie time!"}
+    caption: "Movie time!"
+    pose: {matchy: apontar, olive: bracos_cruzados}
+    expr: {matchy: happy, olive: smug}
+    cam: CAM_HERO              # geral: comando apontado à TV (padrão de 3: Movie / Toast / Camping time!)
+    focus: matchy
+    emotion: humor
+    comic_burst: true
+    fx: [clock_1000]
+  - id: b2
+    scene: casa_matchy_sala
+    pause: 0.5
+    pose: {matchy: a_procurar_chao, olive: esconder_algo}
+    expr: {matchy: suspicious, olive: smug}
+    cam: CAM_HERO              # geral: o comando não liga; a Olive mete as pilhas no bolso (detalhe escondido 1)
+    focus: matchy
+    emotion: tensão
+    fx: []
+    sfx: "telemovel_interface/click_003.wav@0.0"
+  - id: b3
+    scene: casa_matchy_sala
+    line: {who: matchy, text: "No batteries?!"}
+    caption: "No batteries?!"
+    pose: {matchy: raiva_explosiva, olive: assobiar_inocente}
+    expr: {matchy: angry, olive: smug}
+    cam: CAM_CLOSE
+    focus: matchy
+    emotion: choque
+    comic_burst: true
+    fx: [dmg_25]
+    sfx: "telemovel_interface/error_004.wav@0.1"
+  # ───────────── CENÁRIO 2 · COZINHA (13:00) ─────────────  conflito novo: a torrada
+  - id: b4a
+    scene: cozinha
+    line: {who: matchy, text: "Toast time!"}
+    caption: "Toast time!"
+    pose: {matchy: em_pe_confiante, olive: assobiar_inocente}
+    expr: {matchy: happy, olive: smug}
+    cam: CAM_HERO              # geral: entra na cozinha, torradeira ao centro
+    focus: matchy
+    emotion: humor
+    comic_burst: true
+    fx: [clock_1300]
+  - id: b4
+    scene: cozinha
+    pause: 0.5
+    pose: {matchy: em_pe_confiante, olive: assobiar_inocente}
+    expr: {matchy: happy, olive: smug}
+    cam: CAM_HERO              # geral: a torradeira salta… carvão (a Olive pôs no MÁXIMO, detalhe escondido 2)
+    focus: matchy
+    emotion: tensão
+    fx: [toast_pop]
+    sfx: "cartoon/boing.wav@0.25"
+  - id: b5
+    scene: cozinha
+    line: {who: matchy, text: "Charcoal. Again."}
+    caption: "Charcoal. Again."
+    pose: {matchy: facepalm, olive: risinho}
+    expr: {matchy: deadpan, olive: smug}
+    cam: CAM_CLOSE
+    focus: matchy
+    emotion: humor
+    comic_burst: true
+    fx: [dmg_35, alarm]
+    sfx: "cartoon/detetor_alarme.wav@0.2~0.9"
+  # ───────────── CENÁRIO 3 · CAMPISMO (18:00) ─────────────  conflito novo: a tenda
+  - id: b6a
+    scene: parque_campismo
+    line: {who: matchy, text: "Camping time!"}
+    caption: "Camping time!"
+    pose: {matchy: acenar, olive: puxar}
+    expr: {matchy: happy, olive: smug}
+    cam: CAM_HERO              # geral: tenda montada, fogueira acesa
+    focus: matchy
+    emotion: humor
+    comic_burst: true
+    fx: [clock_1800]
+  - id: b6
+    scene: parque_campismo
+    pause: 0.5
+    pose: {matchy: em_pe_relaxado, olive: puxar}
+    expr: {matchy: happy, olive: smug}
+    cam: CAM_PUSH              # a tenda cai-lhe em cima (a Olive tem a estaca na mão, detalhe escondido 3)
+    focus: matchy
+    emotion: choque
+    comic_burst: true
+    fx: [tent_fall]
+    sfx: ["impactos_quedas/fs614064_bodyfall.wav@0.3", "cartoon/whoosh_rapido.wav@0.1"]
+  - id: b7
+    scene: parque_campismo
+    line: {who: matchy, text: "I'm fine. I'm FINE."}
+    caption: "I'm fine. I'm FINE."
+    pose: {matchy: em_pe_cansado, olive: risinho}
+    expr: {matchy: fakecalm, olive: smug}
+    cam: CAM_HERO
+    focus: matchy
+    emotion: humor
+    comic_burst: true
+    fx: [tent_down, dmg_30]
+  # ───────────── CENÁRIO 3 OUTRA VEZ · NOITE (22:00 → 23:59) ─────────────  último golpe: 1%
+  - id: b8
+    scene: parque_campismo__b
+    line: {who: matchy, text: "One. Percent."}
+    caption: "One. Percent."
+    pose: {matchy: segurar_telemovel, olive: segurar_telemovel}
+    expr: {matchy: fakecalm, olive: happy}
+    cam: CAM_CLOSE             # telemóvel a 1% (a Olive carrega o dela com o carregador dele, detalhe escondido 4)
+    focus: matchy
+    emotion: tensão
+    comic_burst: true
+    fx: [clock_2200, dmg_9, phone_low]
+    sfx: "telemovel_interface/error_006.wav@0.0"
+  - id: b9h
+    scene: parque_campismo__b
+    pause: 0.4
+    pose: {matchy: sentado_descontraido}
+    expr: {matchy: fakecalm}
+    cam: CAM_HERO              # hold antes da punchline: 23:59, junto à fogueira
+    focus: matchy
+    emotion: tensão
+    fx: [clock_2359]
+    sfx: "cartoon/tique_taque.wav@0.0~0.4"
+  - id: b9
+    scene: parque_campismo__b
+    line: {who: matchy, text: "Made it. Totally relaxed."}
+    caption: "Made it. Totally relaxed."
+    pose: {matchy: sentado_descontraido}
+    expr: {matchy: fakecalm}
+    cam: CAM_HERO
+    focus: matchy
+    emotion: satisfação
+    comic_burst: true
+  - id: b10
+    scene: parque_campismo__b
+    pause: 0.7
+    pose: {matchy: sentado_a_dormir}
+    expr: {matchy: sleepy}
+    cam: CAM_PULL              # *pfft*: apaga-se, fumo, ecrã escurece, FUSE 0%
+    focus: matchy
+    emotion: tensão
+    fx: [fuse_zero, dark_dip]
+    sfx: "cartoon/chama_apaga.wav@0.0"
+  - id: b11
+    scene: parque_campismo__b
+    line: {who: matchy, text: "Oh no. It's Monday."}
+    caption: "Oh no. It's Monday."
+    pose: {matchy: choque_extremo}
+    expr: {matchy: shocked}
+    cam: CAM_EXTREME           # PUNCHLINE: faúlha da fogueira salta-lhe para a cabeça → FUSE 100% → é segunda-feira
+    focus: matchy
+    emotion: punchline
+    comic_burst: true
+    fx: [spark, spark_jump, fuse_full, clock_0000]
+    sfx: ["cartoon/chama_acende.wav@0.0", "telemovel_interface/confirmation_002.wav@0.3"]
+
+cta: {text: "COMMENT YOUR FUSE % RIGHT NOW 👇", seconds: 1.5}
+
+story:
+  id: EP11
+  title: "Matchy's Day Off: 1% Fuse Left"
+  status: draft
+  hook: {type: cold_open_question, text: "Day off. Zero stress.", face_frame0: true, caption_frame0: true, intensity: 0.8}
+  conflict: "O Matchy quer um dia de folga; tudo (e a Olive, às escondidas) gasta-lhe o rastilho"
+  curiosity:
+    device: fuse_meter
+    device_span: [b1, b11]
+    loops:
+      - {q: "Chega à meia-noite?", open: b1, close: b9, main: true}
+      - {q: "Quem está a sabotar?", open: b2, close: b8}
+  escalation: ["sem pilhas no comando", "torrada em carvão + alarme", "a tenda cai-lhe em cima", "telemóvel a 1%"]
+  twist: {type: ironic_reversal, text: "Aguentou e apagou-se — a fogueira reacende-o: é segunda-feira", at: b11, recontextualizes: true}
+  punchline: {text: "Oh no. It's Monday.", at: b11}
+  payoff: {valence_flip: true, reaction_intensity: 0.85, sfx: true, camera_accent: true}
+  final: {type: question_cta, cta_start: null}
+  gags: 5
+  hidden_details: 4
+  beats: {b1: hook, b2a: setup, b2: setup, b3: reaction, b4a: setup, b4: escalation, b5: reaction, b6a: setup, b6: escalation, b7: reaction, b8: escalation, b9h: setup, b9: setup, b10: twist, b11: payoff, cta: cta}

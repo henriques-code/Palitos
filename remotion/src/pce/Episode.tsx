@@ -11,6 +11,7 @@ import { BrandMark, Caption, captionBottom, Cta, KoFlash, NAME_COLOR, NameTag, Q
 import { Ep9Dark, Ep9Overlays } from "./Ep9Fx";
 import { Ep10Overlays, Ep10Under } from "./Ep10Fx";
 import { Ep10v2Monitor, Ep10v2Overlays } from "./Ep10v2Fx";
+import { Ep11Dark, Ep11Overlays } from "./Ep11Fx";
 import { SCENES } from "./scenes";
 import { flatten, PERSPECTIVE, Stage } from "./Set3D";
 import type { Episode, Shot } from "./types";
@@ -95,6 +96,7 @@ export const EpisodeComp: React.FC<EpisodeProps> = ({ id, debug, dbg = "", bare 
       <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 45%, rgba(0,0,0,${light.vignette}) 100%)` }} />
       <Ep9Dark ep={ep} t={t} boxes={boxes} focus={focus} proj={proj} k={cam.zoom * kz} />
       <Ep10Under ep={ep} t={t} boxes={boxes} focus={focus} proj={proj} k={cam.zoom * kz} />
+      <Ep11Dark ep={ep} t={t} boxes={boxes} focus={focus} proj={proj} k={cam.zoom * kz} />
       {!bare && <Ep10v2Monitor ep={ep} t={t} boxes={boxes} focus={focus} proj={proj} k={cam.zoom * kz} close={closeShot} game={<EpisodeComp id="EP10G" bare />} />}
       {bare && (
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
@@ -115,6 +117,7 @@ export const EpisodeComp: React.FC<EpisodeProps> = ({ id, debug, dbg = "", bare 
         <Ep9Overlays ep={ep} t={t} boxes={boxes} focus={focus} proj={proj} k={cam.zoom * kz} />
         <Ep10Overlays ep={ep} t={t} boxes={boxes} focus={focus} proj={proj} k={cam.zoom * kz} />
         <Ep10v2Overlays ep={ep} t={t} boxes={boxes} focus={focus} proj={proj} k={cam.zoom * kz} close={closeShot} />
+        <Ep11Overlays ep={ep} t={t} boxes={boxes} focus={focus} proj={proj} k={cam.zoom * kz} />
         {(() => {
           // HUD de missão (Episódio 5): "QUEST" a partir do beat com fx quest_hud; "NEW QUEST" no loop final
           const qb = ep.beats.find((b) => b.fx.includes("quest_hud"));
