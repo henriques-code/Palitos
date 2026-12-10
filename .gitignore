@@ -19,3 +19,9 @@ remotion/node_modules/
 remotion/out/
 remotion/public/episodes/
 npm_install.log
+
+# Backups de episodios e logs da fila de render (ficam so no PC)
+*.bak
+*.yaml.v[0-9]*
+fila/*.log
+motor/*.log
